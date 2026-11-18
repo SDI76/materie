@@ -4,5 +4,12 @@
   "title": "Atomkern",
   "teaser": "Protonen, Neutronen und die Energie, die in ihnen steckt.",
   "scale": 1e-14,
-  "sections": []
+  "sections": [
+    "nukleonen",
+    "kernkraft",
+    "bindungsenergie",
+    "radioaktivitaet",
+    "spaltung-fusion",
+    "elemente-entstehung"
+  ]
 }

@@ -90,7 +90,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 06 | [Kapitel 2: Stoffe und Moleküle](pakete/06-kapitel-stoffe.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | offen |
+| 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | offen |
 | 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | offen |
 | 12 | [Kapitel 9: Quantenfelder und Higgs](pakete/12-kapitel-quantenfelder.md) | 04 abgenommen, 18 | Opus | offen |
@@ -247,3 +247,8 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   Paket), Spaltbreite 0,4 µm (Modellannahme). Paket 17 prüft sie.
   Kandidaten für den Baukasten: `hits.js` (Treffer auf einem Schirm), `plot.js` (flache
   Diagramme pro Look).
+- Paket 09 (Sichtprüfung): Nebula-Urankern weich, Tochterkerne im Zerfallsfeld in Sternenstaub
+  sehr dunkel, Neutronen in Sternenstaub heben sich wenig von Protonen ab, Bereich «Explosionen»
+  in Sternenstaub kaum sichtbar. Ungeprüft gegen `FAKTEN.md`: Kernladungszahlen (nur in Szenen),
+  Massenverhältnis Wasserstoff zu Helium «drei zu eins» (aus dem Paket). Kandidaten für den
+  Baukasten: `nucleus.js` (dichte Packung eines Kerns), `chart.js` (Diagramm in der Anzeige).
