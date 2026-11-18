@@ -803,6 +803,16 @@ a.term-particle { text-decoration-style: solid; color: var(--accent); }
 
 /* Skala am rechten Rand: Spur mit Regler, Exponenten rechts, Stationen links. */
 .zoom-rail { position: fixed; top: 112px; bottom: 40px; right: 18px; width: 200px; }
+/* Dunkler Verlauf hinter der Skala: Stationen, die das Bild füllen, laufen sonst durch die Schrift. */
+.zoom-rail::before {
+  content: '';
+  position: absolute;
+  inset: -60px -18px -40px -50px;
+  z-index: -1;
+  background: linear-gradient(to left, var(--bg) 40%, transparent);
+  opacity: 0.85;
+  pointer-events: none;
+}
 .zoom-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .zoom-leaders path { fill: none; stroke: var(--line); stroke-width: 1; }
 .zoom-track {

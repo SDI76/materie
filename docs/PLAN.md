@@ -208,3 +208,22 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   blenden manche Stationen früher aus, als das Paket verlangt («etwa anderthalb Zehnerpotenzen»),
   damit sich Wolken nicht überlagern. Kandidaten für den Baukasten: `lengthText` und die
   Helligkeit, die der Grösse im Bild folgt.
+- Sichtprüfung Paket 05 (18. November 2026), in der Sichtprüfung behoben: Ein Klick auf eine
+  Marke fährt zu einer Ansicht, in der die Station ganz zu sehen ist (`view` in `zoom.js`), statt
+  zur Bildbreite gleich der Grösse. Die DNA läuft durch die Bildmitte statt von ihr weg. Haar und
+  DNA blenden früher aus und laufen nicht mehr als Linien durch die nächste Station. Helligkeiten
+  in Nebula angepasst (Haar, Virus, Wassermolekül, Atomwolke). Dunkler Verlauf hinter der Skala.
+  Zwei Textstellen in `massen.md` und `punktfoermig.md`.
+- Sichtprüfung Paket 05, offen für Paket 17 (kein Hindernis für die Kapitel 06 bis 14):
+  - Das Startbild der Karte ist ihr schwächstes Bild: ein kleiner, schlichter Tropfen, in Nebula
+    ein grauer Schleier mit zwei Lichtbögen, die zu Weiss ausbrennen. Der Tropfen braucht mehr
+    Gestalt (Lichtbrechung, Glanz), und die Karte sollte näher beginnen (Bildbreite rund 5 mm).
+  - Das Haar ist nur in Sternenstaub als Haar erkennbar. In Nebula und Hologramm ist es ein
+    Bündel dünner Linien.
+  - Hologramm: Füllt die Atomwolke das Bild, liegt eine ihrer waagrechten Schichten genau in
+    Blickrichtung und erscheint als heller Strich unter der Kopfzeile.
+  - Nebula: Füllt die Atomwolke das Bild, ist sie ein gleichmässiger blauer Schleier ohne
+    erkennbar dichtere Mitte.
+  - Stationen, die das Bild füllen, laufen auf der Startseite hinter den Einstiegskasten.
+  - Nicht von Hand geprüft: Mausrad, Ziehen und die Tab-Reihenfolge der Marken. Geprüft sind
+    Pfeiltasten, Klick auf Marken und «Zoom starten» über ausgelöste Ereignisse.

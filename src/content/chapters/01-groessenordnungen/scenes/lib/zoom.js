@@ -66,13 +66,13 @@ const quarkAt = QUARKS[0].at.clone().multiplyScalar(PROTON_UNIT);
 
 const STATIONS = [
   { id: 'tropfen', name: 'Wassertropfen', size: 2e-3, sizeText: '2 mm', links: ['groessenordnungen'], at: waterAt, depth: 1, always: true },
-  { id: 'haar', name: 'Haar', size: 70e-6, sizeText: '70 µm', links: ['groessenordnungen'], at: waterAt, depth: 3.5, dense: true },
+  { id: 'haar', name: 'Haar', size: 70e-6, sizeText: '70 µm', links: ['groessenordnungen'], at: waterAt, depth: 3.5, out: [-3.95, -4.6], dense: true },
   { id: 'blut', name: 'Rotes Blutkörperchen', size: 7e-6, sizeText: '7 µm', links: ['groessenordnungen'], at: waterAt, depth: 1, dense: true },
   { id: 'bakterium', name: 'Bakterium', size: 2e-6, sizeText: '2 µm', links: ['groessenordnungen'], at: waterAt, depth: 1, dense: true },
   { id: 'virus', name: 'Virus', size: 100e-9, sizeText: '100 nm', links: ['groessenordnungen'], at: waterAt, depth: 1 },
-  { id: 'dna', name: 'DNA', size: 2e-9, sizeText: '2 nm', links: ['stoffe'], at: waterAt, depth: 0.3, out: [-8.85, -9.35] },
+  { id: 'dna', name: 'DNA', size: 2e-9, sizeText: '2 nm', links: ['stoffe'], at: waterAt, depth: 2, out: [-8.75, -9.15] },
   { id: 'wasser', name: 'Wassermolekül', size: 0.28e-9, sizeText: '0,28 nm', links: ['stoffe', 'bindung'], at: waterAt, depth: 1, out: [-9.6, -9.95], dense: true },
-  { id: 'atom', name: 'Wasserstoffatom', size: 0.11e-9, sizeText: '0,11 nm', links: ['atommodelle', 'quantenmechanik'], at: v3(0, 0, 0), depth: 1.3, in: [-9.45, -9.85], out: [-13.6, -14.4], dense: true },
+  { id: 'atom', name: 'Wasserstoffatom', size: 0.11e-9, sizeText: '0,11 nm', links: ['atommodelle', 'quantenmechanik'], at: v3(0, 0, 0), depth: 1.3, lead: 0.2, in: [-9.45, -9.85], out: [-13.6, -14.4], dense: true },
   { id: 'leere', name: 'Leerer Raum', range: [-11, -14], sizeText: 'im Inneren des Atoms', links: [] },
   { id: 'proton', name: 'Proton', size: 1.7e-15, sizeText: '1,7 fm', links: ['atomkern', 'standardmodell'], at: v3(0, 0, 0), depth: 1.2, out: [-15.3, -16.4], dense: true },
   { id: 'quark', name: 'Quark', s: -18, sizeText: 'kleiner als 10⁻¹⁸ m', links: ['kraefte'] },
@@ -80,6 +80,9 @@ const STATIONS = [
 ];
 for (const st of STATIONS) {
   st.s ??= st.size ? log(st.size) : (st.range[0] + st.range[1]) / 2;
+  // view: Dorthin fährt ein Klick auf die Marke. Bei s selbst füllt die Station die ganze
+  // Bildbreite und ist angeschnitten; etwas weiter aussen sieht man sie ganz.
+  st.view = st.size ? st.s + (st.lead ?? 0.4) : st.s;
   if (!st.size) continue;
   // Sichtbar etwa anderthalb Zehnerpotenzen vor und gut eine nach der eigenen Grösse.
   const [o0, o1] = st.out ?? [st.s - 0.25, st.s - 1.1];
@@ -142,7 +145,7 @@ const BUILD = {
     const g = new THREE.Group();
     const L = 7;
     const n = 26;
-    const gain = { nebula: 0.2, stardust: 0.8, hologram: 0.75 }[look.id];
+    const gain = { nebula: 0.35, stardust: 0.8, hologram: 0.75 }[look.id];
     const width = look.id === 'nebula' ? 0.6 : 1;
     for (let i = 0; i < n; i++) {
       const a0 = (i / n) * Math.PI * 2;
@@ -223,7 +226,7 @@ const BUILD = {
   virus({ look, colors }) {
     const g = new THREE.Group();
     const core = 0.78;
-    g.add(body({ look, color: colors.neutral, radius: core, gain: look.id === 'nebula' ? 1.1 : 1 }));
+    g.add(body({ look, color: colors.neutral, radius: core, gain: look.id === 'nebula' ? 0.6 : 1 }));
     const gain = { nebula: 0.35, stardust: 0.9, hologram: 0.8 }[look.id];
     for (const d of sphereDirections(90)) {
       const a = d.clone().multiplyScalar(core);
@@ -237,8 +240,7 @@ const BUILD = {
   // DNA: zwei Stränge als Doppelhelix, dazwischen die Basenpaare als Sprossen. Die Stränge
   // tragen Phosphat (Farbe der übrigen Atomsorten), die Basen viel Stickstoff.
   dna({ look, colors }) {
-    // Die Achse läuft schräg in die Tiefe, von der Bildmitte weg: So sieht man an der Marke, wo
-    // der Durchmesser das Bild füllt, mehrere Windungen hintereinander statt nur Linien.
+    // Die Achse läuft schräg durch die Bildmitte und leicht in die Tiefe.
     const g = new THREE.Group();
     const L = 16;
     const pitch = 3.4; // eine Windung, in Einheiten des Radius (1 nm)
@@ -249,14 +251,14 @@ const BUILD = {
     };
     for (const phase of [0, shift]) {
       const pts = [];
-      for (let x = 0; x <= L + 1e-6; x += 0.1) pts.push(at(x, phase));
+      for (let x = -L / 2; x <= L / 2 + 1e-6; x += 0.1) pts.push(at(x, phase));
       g.add(line({ look, color: colors.elements.other, points: pts, width: look.id === 'nebula' ? 1 : 1.6, gain: look.id === 'nebula' ? 0.4 : 1 }));
     }
     const rungGain = { nebula: 0.5, stardust: 1, hologram: 1 }[look.id];
-    for (let x = 0.17; x < L; x += 0.34) {
+    for (let x = -L / 2 + 0.17; x < L / 2; x += 0.34) {
       g.add(line({ look, color: colors.elements.N, points: [at(x, 0).multiplyScalar(0.92), at(x, shift).multiplyScalar(0.92)], smooth: false, gain: rungGain, width: 1.4 }));
     }
-    g.rotation.set(0.25, 1.05, 0);
+    g.rotation.set(0.3, 0.5, 0.55);
     return g;
   },
 
@@ -264,8 +266,8 @@ const BUILD = {
   wasser({ look, colors }) {
     const g = new THREE.Group();
     // Nebula: Der Sauerstoff braucht mehr Licht, damit sein Rot gegen das helle H aufkommt.
-    const gain = look.id === 'nebula' ? 0.4 : 1;
-    const o = body({ look, color: colors.elements.O, radius: WATER.rO, gain: look.id === 'nebula' ? 1.2 : 1 });
+    const gain = look.id === 'nebula' ? 0.75 : 1;
+    const o = body({ look, color: colors.elements.O, radius: WATER.rO, gain: look.id === 'nebula' ? 2 : 1 });
     o.position.copy(WATER.O);
     g.add(o);
     for (const p of WATER.H) {
@@ -302,7 +304,7 @@ const BUILD = {
       pos.set([d.x, d.y, d.z], i * 3);
     }
     const g = new THREE.Group();
-    const gain = { nebula: 1.2, stardust: 1.6, hologram: 1 }[look.id];
+    const gain = { nebula: 0.55, stardust: 1.6, hologram: 1 }[look.id];
     if (look.id !== 'hologram') {
       g.add(cloud({ look, color: colors.neg, positions: pos, reveal: false, gain }));
       return g;
@@ -465,7 +467,7 @@ function createOverlay({ min, max, mode, chapter }, state) {
   }).map((st) => {
     const b = h('<button type="button" class="zoom-mark"><span></span></button>');
     b.firstChild.textContent = st.name;
-    const target = st.range ? clamp(st.range[0], min, max) : st.s;
+    const target = st.range ? clamp(st.range[0], min, max) : st.view;
     b.setAttribute('aria-label', `${st.name}, ${st.sizeText}`);
     b.addEventListener('click', () => state.flyTo(target));
     marksBox.append(b);
@@ -568,7 +570,7 @@ function createOverlay({ min, max, mode, chapter }, state) {
       let best = Infinity;
       for (const st of STATIONS) {
         if (st.range) continue;
-        const d = Math.abs(st.s - s);
+        const d = Math.abs(st.view - s);
         if (d < best) {
           best = d;
           current = st;
@@ -793,7 +795,7 @@ export function zoomScene({ min = -19, max = -2, start = max, mode = 'chapter', 
           for (const c of it.clouds) c.update(t, dt);
           // Beschriftungen nur nahe der eigenen Grösse.
           it.holder.traverse((o) => {
-            if (o.userData.tag) o.element.style.opacity = String(g * (1 - smooth(0.25, 0.6, Math.abs(s - it.st.s))));
+            if (o.userData.tag) o.element.style.opacity = String(g * (1 - smooth(0.25, 0.6, Math.abs(s - it.st.view))));
           });
         }
 

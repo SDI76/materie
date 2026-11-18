@@ -27,7 +27,10 @@ Eine einzige Szene, die Karte und Kapitel gemeinsam nutzen: `scenes/lib/zoom.js`
   eigenen Grösse.
 - **Anzeige:** die Bildbreite als Zahl mit Einheit («0,1 nm») und als Zehnerpotenz, ein
   Massstabsbalken, der Name der aktuellen Station und ein Verweis «Zum Kapitel …».
-- **Skala am Rand:** alle Stationen als Marken. Ein Klick fährt weich dorthin.
+- **Skala am Rand:** alle Stationen als Marken bei ihrer wahren Grösse. Ein Klick fährt weich zu
+  einer Ansicht, in der die Station ganz zu sehen ist: Sie nimmt rund 40 Prozent der Bildbreite
+  ein (nach der Sichtprüfung geändert; bei der Grösse selbst füllt sie das Bild und ist
+  angeschnitten).
 
 | Station | Grösse | $s$ | Darstellung | führt zu |
 |---|---|---|---|---|
@@ -82,7 +85,8 @@ Punktteilchen, Massstab.
 ## Zusätzliche Abnahme
 
 - [ ] `#/` zeigt die Karte. Der Zoom läuft von −2 bis −19 ohne Ruckeln und ohne Sprünge.
-- [ ] Die angezeigte Bildbreite stimmt an jeder Station mit der Tabelle überein.
+- [ ] Die Marke jeder Station sitzt auf der Skala bei der Grösse aus der Tabelle. Nach einem Klick
+      darauf ist die Station ganz im Bild.
 - [ ] Jede Station führt mit einem Klick ins genannte Kapitel.
 - [ ] Die Leere dauert beim gleichmässigen Zoomen so lange, wie ihre vier Zehnerpotenzen
       verlangen, und wird nicht übersprungen.

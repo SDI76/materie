@@ -62,6 +62,12 @@ Baustein, den der Baukasten nicht hat, bau ihn in `scenes/lib/` und melde ihn im
   scrollt. Halte sie darum niedrig: höchstens rund 220 Pixel.
 - Die Szene bleibt unter der Kopfzeile und rechts vom Textpanel. Die Messwert-Anzeige unten rechts
   verdeckt bei kleinen Fenstern einen Teil der Bühne. Lege nichts Wichtiges in diese Ecke.
+- Das Hauptobjekt ist in der Ausgangsansicht ganz zu sehen und liegt in der Mitte des freien
+  Bereichs. Füllt es das ganze Bild, erkennt man seine Form nicht mehr. Was nicht mehr zum
+  aktuellen Schritt gehört, ist ausgeblendet und läuft nicht als Linie oder Schleier durchs Bild.
+- Prüfe die Helligkeit in jedem Look einzeln, in der Ausgangsansicht und in der hellsten
+  Einstellung. Nebula brennt am schnellsten aus und wird bei kleinen Objekten am schnellsten
+  unsichtbar.
 - Atomsorten bekommen ihre Farbe aus `look.colors.elements`.
 - Messwerte, die sich aus der Szene ergeben, stehen in der Messwert-Anzeige (`hud`).
 - Simulationen rechnen mit den Werten aus `FAKTEN.md`. Wo die Darstellung nicht massstäblich ist,

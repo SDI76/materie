@@ -9,7 +9,7 @@ Massen von Teilchen gibt man meist als Energie an, geteilt durch $c^2$. Das erla
 
 $$E = mc^2.$$
 
-Eine Masse $m$ entspricht der Energie $E$; $c$ ist die Lichtgeschwindigkeit, 299'792'458 m/s. Gemessen in [[Elektronenvolt]] (MeV, eine Million eV) sind die Massen handliche Zahlen:
+Eine Masse $m$ entspricht der Energie $E$; $c$ ist die Lichtgeschwindigkeit, 299'792'458 m/s. Gemessen in Megaelektronenvolt (MeV, eine Million [[Elektronenvolt]]) sind die Massen handliche Zahlen:
 
 | Teilchen | in kg | in MeV/c² |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Kleiner geht nicht
 
-Das Proton war das letzte Ding auf der Karte, das eine Grösse hat. Es misst 1,7 Femtometer (fm, ein Billiardstel Meter) und hat Bestandteile: drei [[Quark|Quarks]], gebunden durch Flussröhren der starken Kraft. Sie tragen nur rund ein Prozent seiner Masse, der Rest ist Energie dieser Kraft und der Bewegung der Quarks. Zoomst du auf ein Quark, wird es nicht grösser.
+Das Proton war das letzte Ding auf der Karte, das eine Grösse hat. Es misst 1,7 Femtometer (fm, ein Billiardstel Meter) und hat Bestandteile: drei [[Quark|Quarks]], gebunden durch Flussröhren der starken Kraft. Die Quarks tragen nur rund ein Prozent seiner Masse, der Rest ist Energie dieser Kraft und der Bewegung der Quarks. Zoomst du auf ein Quark, wird es nicht grösser.
 
 Elektronen und Quarks zeigen in keinem Experiment eine Ausdehnung. Man nennt sie darum [[Punktteilchen]]. Das heisst: Falls sie eine Grösse haben, liegt sie unter dem, was sich bisher auflösen lässt, unter 10⁻¹⁸ Metern (Stand 2026). Das ist weniger als ein Tausendstel des Protons.
 
