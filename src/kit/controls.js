@@ -1,4 +1,4 @@
-import { h, choice, de } from '../ui.js';
+import { h, choice, de, keepCase } from '../ui.js';
 
 // Bedienelemente der Szenen. Sie stehen im Textpanel (rund 310 px breit) in einem Behälter
 // <div class="scene-ui kit-ui">; das Aussehen pro Look steht in style.css («Baukasten:
@@ -15,7 +15,9 @@ export function slider({ label, min, max, step, value, unit = '', format, onInpu
     </label>`);
   const input = el.querySelector('input');
   const out = el.querySelector('output');
-  el.querySelector('.kit-slider-name').textContent = label;
+  const name = el.querySelector('.kit-slider-name');
+  name.textContent = label;
+  keepCase(name, label);
   Object.assign(input, { min, max, step, value });
   const digits = (String(step).split('.')[1] ?? '').length;
   const text = (x) => (format ? format(x) : de(x, digits)) + (unit ? ` ${unit}` : '');
@@ -41,6 +43,7 @@ export function buttons({ label, entries, value, onPick, showLabel = true }) {
   const caption = el.querySelector('.kit-caption');
   const row = el.querySelector('.kit-row');
   caption.textContent = label;
+  keepCase(caption, label);
   if (showLabel) {
     caption.id = `kit-caption-${++count}`;
     row.setAttribute('aria-labelledby', caption.id);
@@ -64,6 +67,7 @@ let count = 0;
 export function button({ label, onClick, toggle = false }) {
   const b = h('<button type="button"></button>');
   b.textContent = label;
+  keepCase(b, label);
   let on = false;
   b.set = (value) => {
     on = value;
@@ -97,9 +101,10 @@ export function hud(rows, note) {
       const dt = h('<dt></dt>');
       const dd = h('<dd></dd>');
       dt.textContent = name;
+      keepCase(dt, name);
       dd.textContent = value;
       if (level === 'physik') {
-        dt.className = 'block-physik';
+        dt.classList.add('block-physik');
         dd.className = 'block-physik';
       }
       values.set(name, dd);

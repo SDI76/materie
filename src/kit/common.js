@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { reducedMotion } from '../ui.js';
 
 // Gemeinsame Teile der Bausteine.
 
@@ -12,8 +13,9 @@ export const shared = {
 
 const size = new THREE.Vector2();
 
+// uTime treibt nur Schmuck (Abtaststreifen, laufende Striche). Bei reduzierter Bewegung steht er.
 export function frame(t, stage) {
-  shared.uTime.value = t;
+  shared.uTime.value = reducedMotion.matches ? 0 : t;
   const target = stage.composer?.renderTarget1;
   const height = target ? target.height : stage.renderer.getDrawingBufferSize(size).y;
   shared.uScale.value = height / (2 * Math.tan(THREE.MathUtils.degToRad(stage.camera.fov) / 2));

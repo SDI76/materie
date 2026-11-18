@@ -1,9 +1,14 @@
 # Faktenblatt
 
-Die Zahlen hier sind die einzige Quelle für Inhalte und Simulationen. Sie stammen aus CODATA 2022
-und der Review of Particle Physics (Particle Data Group, Ausgabe 2024), gerundet. Paket 17 prüft
-sie vor der Fertigstellung gegen die aktuellen Ausgaben. Quarkmassen hängen vom Rechenschema ab
-und sind Richtwerte.
+Die Zahlen hier sind die einzige Quelle für Inhalte und Simulationen. Paket 17 hat sie am
+18. November 2026 geprüft: Naturkonstanten gegen CODATA 2022 (physics.nist.gov, die neueste
+Ausgleichung), Teilchendaten gegen die Review of Particle Physics 2026 (Particle Data Group,
+pdg.lbl.gov, Datenstand 30. Mai 2026), gerundet. Quarkmassen hängen vom Rechenschema ab und sind
+Richtwerte. Werte, die nicht aus diesen beiden Quellen stammen, nennen ihre Quelle im Abschnitt
+«Weitere geprüfte Werte» am Ende.
+
+In `particles.json` steht ein Tiefstrich vor einem tiefgestellten Zeichen (`ν_μ`); die Ansichten
+setzen ihn als Tiefstellung.
 
 ## Naturkonstanten
 
@@ -73,20 +78,20 @@ Spin: Quarks und Leptonen 1/2, Photon, Gluon, W und Z 1, Higgs 0.
 | `up` | Up-Quark | u | Quark | 1 | 2,2 MeV | +2/3 | 1968 | SLAC, Stanford |
 | `down` | Down-Quark | d | Quark | 1 | 4,7 MeV | −1/3 | 1968 | SLAC, Stanford |
 | `charm` | Charm-Quark | c | Quark | 2 | 1,27 GeV | +2/3 | 1974 | SLAC (Richter) und Brookhaven (Ting) |
-| `strange` | Strange-Quark | s | Quark | 2 | 94 MeV | −1/3 | 1968 | SLAC; «seltsame» Teilchen seit 1947 bekannt |
+| `strange` | Strange-Quark | s | Quark | 2 | 93 MeV | −1/3 | 1968 | SLAC; «seltsame» Teilchen seit 1947 bekannt |
 | `top` | Top-Quark | t | Quark | 3 | 172,6 GeV | +2/3 | 1995 | Fermilab (CDF, DØ) |
-| `bottom` | Bottom-Quark | b | Quark | 3 | 4,18 GeV | −1/3 | 1977 | Fermilab (Lederman) |
+| `bottom` | Bottom-Quark | b | Quark | 3 | 4,19 GeV | −1/3 | 1977 | Fermilab (Lederman) |
 | `electron` | Elektron | e⁻ | Lepton | 1 | 0,511 MeV | −1 | 1897 | Cambridge (J. J. Thomson) |
 | `muon` | Myon | μ⁻ | Lepton | 2 | 105,7 MeV | −1 | 1936 | Caltech (Anderson, Neddermeyer) |
 | `tau` | Tauon | τ⁻ | Lepton | 3 | 1776,9 MeV | −1 | 1975 | SLAC (Perl) |
 | `nu-e` | Elektron-Neutrino | νₑ | Lepton | 1 | kleiner als 1 eV | 0 | 1956 | Savannah River (Cowan, Reines) |
-| `nu-mu` | Myon-Neutrino | ν_μ | Lepton | 2 | kleiner als 1 eV | 0 | 1962 | Brookhaven (Lederman, Schwartz, Steinberger) |
-| `nu-tau` | Tau-Neutrino | ν_τ | Lepton | 3 | kleiner als 1 eV | 0 | 2000 | Fermilab (DONUT) |
+| `nu-mu` | Myon-Neutrino | ν<sub>μ</sub> | Lepton | 2 | kleiner als 1 eV | 0 | 1962 | Brookhaven (Lederman, Schwartz, Steinberger) |
+| `nu-tau` | Tau-Neutrino | ν<sub>τ</sub> | Lepton | 3 | kleiner als 1 eV | 0 | 2000 | Fermilab (DONUT) |
 | `photon` | Photon | γ | Boson | | 0 | 0 | 1905 | Einstein (Lichtquanten); bestätigt 1923 durch Compton |
 | `gluon` | Gluon | g | Boson | | 0 | 0 | 1979 | DESY, Hamburg (PETRA) |
-| `w` | W-Boson | W± | Boson | | 80,37 GeV | ±1 | 1983 | CERN (UA1, UA2) |
+| `w` | W-Boson | W± | Boson | | 80,36 GeV | ±1 | 1983 | CERN (UA1, UA2) |
 | `z` | Z-Boson | Z⁰ | Boson | | 91,19 GeV | 0 | 1983 | CERN (UA1, UA2) |
-| `higgs` | Higgs-Boson | H | Higgs | | 125,2 GeV | 0 | 2012 | CERN (ATLAS, CMS) |
+| `higgs` | Higgs-Boson | H | Higgs | | 125,1 GeV | 0 | 2012 | CERN (ATLAS, CMS) |
 
 Weitere Angaben für die Steckbriefe:
 
@@ -190,7 +195,7 @@ Rutherford-Streuung:
 - Bindungsenergie pro Nukleon: Deuterium 1,1 MeV, Helium-4 7,07 MeV, Eisen-56 8,790 MeV,
   Nickel-62 8,795 MeV (das Maximum aller Kerne), Uran-238 7,57 MeV. Gerundet haben Eisen-56 und
   Nickel-62 beide 8,79 MeV.
-- Halbwertszeiten: Kohlenstoff-14 5730 Jahre, Uran-238 4,47 Milliarden Jahre, Uran-235 704
+- Halbwertszeiten: Kohlenstoff-14 5700 ± 30 Jahre (NNDC/ENSDF; der ältere Libby-Cambridge-Wert 5730 ist überholt), Uran-238 4,47 Milliarden Jahre, Uran-235 704
   Millionen Jahre, Radon-222 3,8 Tage, Iod-131 8 Tage, Tritium 12,3 Jahre.
 - Betazerfall: Neutron wird zu Proton, Elektron und Antineutrino. Auf Quark-Ebene: Ein Down-Quark
   wird über ein W-Boson zu einem Up-Quark.
@@ -210,8 +215,9 @@ Rutherford-Streuung:
 ## Messen
 
 - Large Hadron Collider (LHC), CERN bei Genf: Ring mit 27 km Umfang, Protonen mit 13,6 TeV
-  Kollisionsenergie (seit 2022), 40 Millionen Strahlkreuzungen pro Sekunde, Magnete mit 8,3 Tesla
-  bei 1,9 Kelvin.
+  Kollisionsenergie (2022 bis Ende Juni 2026), 40 Millionen Strahlkreuzungen pro Sekunde, Magnete
+  mit 8,3 Tesla bei 1,9 Kelvin. Ein Paket umrundet den Ring 11'245-mal pro Sekunde. Seit Juli 2026
+  ruht der Betrieb für den Umbau (Long Shutdown 3).
 - Entdeckungsschwelle in der Teilchenphysik: fünf Standardabweichungen. Ein Zufallsergebnis dieser
   Grösse tritt mit einer Wahrscheinlichkeit von rund 1 zu 3,5 Millionen auf.
 - Rastertunnelmikroskop: 1981, Gerd Binnig und Heinrich Rohrer, IBM Rüschlikon bei Zürich.
@@ -238,8 +244,8 @@ dünn und verschlungen. Myonen dünn, lang und gerade.
 - Neutrinos haben Masse (Oszillationen, nachgewiesen 1998), das Standardmodell sagte null voraus.
 - Auf rund eine Milliarde Teilchen-Antiteilchen-Paare im frühen Universum kam ein überzähliges
   Materieteilchen.
-- Der Ausbau des LHC zu höherer Kollisionsrate (High-Luminosity LHC) soll um 2030 in Betrieb
-  gehen.
+- Der Ausbau des LHC zu höherer Kollisionsrate (High-Luminosity LHC) läuft seit Juli 2026 und soll
+  im Juni 2030 in Betrieb gehen (Quelle: CERN, Zeitplan für Long Shutdown 3).
 
 ## Zeitstrahl
 
@@ -265,13 +271,13 @@ Spalten: Jahr, Ereignis, Personen, Thema, Verweis (Kapitel/Abschnitt). Themen: `
 | 1912 | Röntgenbeugung zeigt das Kristallgitter | Max von Laue | messen | stoffe/kristalle |
 | 1913 | Bohrsches Atommodell | Niels Bohr | atom | atommodelle/bohr |
 | 1919 | Proton als Baustein der Kerne erkannt | Ernest Rutherford | kern | atomkern/nukleonen |
-| 1922 | Spin zeigt sich im Magnetfeld | Stern, Gerlach | quanten | quantenmechanik/spin |
+| 1922 | Silberatome spalten sich im Magnetfeld auf (als Spin gedeutet erst einige Jahre später) | Stern, Gerlach | quanten | quantenmechanik/spin |
 | 1924 | Materie hat Wellennatur | Louis de Broglie | quanten | quantenmechanik/materiewellen |
 | 1925 | Ausschlussprinzip | Wolfgang Pauli | quanten | quantenmechanik/spin |
 | 1926 | Wellengleichung und Wahrscheinlichkeitsdeutung | Schrödinger, Born | quanten | atommodelle/orbitale |
 | 1927 | Unschärferelation | Werner Heisenberg | quanten | quantenmechanik/unschaerfe |
 | 1927 | Elektronen werden am Kristall gebeugt | Davisson, Germer | quanten | quantenmechanik/materiewellen |
-| 1928 | Gleichung sagt Antimaterie voraus | Paul Dirac | teilchen | standardmodell/antimaterie |
+| 1928 | Gleichung für das Elektron; Dirac deutet 1931 Lösungen als Anti-Elektron | Paul Dirac | teilchen | standardmodell/antimaterie |
 | 1930 | Neutrino vorgeschlagen | Wolfgang Pauli | teilchen | standardmodell/leptonen |
 | 1932 | Neutron entdeckt | James Chadwick | kern | atomkern/nukleonen |
 | 1932 | Positron entdeckt | Carl Anderson | teilchen | standardmodell/antimaterie |
@@ -299,3 +305,62 @@ Spalten: Jahr, Ereignis, Personen, Thema, Verweis (Kapitel/Abschnitt). Themen: `
 | 1998 | Neutrinos haben Masse | Super-Kamiokande | teilchen | offene-fragen/neutrinomassen |
 | 2000 | Tau-Neutrino | Fermilab (DONUT) | teilchen | standardmodell/leptonen |
 | 2012 | Higgs-Boson | CERN (ATLAS, CMS) | teilchen | quantenfelder/entdeckung |
+
+## Weitere geprüfte Werte
+
+Paket 17 hat Zahlen nachgeprüft, die in Texten und Szenen stehen, aber oben fehlten. Quelle in
+Klammern; «gerechnet» heisst: aus Werten dieses Blatts abgeleitet.
+
+Konstanten und Rechenhilfen:
+
+- Gravitationskonstante $G$ = 6,674 × 10⁻¹¹ m³/(kg s²) (CODATA 2022).
+- Planck-Länge $\ell_P = \sqrt{\hbar G/c^3}$ = 1,616 × 10⁻³⁵ m (CODATA 2022).
+- $\hbar c$ = 197,327 MeV fm (CODATA 2022).
+- $k_B T$ bei 20 °C: 0,025 eV (gerechnet).
+- Zwischen zwei Protonen im Abstand 1 fm: elektrische Abstossung rund 230 N, Gravitation rund
+  2 × 10⁻³⁴ N (gerechnet).
+- Proton zu Elektron 1836,15, Top-Quark zu Elektron rund 340'000, Top-Quark zu Proton rund 184,
+  Higgs-Boson zu Proton rund 133 (gerechnet).
+
+Atome und Kerne:
+
+- Kernladungszahlen: Wasserstoff 1, Helium 2, Kohlenstoff 6, Sauerstoff 8, Natrium 11,
+  Aluminium 13, Chlor 17, Argon 18, Eisen 26, Krypton 36, Silber 47, Barium 56, Gold 79,
+  Uran 92 (Periodensystem). Gold hat ein einziges stabiles Isotop, Gold-197 (A = 197).
+- Eine Spaltung von Uran-235 nach Einfang eines Neutrons kann Barium-141, Krypton-92 und drei
+  Neutronen ergeben (Lehrbuchbeispiel; Massen- und Ladungszahlen gehen auf).
+- Tröpfchenformel, ein üblicher Satz Koeffizienten: $a_V$ = 15,75, $a_S$ = 17,8, $a_C$ = 0,711,
+  $a_A$ = 23,7 MeV (Lehrbuchwerte, je nach Anpassung leicht verschieden).
+- Reichweite der Kernkraft rund $\hbar/(m_\pi c)$ = 1,4 fm; nach rund 2 fm ist sie abgeklungen
+  (gerechnet).
+- Urknall: Wasserstoff und Helium entstanden im Massenverhältnis rund drei zu eins
+  (Helium-Massenanteil rund 0,25; PDG 2026, Review «Big-Bang Nucleosynthesis»).
+
+Stoffe und Licht:
+
+- Luft (trocken), Anteile der Moleküle: Stickstoff 78 %, Sauerstoff 21 %, Argon 1 %.
+- Graphit: C–C 142 pm in der Schicht, 335 pm zwischen den Schichten.
+- Austrittsarbeit: Natrium rund 2,3 eV, Zink rund 4,3 eV (Handbook of Chemistry and Physics;
+  gemessene Werte schwanken mit der Oberfläche um einige Zehntel eV).
+- Fussball (Grösse 5): 410 bis 450 g, Rechenwert 0,43 kg (IFAB, Spielregeln, Regel 2).
+- Auflösung eines Lichtmikroskops: $d \approx \lambda/(2\,\mathrm{NA})$ nach Abbe, mit der
+  numerischen Apertur NA bis rund 1, also rund $\lambda/2$ (Lehrbuch).
+- Grenze zwischen Ultraviolett und Röntgenlicht: rund 10 nm. Die Grenze ist eine Vereinbarung,
+  die Bereiche überlappen (ISO 21348 setzt sie bei 10 nm; Tabelle nicht online eingesehen).
+- Rastertunnelmikroskop: Ein Zehntel Nanometer mehr Abstand senkt den Strom auf rund ein Zehntel,
+  also $\kappa = \ln 10/(0{,}2\,\mathrm{nm})$ = 11,5 pro nm. Das passt zu einer Austrittsarbeit
+  von rund 5 eV: $\kappa = \sqrt{2 m_e \cdot 5\,\mathrm{eV}}/\hbar$ = 11,5 pro nm (gerechnet).
+
+Felder und Teilchenphysik:
+
+- Masse aus der Kopplung an das Higgs-Feld: Für Quarks und geladene Leptonen gilt
+  $mc^2 = y\,v/\sqrt2$ mit $v$ = 246 GeV; das Top-Quark hat $y \approx 1$, das Elektron
+  $y \approx 3 \times 10^{-6}$. W und Z erhalten ihre Masse ebenfalls über das Higgs-Feld:
+  $m_W c^2 = g v/2$, $m_Z c^2 = \sqrt{g^2 + g'^2}\,v/2$ (PDG 2026, Review «Higgs Bosons: Theory
+  and Searches» und «Electroweak Model»).
+- Auflösung der Beschleuniger (Stand 2026): Grössenordnung 10⁻¹⁹ m. Gerechnet als
+  $\hbar c/E$ mit Stossenergien einzelner Quarks und Gluonen von einigen TeV am LHC; die genauen
+  Grenzen hängen von der Messung ab.
+- Das Standardmodell hat rund 20 freie Parameter (19 ohne Neutrinomassen).
+- Higgs-Boson, übrige Zerfälle (Charm-Quarks, Z und Photon, zwei Myonen und andere): zusammen
+  rund 4 % (gerechnet als Rest der Liste oben).

@@ -1,6 +1,6 @@
 # Antimaterie
 
-Die Tabelle hat eine verborgene zweite Hälfte. Zu jedem Materieteilchen gibt es ein [[Antiteilchen]], gleich schwer, aber mit entgegengesetzter Ladung. Paul Dirac sagte das 1928 aus seiner Gleichung für das Elektron voraus. Carl Anderson fand 1932 das [[Positron]], das positiv geladene Gegenstück zum Elektron.
+Die Tabelle hat eine verborgene zweite Hälfte. Zu jedem Materieteilchen gibt es ein [[Antiteilchen]], gleich schwer, aber mit entgegengesetzter Ladung. Paul Dirac sagte das 1931 voraus, gestützt auf seine Gleichung für das Elektron von 1928. Carl Anderson fand 1932 das [[Positron]], das positiv geladene Gegenstück zum Elektron.
 
 Treffen Teilchen und Antiteilchen aufeinander, verschwinden beide, und ihre Energie wird zu Licht. Das heisst [[Annihilation]]. Es geht auch umgekehrt: Aus energiereichem Licht kann ein Paar aus Teilchen und Antiteilchen entstehen. Die Ladung bleibt dabei erhalten, vorher und nachher ist sie zusammen null, und auch die Energie geht nicht verloren.
 

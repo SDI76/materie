@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { defineScene, point, label, hud } from '../../../../kit/index.js';
 import { particles } from '../../../index.js';
+import { reducedMotion } from '../../../../ui.js';
 import { at } from '../../02-stoffe/scenes/lib/parts.js';
 import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
 import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
@@ -63,7 +64,7 @@ export default defineScene({
 
     onFrame((t, dt, s) => {
       place(view, s, [1.95, 1.15], distance, 0.12);
-      view.rotation.y = 0.3 * Math.sin(t * 0.35);
+      view.rotation.y = reducedMotion.matches ? 0 : 0.3 * Math.sin(t * 0.35);
       for (const l of notes) l.visible = window.innerWidth > 900;
     });
   },

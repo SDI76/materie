@@ -146,11 +146,14 @@ const GRID = {
   gluon: [4, 1], photon: [4, 2], z: [4, 3], w: [4, 4], higgs: [5, 1],
 };
 
+// Symbol mit Tiefstellung wie in particles.json vermerkt: ν_μ → ν<sub>μ</sub>
+const symbolHtml = (s) => s.replace(/_(.)/, '<sub>$1</sub>');
+
 function tile(p) {
   const a = h('<a class="gl-tile"><b></b><span></span><i></i></a>');
   a.href = `#/teilchen/${p.id}`;
   a.style.setProperty('--c', `var(--${CLASSES[p.class].color})`);
-  a.querySelector('b').textContent = p.symbol;
+  a.querySelector('b').innerHTML = symbolHtml(p.symbol);
   a.querySelector('span').textContent = p.name;
   a.querySelector('i').textContent = p.mass.text === '0' ? 'masselos' : p.mass.text;
   a.setAttribute('aria-label', `${p.name}, ${p.symbol}`);
@@ -300,7 +303,7 @@ function factSheet(root, stage, p) {
   panel.querySelector('h1').textContent = p.name;
   const sym = panel.querySelector('.pt-sym');
   if (p.symbol === p.name) sym.remove();
-  else sym.textContent = p.symbol;
+  else sym.innerHTML = symbolHtml(p.symbol);
 
   const facts = panel.querySelector('.pt-facts');
   facts.append(

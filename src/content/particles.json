@@ -90,8 +90,8 @@
     "class": "quark",
     "generation": 2,
     "mass": {
-      "ev": 94000000,
-      "text": "94 MeV/c²"
+      "ev": 93000000,
+      "text": "93 MeV/c²"
     },
     "charge": {
       "value": -0.3333,
@@ -146,8 +146,8 @@
     "class": "quark",
     "generation": 3,
     "mass": {
-      "ev": 4180000000,
-      "text": "4,18 GeV/c²"
+      "ev": 4190000000,
+      "text": "4,19 GeV/c²"
     },
     "charge": {
       "value": -0.3333,
@@ -386,8 +386,8 @@
     "class": "boson",
     "generation": null,
     "mass": {
-      "ev": 80370000000,
-      "text": "80,37 GeV/c²"
+      "ev": 80360000000,
+      "text": "80,36 GeV/c²"
     },
     "charge": {
       "value": 1,
@@ -441,8 +441,8 @@
     "class": "higgs",
     "generation": null,
     "mass": {
-      "ev": 125200000000,
-      "text": "125,2 GeV/c²"
+      "ev": 125100000000,
+      "text": "125,1 GeV/c²"
     },
     "charge": {
       "value": 0,

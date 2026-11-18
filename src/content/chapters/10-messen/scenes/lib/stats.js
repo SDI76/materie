@@ -2,7 +2,7 @@
 // prüfen lässt. Nachgestellte Daten: Photonenpaare mit Massen von 100 bis 160 GeV.
 //
 // Untergrund: glatt fallend, Dichte ∝ e^(−(m − 100)/30 GeV) (Form vereinfacht, Modellwert).
-// Signal: Glocke bei 125,2 GeV (FAKTEN.md) mit 1,7 GeV Breite (Paket 13).
+// Signal: Glocke bei 125,1 GeV (FAKTEN.md) mit 1,7 GeV Breite (Paket 13).
 // Jeder Klick verdoppelt die Datenmenge; der erste bringt im Mittel 100 Untergrund-Ereignisse.
 // Signalanteil so gewählt, dass der erwartete Überschuss nach dem ersten Klick 0,25 und nach dem
 // k-ten 0,25 · 2^((k−1)/2) Standardabweichungen beträgt.
@@ -11,7 +11,7 @@ export const M_LO = 100;
 export const M_HI = 160;
 export const BIN = 2; // GeV
 export const NBINS = (M_HI - M_LO) / BIN;
-export const MASS = 125.2;
+export const MASS = 125.1;
 export const WIDTH = 1.7;
 export const WINDOW = [122, 128]; // Massenfenster für das Zählen, rund ±2 Breiten
 const SIDE = [[100, 120], [130, 160]]; // Seitenbereiche für die Schätzung des Untergrunds

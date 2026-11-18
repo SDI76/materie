@@ -10,7 +10,7 @@ import { glow, color, withGain, POINT_SIZE } from './common.js';
 // Am Objekt: setProgress(0…1) zeichnet nur den Anfang, für Spuren; setGain(wert).
 export function line({ look, color: c, points, closed = false, smooth = true, width = 1, gain = 1 }) {
   const curve = new THREE.CatmullRomCurve3(smooth ? points : straight(points, closed), closed, 'centripetal');
-  const object = BUILD[look.id](curve, c, width);
+  const object = BUILD[look.id](curve, c, width, smooth);
   object.setProgress = (p) => { object.userData.progress.value = p; };
   return withGain(object, gain);
 }
@@ -29,16 +29,18 @@ export function circle(radius, plane = 'xz', segments = 96) {
 }
 
 // Gerade Kanten für smooth: false. Die Kurve bleibt eine Catmull-Rom-Kurve wie bei smooth: true,
-// bekommt aber auf jeder Kante gleichmässig verteilte Zwischenpunkte (mindestens 12, höchstens
-// 0,05 Szeneneinheiten auseinander). Auf geraden Stücken bleibt sie damit gerade, die Ecke rundet
-// sich nur innerhalb des letzten Zwischenstücks.
+// bekommt aber auf jeder Kante gleichmässig verteilte Zwischenpunkte (höchstens 0,05
+// Szeneneinheiten auseinander, und mindestens 12, solange ein Stück dabei nicht kürzer als 0,004
+// wird). Auf geraden Stücken bleibt sie damit gerade, die Ecke rundet sich nur innerhalb des
+// letzten Zwischenstücks. Dichte Polygonzüge (Spuren mit Kanten unter 0,05) bleiben so schlank.
 function straight(points, closed) {
   const out = [];
   const edges = closed ? points.length : points.length - 1;
   for (let i = 0; i < edges; i++) {
     const p = points[i];
     const q = points[(i + 1) % points.length];
-    const n = Math.max(12, Math.ceil(p.distanceTo(q) / 0.05 - 1e-6));
+    const d = p.distanceTo(q);
+    const n = Math.max(1, Math.min(12, Math.ceil(d / 0.004)), Math.ceil(d / 0.05 - 1e-6));
     for (let k = 0; k < n; k++) out.push(p.clone().lerp(q, k / n));
   }
   if (!closed) out.push(points.at(-1).clone());
@@ -77,8 +79,10 @@ void main() {
 }
 `;
 
-function nebula(curve, c, width) {
-  const segments = Math.min(1600, Math.max(64, curve.points.length * 6));
+// Gerade Linien (smooth: false) sind schon in kurze Stücke geteilt (straight); zwei Röhrenstücke
+// pro Punkt genügen. Sechs wie bei weichen Kurven machten den Neuaufbau vieler Spuren langsam.
+function nebula(curve, c, width, smooth) {
+  const segments = Math.min(1600, Math.max(64, curve.points.length * (smooth ? 6 : 2)));
   const progress = { value: 1 };
   const group = new THREE.Group();
   for (const [radius, power, strength] of [[0.006, 1.5, 0.9], [0.026, 3.0, 0.13]]) {

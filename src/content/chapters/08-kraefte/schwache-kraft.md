@@ -9,7 +9,7 @@ Beim Betazerfall wird ein [[teilchen:down|Down-Quark]] über ein [[teilchen:w|W-
 
 $$d \to u + W^-, \qquad W^- \to e^- + \bar\nu_e$$
 
-Die Ladung bleibt in jedem Schritt erhalten: $-\tfrac13 = \tfrac23 - 1$ und $-1 = -1 + 0$. Das W wiegt $80{,}37\,\mathrm{GeV}/c^2$, das Z $91{,}19\,\mathrm{GeV}/c^2$. Daraus folgt eine Reichweite von rund $2{,}5 \cdot 10^{-18}\,\mathrm{m}$ (Kapitel 7, Kraftteilchen). Das Z ist ungeladen und lässt die Teilchensorte unverändert. Beide wurden 1983 am CERN von den Experimenten UA1 und UA2 nachgewiesen.
+Die Ladung bleibt in jedem Schritt erhalten: $-\tfrac13 = \tfrac23 - 1$ und $-1 = -1 + 0$. Das W wiegt $80{,}36\,\mathrm{GeV}/c^2$, das Z $91{,}19\,\mathrm{GeV}/c^2$. Daraus folgt eine Reichweite von rund $2{,}5 \cdot 10^{-18}\,\mathrm{m}$ (Kapitel 7, Abschnitt [«Kraftteilchen»](#/kapitel/standardmodell/bosonen)). Das Z ist ungeladen und lässt die Teilchensorte unverändert. Beide wurden 1983 am CERN von den Experimenten UA1 und UA2 nachgewiesen.
 :::
 
 ::: modell

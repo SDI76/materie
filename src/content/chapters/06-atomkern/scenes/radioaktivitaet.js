@@ -22,7 +22,7 @@ const CAMERA = [0, 0, 3.1];
 const ISOTOPES = {
   rn222: { label: 'Radon-222', half: 3.8, unit: 'Tage', digits: 1 },
   i131: { label: 'Iod-131', half: 8, unit: 'Tage', digits: 0 },
-  c14: { label: 'Kohlenstoff-14', half: 5730, unit: 'Jahre', digits: 0 },
+  c14: { label: 'Kohlenstoff-14', half: 5700, unit: 'Jahre', digits: 0 },
 };
 const KINDS = [['alpha', 'Alpha'], ['beta', 'Beta'], ['gamma', 'Gamma']];
 const CYCLE = 4.5; // Sekunden pro Zerfall in der Nahaufnahme

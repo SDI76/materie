@@ -76,7 +76,9 @@ Hash-Routen, damit die Seite ohne Server-Konfiguration überall läuft.
 | `#/teilchen/<id>` | Steckbrief eines Teilchens |
 | `#/labor` | Baukasten-Labor |
 
-Eine unbekannte Route zeigt den Pfad.
+Eine unbekannte Route zeigt den Pfad. Kapitelseite (mit KaTeX), Zeitstrahl, Glossar und Labor
+lädt `main.js` erst beim ersten Aufruf nach (`import()`); Karte und Pfad sind sofort da. Jede Route
+setzt den Seitentitel.
 
 ## Bühne (`stage.js`)
 
@@ -334,5 +336,13 @@ Fehler beenden das Skript mit Code 1.
 ## Bedienbarkeit
 
 - Alle Schalter sind echte `<button>`-Elemente mit `aria-pressed`, alle Verweise echte Links.
-- Bei `prefers-reduced-motion: reduce` dreht sich nichts von selbst.
+- Bei `prefers-reduced-motion: reduce` dreht sich nichts von selbst, und der Schmuck der Bausteine
+  (Abtaststreifen, laufende Striche, `uTime`) steht still. Die Abfrage steht als `reducedMotion` in
+  `src/ui.js`; eine Szene, die sich selbst wiegt, fragt `reducedMotion.matches`.
+- Wo CSS Grossbuchstaben setzt (Hologramm, Beschriftungen der Bedienelemente und Messwerte),
+  behalten Symbole ihre Schreibung: `keepCase(element, text)` aus `src/ui.js` gibt Texten mit
+  griechischen Buchstaben, Hoch- und Tiefzahlen, `=` oder `/` und Elementsymbolen wie `Na` die
+  Klasse `keep-case`. `label`, `slider`, `buttons`, `button` und `hud` tun das selbst.
+- Jedes Bedienelement zeigt bei Tastaturfokus einen Rahmen (`:focus-visible` in `style.css`).
+- Fehlt WebGL 2, zeigt `main.js` einen Hinweis statt der Seite.
 - Unter 900 Pixeln Breite rückt das Textpanel nach unten, die Szene nach oben (wie in der Studie).

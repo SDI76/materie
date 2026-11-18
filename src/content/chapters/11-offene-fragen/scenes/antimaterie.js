@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { defineScene, point, hud } from '../../../../kit/index.js';
-import { de } from '../../../../ui.js';
+import { de, reducedMotion } from '../../../../ui.js';
 import { at } from '../../02-stoffe/scenes/lib/parts.js';
 import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
 import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
@@ -79,7 +79,7 @@ export default defineScene({
     let clock = 0;
     onFrame((t, dt, s) => {
       place(view, s, [1.8, 1.0], distance, 0.12);
-      view.rotation.y = 0.22 * Math.sin(t * 0.3);
+      view.rotation.y = reducedMotion.matches ? 0 : 0.22 * Math.sin(t * 0.3);
       clock = (clock + Math.min(dt, 0.1)) % CYCLE;
       let gone = 0;
       for (const p of pairs) {

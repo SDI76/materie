@@ -154,12 +154,12 @@
   },
   {
     "year": 1922,
-    "title": "Spin zeigt sich im Magnetfeld",
+    "title": "Silberatome spalten sich im Magnetfeld auf",
     "people": "Stern, Gerlach",
     "topic": "quanten",
     "chapter": "quantenmechanik",
     "section": "spin",
-    "text": "Stern und Gerlach schickten 1922 Silberatome durch ein ungleichmässiges Magnetfeld und fanden auf dem Schirm statt eines verschmierten Flecks zwei getrennte. Teilchen haben also eine eingebaute Drehgrösse, den Spin, und eine Messung findet nur zwei Einstellungen."
+    "text": "Stern und Gerlach schickten 1922 Silberatome durch ein ungleichmässiges Magnetfeld und fanden auf dem Schirm statt eines verschmierten Flecks zwei getrennte. Erst einige Jahre später wurde klar, was dahintersteckt: eine eingebaute Drehgrösse der Teilchen, der Spin, für die eine Messung nur zwei Einstellungen findet."
   },
   {
     "year": 1924,
@@ -208,12 +208,12 @@
   },
   {
     "year": 1928,
-    "title": "Gleichung sagt Antimaterie voraus",
+    "title": "Gleichung für das Elektron",
     "people": "Paul Dirac",
     "topic": "teilchen",
     "chapter": "standardmodell",
     "section": "antimaterie",
-    "text": "Paul Dirac sagte 1928 aus seiner Gleichung für das Elektron voraus, dass es zu jedem Materieteilchen ein Antiteilchen gibt. Damit stand eine Vorhersage im Raum, die Anderson 1932 mit dem Positron bestätigte."
+    "text": "Paul Dirac stellte 1928 eine Gleichung für das Elektron auf, die mit der Relativitätstheorie verträglich ist. Sie hat zusätzliche Lösungen, die Dirac 1931 als Anti-Elektron deutete: gleich schwer, aber positiv geladen. Anderson fand es 1932 als Positron."
   },
   {
     "year": 1930,
@@ -240,7 +240,7 @@
     "topic": "teilchen",
     "chapter": "standardmodell",
     "section": "antimaterie",
-    "text": "Carl Anderson fand 1932 das Positron, das positiv geladene Gegenstück zum Elektron. Damit war Diracs Vorhersage von 1928 bestätigt."
+    "text": "Carl Anderson fand 1932 das Positron, das positiv geladene Gegenstück zum Elektron. Damit war Diracs Vorhersage von 1931 bestätigt."
   },
   {
     "year": 1932,

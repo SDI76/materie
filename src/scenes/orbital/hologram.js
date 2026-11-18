@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { reducedMotion } from '../../ui.js';
 import { RAY_HEAD, makeRayMesh, setOrbitalUniforms, makeNucleus, disposeGroup } from './shared.js';
 
 // Look C: Schalen gleicher Aufenthaltswahrscheinlichkeit (wie Höhenlinien), als Glas-Hologramm.
@@ -91,7 +92,7 @@ export function createHologram(colors) {
     pixelRatio: 1.5,
     bloom: { strength: 0.7, radius: 0.5, threshold: 0.1 },
     setOrbital: (i, orb) => setOrbitalUniforms(shells.material, i, orb),
-    update: (t) => { shells.material.uniforms.uTime.value = t; },
+    update: (t) => { shells.material.uniforms.uTime.value = reducedMotion.matches ? 0 : t; },
     dispose: () => disposeGroup(group),
   };
 }

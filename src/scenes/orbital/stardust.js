@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { reducedMotion } from '../../ui.js';
 import { psi } from '../../physics/orbitals.js';
 import { makeNucleus, disposeGroup } from './shared.js';
 
@@ -109,7 +110,7 @@ export function createStardust(colors) {
     setOrbital: (i, orb) => { orbitalIndex = i; orbital = orb; filled = 0; },
     update: (t, dt, stage) => {
       const { renderer, camera } = stage;
-      material.uniforms.uTime.value = t;
+      material.uniforms.uTime.value = reducedMotion.matches ? 0 : t;
       const h = renderer.getDrawingBufferSize(new THREE.Vector2()).y;
       material.uniforms.uScale.value = h / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
       if (filled < COUNT) measure(7, COUNT / 220);

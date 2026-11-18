@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { LOOKS } from './looks.js';
+import { reducedMotion } from './ui.js';
 
 // Die Bühne: ein Renderer, eine Kamera, Steuerung, Bloom und die Bildschleife für die ganze Seite.
 // Szenen werden mit setScene ein- und ausgehängt (Vertrag in docs/ARCHITEKTUR.md).
@@ -44,8 +45,6 @@ export function createStage(canvas) {
   const flatHost = document.createElement('div');
   flatHost.className = 'flat-stage';
   canvas.after(flatHost);
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let look = null;
   let scene = null;

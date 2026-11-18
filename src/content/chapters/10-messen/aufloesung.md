@@ -9,7 +9,7 @@ Ein Mikroskop trennt zwei Punkte, wenn ihr Abstand $d$ grösser ist als rund die
 
 $$d_{\min} \approx \frac{\lambda}{2}.$$
 
-Für sichtbares Licht liegt die Auflösungsgrenze damit bei rund 200 nm. Ein rotes Blutkörperchen (7 µm) erscheint scharf, ein Grippevirus (100 nm) bleibt ein verwaschener Fleck. Für Atome braucht es Wellenlängen unter rund 0,2 nm. Die liefert Röntgenlicht, wie bei der [[Röntgenbeugung]] in Kapitel 2, oder ein Strahl schneller Teilchen, deren [[Materiewelle]] so kurz ist.
+Für sichtbares Licht liegt die Auflösungsgrenze damit bei rund 200 nm. Ein rotes Blutkörperchen (7 µm) erscheint scharf, ein Grippevirus (100 nm) bleibt ein verwaschener Fleck. Für Atome braucht es Wellenlängen unter rund 0,2 nm. Die liefert Röntgenlicht, wie bei der [[Röntgenbeugung]] in Kapitel 2 (Abschnitt [«Kristalle»](#/kapitel/stoffe/kristalle)), oder ein Strahl schneller Teilchen, deren [[Materiewelle]] so kurz ist.
 :::
 
 ::: modell

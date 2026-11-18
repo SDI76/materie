@@ -9,7 +9,7 @@ Der Zustand eines Elektrons im Molekül heisst [[Molekülorbital]]. Die einfachs
 
 $$\psi_\pm = \frac{\psi_A \pm \psi_B}{\sqrt{2(1 \pm S)}}$$
 
-$S$ misst, wie stark sich die beiden Orbitale überlappen. Die Summe $\psi_+$ ist der bindende Zustand, die Differenz $\psi_-$ der lockernde. Die Aufenthaltswahrscheinlichkeit ist $|\psi|^2$. Auf der Mittelebene zwischen den Kernen sind $\psi_A$ und $\psi_B$ gleich gross, dort ist $\psi_-$ genau null. Im H₂ besetzen beide Elektronen den bindenden Zustand, mit entgegengesetztem Spin.
+$S$ misst, wie stark sich die beiden Orbitale überlappen. Die Summe $\psi_+$ ist der bindende Zustand, die Differenz $\psi_-$ der lockernde. Die Aufenthaltswahrscheinlichkeit ist $|\psi|^2$. Auf der Mittelebene zwischen den Kernen sind $\psi_A$ und $\psi_B$ gleich gross, dort ist $\psi_-$ genau null. Im H₂ besetzen beide Elektronen den bindenden Zustand, mit entgegengesetztem [[Spin]].
 :::
 
 ::: modell

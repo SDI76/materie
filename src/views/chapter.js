@@ -6,8 +6,10 @@ const sectionLink = (chapter, section) =>
   section ? `#/kapitel/${chapter.id}/${section.id}` : `#/kapitel/${chapter.id}`;
 
 // Begriffskarte: ein einziges Element, das bei Maus und Tastaturfokus zum Begriff wandert.
+// Auf breiten Fenstern steht sie rechts neben dem Textpanel, damit sie keine Zeilen verdeckt.
 function termCard(panel) {
-  const card = h('<div class="term-card" role="tooltip" id="term-card" hidden><b></b><span></span></div>');
+  const card = h('<div class="term-card" role="tooltip" id="term-card" hidden><b></b><p></p><p class="term-long"></p></div>');
+  const [name, short, long] = card.children;
   document.body.append(card);
   let current = null;
 
@@ -22,12 +24,20 @@ function termCard(panel) {
     current?.removeAttribute('aria-describedby');
     current = link;
     link.setAttribute('aria-describedby', card.id);
-    card.firstChild.textContent = entry.term;
-    card.lastChild.textContent = entry.short;
+    name.textContent = entry.term;
+    short.textContent = entry.short;
+    long.textContent = entry.long ?? '';
+    long.hidden = !entry.long;
     card.hidden = false;
     const r = link.getBoundingClientRect();
     const w = card.offsetWidth;
     const hgt = card.offsetHeight;
+    const side = panel.getBoundingClientRect().right + 14;
+    if (window.innerWidth > 900 && side + w <= window.innerWidth - 8) {
+      card.style.left = `${side}px`;
+      card.style.top = `${Math.min(Math.max(8, r.top - 12), window.innerHeight - hgt - 8)}px`;
+      return;
+    }
     const left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
     const below = r.bottom + 8 + hgt <= window.innerHeight - 8;
     card.style.left = `${left}px`;
@@ -39,7 +49,7 @@ function termCard(panel) {
   panel.addEventListener('pointerout', (e) => { if (termOf(e) && !termOf(e).contains(e.relatedTarget)) hide(); });
   panel.addEventListener('focusin', (e) => { const t = termOf(e); if (t) show(t); });
   panel.addEventListener('focusout', (e) => { if (termOf(e)) hide(); });
-  panel.addEventListener('scroll', hide);
+  panel.addEventListener('scroll', hide, true);
   const onKey = (e) => { if (e.key === 'Escape') hide(); };
   document.addEventListener('keydown', onKey);
 
@@ -107,7 +117,13 @@ export default function chapterView(root, stage, chapter, sectionId) {
     });
   }
 
+  // Wer mit der Tastatur «weiter» drückt, bleibt auf «weiter», statt oben auf der Seite zu landen.
+  const was = document.activeElement;
+  const again = !root.contains(was) ? null
+    : was.matches('.prev, .next') ? `.${was.className}`
+      : was.closest('.dots') ? '.dots [aria-current]' : null;
   root.replaceChildren(panel);
+  if (again) panel.querySelector(again)?.focus();
   const removeCard = termCard(panel);
 
   let alive = true;

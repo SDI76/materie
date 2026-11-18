@@ -5,7 +5,7 @@ Im letzten Kapitel wirkten Kräfte durch den Austausch von Teilchen. Die Theorie
 Ein Teilchen ist eine Stelle, an der ein Feld angeregt ist: ein [[Wellenpaket]], das durch das Feld läuft. Diese [[Anregung]] gibt es nur in ganzen Portionen. Ein Elektron ist eine Portion des Elektron-Felds, ein Photon eine Portion des Photon-Felds. Ein halbes Elektron gibt es so wenig wie ein halbes Photon.
 
 ::: physik
-Ein Feld ordnet jedem Ort $\vec x$ und jeder Zeit $t$ einen Wert $\phi(\vec x, t)$ zu. In der Quantenfeldtheorie kann die Energie einer Schwingung des Felds mit der Frequenz $f$ nur in ganzen Vielfachen von $hf$ zunehmen ($h$ Planck-Konstante). Jede dieser Portionen ist ein [[Quant]], und ein Zustand mit $n$ Portionen enthält $n$ Teilchen. So wurde aus Plancks Energiepaketen und Einsteins Lichtquanten (Kapitel 5) eine Beschreibung für alle Teilchensorten.
+Ein Feld ordnet jedem Ort $\vec x$ und jeder Zeit $t$ einen Wert $\phi(\vec x, t)$ zu. In der Quantenfeldtheorie kann die Energie einer Schwingung des Felds mit der Frequenz $f$ nur in ganzen Vielfachen von $hf$ zunehmen ($h$ Planck-Konstante). Jede dieser Portionen ist ein [[Quant]], und ein Zustand mit $n$ Portionen enthält $n$ Teilchen. So wurde aus Plancks Energiepaketen und Einsteins Lichtquanten (Kapitel 5, Abschnitt [«Licht in Portionen»](#/kapitel/quantenmechanik/quanten)) eine Beschreibung für alle Teilchensorten.
 :::
 
 ::: modell

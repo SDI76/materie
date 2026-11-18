@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { reducedMotion } from '../../ui.js';
 import { RAY_HEAD, makeRayMesh, setOrbitalUniforms, makeNucleus, disposeGroup } from './shared.js';
 
 // Look A: weiche, leuchtende Wahrscheinlichkeitswolke. Helligkeit = |psi|^2, Farbe = Vorzeichen.
@@ -60,7 +61,7 @@ export function createNebula(colors) {
     pixelRatio: 1, // die Wolke ist weich, volle Auflösung bringt nichts
     bloom: { strength: 0.75, radius: 0.85, threshold: 0.12 },
     setOrbital: (i, orb) => setOrbitalUniforms(cloud.material, i, orb),
-    update: (t) => { cloud.material.uniforms.uTime.value = t; },
+    update: (t) => { cloud.material.uniforms.uTime.value = reducedMotion.matches ? 0 : t; },
     dispose: () => disposeGroup(group),
   };
 }

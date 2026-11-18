@@ -98,7 +98,7 @@ export function makeParticle(kind, phi = Math.random() * Math.PI * 2, pT = 5 + M
 }
 
 // Zusammenstoss mit vier bis acht zufälligen Teilchen. higgs: zwei Photonen in entgegengesetzter
-// Richtung mit je der halben Higgs-Masse (125,2 GeV, FAKTEN.md) als Energie.
+// Richtung mit je der halben Higgs-Masse (125,1 GeV, FAKTEN.md) als Energie.
 export function makeEvent(higgs = false) {
   if (higgs) {
     const phi = Math.random() * Math.PI * 2;

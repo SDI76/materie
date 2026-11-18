@@ -16,7 +16,7 @@ const NUCLEI = [
   { id: 'h3', label: 'H-3', name: 'Tritium', Z: 1, N: 2, half: '12,3 Jahre' },
   { id: 'he4', label: 'He-4', name: 'Helium-4', Z: 2, N: 2 },
   { id: 'c12', label: 'C-12', name: 'Kohlenstoff-12', Z: 6, N: 6 },
-  { id: 'c14', label: 'C-14', name: 'Kohlenstoff-14', Z: 6, N: 8, half: '5730 Jahre' },
+  { id: 'c14', label: 'C-14', name: 'Kohlenstoff-14', Z: 6, N: 8, half: 'rund 5700 Jahre' },
   { id: 'o16', label: 'O-16', name: 'Sauerstoff-16', Z: 8, N: 8 },
   { id: 'fe56', label: 'Fe-56', name: 'Eisen-56', Z: 26, N: 30 },
   { id: 'u235', label: 'U-235', name: 'Uran-235', Z: 92, N: 143, half: '704 Mio. Jahre' },

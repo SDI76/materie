@@ -1,5 +1,7 @@
 // Markdown nach HTML (Vertrag in docs/ARCHITEKTUR.md, Abschnitt «Inhalte»):
 // Titel, Blöcke `::: physik|modell|experiment`, Formeln (KaTeX) und Verweise `[[Begriff]]`.
+// Lädt nur mit der Kapitelseite (main.js), samt KaTeX und seinen Schriften.
+import 'katex/dist/katex.min.css';
 import { Marked } from 'marked';
 import markedKatex from 'marked-katex-extension';
 import { particles, slug, shy } from './index.js';

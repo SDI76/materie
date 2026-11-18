@@ -9,7 +9,7 @@ Die Geschwindigkeit $v$ folgt aus der Energie $E$ und der Ruheenergie des Proton
 
 $$\frac{v}{c} = \sqrt{1 - \left(\frac{mc^2}{E}\right)^2}.$$
 
-Bei 450 GeV ist $v/c = 0{,}9999978$, bei 6,8 TeV (Teraelektronvolt, Billionen eV) $0{,}99999999$: Es fehlen nur noch 0,000001 Prozent zur Lichtgeschwindigkeit. Zwei Strahlen mit je 6,8 TeV ergeben 13,6 TeV Kollisionsenergie, so viel wie seit 2022. Die Magnete erreichen 8,3 Tesla bei 1,9 Kelvin, und ein Paket umrundet den Ring 11'245-mal pro Sekunde.
+Bei 450 GeV ist $v/c = 0{,}9999978$, bei 6,8 TeV (Teraelektronvolt, Billionen eV) $0{,}99999999$: Es fehlen nur noch 0,000001 Prozent zur Lichtgeschwindigkeit. Zwei Strahlen mit je 6,8 TeV ergeben 13,6 TeV Kollisionsenergie, so viel wie von 2022 bis 2026. Die Magnete erreichen 8,3 Tesla bei 1,9 Kelvin, und ein Paket umrundet den Ring 11'245-mal pro Sekunde.
 :::
 
 ::: modell
