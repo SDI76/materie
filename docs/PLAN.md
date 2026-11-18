@@ -87,7 +87,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 03 | [Inhaltssystem und Daten](pakete/03-inhaltssystem.md) | 01 | Sonnet | abgenommen |
 | 04 | [Kapitel 4: Atommodelle](pakete/04-kapitel-atommodelle.md) (Probekapitel) | 02, 03 | Opus | abgenommen |
 | 05 | [Skalenkarte und Kapitel 1](pakete/05-skalenkarte.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 06 | [Kapitel 2: Stoffe und Moleküle](pakete/06-kapitel-stoffe.md) | 04 abgenommen, 18 | Opus | offen |
+| 06 | [Kapitel 2: Stoffe und Moleküle](pakete/06-kapitel-stoffe.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | offen |
 | 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | offen |
 | 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | offen |
@@ -227,3 +227,7 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   - Stationen, die das Bild füllen, laufen auf der Startseite hinter den Einstiegskasten.
   - Nicht von Hand geprüft: Mausrad, Ziehen und die Tab-Reihenfolge der Marken. Geprüft sind
     Pfeiltasten, Klick auf Marken und «Zoom starten» über ausgelöste Ereignisse.
+- Paket 06: Die Szene `zustaende` nutzt die CSS-Klasse `k4-hud` aus Kapitel 4, damit die
+  Messwerte unter 900 px sichtbar bleiben. Kandidat für eine allgemeine Klasse (Paket 17).
+  Kandidaten für den Baukasten: `fit.js` (Objekt im freien Bereich halten), `withBloom` (Bloom pro
+  Look für eine Szene), `boxEdges`.
