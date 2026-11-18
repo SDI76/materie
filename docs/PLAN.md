@@ -92,7 +92,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | offen |
+| 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 12 | [Kapitel 9: Quantenfelder und Higgs](pakete/12-kapitel-quantenfelder.md) | 04 abgenommen, 18 | Opus | offen |
 | 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | offen |
 | 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | offen |
@@ -257,3 +257,9 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   im Baukasten lösen. Die Hauptsitzung hat in `hadronen` «nur in zwei Kombinationen» zu «fast
   immer» abgeschwächt und Tetra- und Pentaquarks im Modell-Hinweis erwähnt.
   Kandidaten für den Baukasten: `flux.js` (Flussröhre), `tag.js`, `table.js` (Teilchentabelle).
+- Paket 11 (Sichtprüfung): Starke Kraft in Nebula: Nach dem Riss sind die zwei Paare weiche
+  Leuchtflecken, Quark und Antiquark nur über die Etiketten zu trennen. Übersicht und
+  Gravitationsachse füllen bei 1440 × 900 nur einen Teil der Fläche. Die Kräfte haben feste
+  Farben (stark `quark`, elektromagnetisch `boson`, schwach `lepton`, Gravitation `neutral`),
+  die DESIGN.md noch nicht kennt. Kandidaten für den Baukasten: `field.js` (Feldlinien),
+  `drag.js` (Ziehen in der Ebene).

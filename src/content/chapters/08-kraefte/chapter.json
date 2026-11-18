@@ -4,5 +4,13 @@
   "title": "Die vier Kräfte",
   "teaser": "Wer mit wem wechselwirkt, wie stark und wie weit.",
   "scale": 1e-15,
-  "sections": []
+  "sections": [
+    "ueberblick",
+    "elektromagnetismus",
+    "starke-kraft",
+    "schwache-kraft",
+    "gravitation",
+    "feynman",
+    "vereinheitlichung"
+  ]
 }
