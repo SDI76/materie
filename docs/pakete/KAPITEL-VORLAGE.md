@@ -33,7 +33,8 @@ Baustein, den der Baukasten nicht hat, bau ihn in `scenes/lib/` und melde ihn im
 3. Pro Abschnitt die Szene bauen, mit `defineScene` und den Bausteinen aus `src/kit/`.
    Diagramme und 2D-Experimente als flache Szene.
 4. `glossary.json` füllen: die im Paket genannten Begriffe, dazu jeder weitere Fachbegriff, den
-   dein Text einführt.
+   dein Text einführt. Steht ein Begriff schon im Glossar eines anderen Kapitels, legst du ihn
+   nicht nochmals an, sondern verweist mit `[[Begriff]]` darauf und nennst ihn im Bericht.
 5. `npm run check` und `npm run build`.
 6. Jeden Abschnitt im Browser in allen drei Looks und beiden Niveaus ansehen.
 
@@ -49,6 +50,10 @@ Baustein, den der Baukasten nicht hat, bau ihn in `scenes/lib/` und melde ihn im
 - `__stage.renderer.info.memory` zählt nur, was schon gerendert wurde. Vor dem Ablesen einige
   Bilder rendern und immer im selben Look vergleichen.
 - Look und Niveau stehen in `localStorage`. Setze beide vor jeder Prüfung ausdrücklich.
+- Ausbrennen lässt sich messen: Lies das fertige Bild aus und zähle den Anteil reinweisser Pixel
+  (alle Kanäle über 245). Flächen, nicht einzelne Funken, sind ein Mangel. Besonders gefährdet
+  sind grosse `body`-Kugeln in Nebula und die hellen Kerne in Sternenstaub.
+- Prüfe auch bei 800 × 600: Nichts Wichtiges darf hinter Textpanel oder Kopfzeile liegen.
 
 ## Regeln für Szenen
 
