@@ -63,7 +63,7 @@ function route() {
 
   let nav = 'pfad';
   if (!name) {
-    map(root);
+    leave = map(root, stage);
     nav = 'karte';
   } else if (chapter) {
     leave = chapterView(root, stage, chapter, b);

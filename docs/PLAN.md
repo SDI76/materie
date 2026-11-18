@@ -86,7 +86,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 02 | [Look-Baukasten](pakete/02-look-baukasten.md) | 01 | Opus | abgenommen |
 | 03 | [Inhaltssystem und Daten](pakete/03-inhaltssystem.md) | 01 | Sonnet | abgenommen |
 | 04 | [Kapitel 4: Atommodelle](pakete/04-kapitel-atommodelle.md) (Probekapitel) | 02, 03 | Opus | abgenommen |
-| 05 | [Skalenkarte und Kapitel 1](pakete/05-skalenkarte.md) | 04 abgenommen, 18 | Opus | offen |
+| 05 | [Skalenkarte und Kapitel 1](pakete/05-skalenkarte.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 06 | [Kapitel 2: Stoffe und Moleküle](pakete/06-kapitel-stoffe.md) | 04 abgenommen, 18 | Opus | offen |
 | 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | offen |
 | 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | offen |
@@ -198,3 +198,13 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   ohne Vite läuft. Wer die Regel ändert, ändert beide Stellen.
 - Ein Subagent kann den Entwicklungsserver nicht selbst starten. Vor dem Delegieren muss er
   laufen, sonst bleibt die Prüfung im Browser beim planenden Modell.
+- Paket 05: Die Glossar-Begriffe «Molekül», «Atomkern» und «Elektronenvolt» stehen jetzt in
+  Kapitel 1 und Kapitel 4 (drei Warnungen in `npm run check`). Paket 16 entscheidet, welcher
+  Eintrag bleibt.
+- Paket 05: Ungeprüft gegen `FAKTEN.md` ist die Massenzahl von Gold, A = 197 (Abschnitt `leere`).
+  Paket 17 prüft sie.
+- Paket 05: Skala, Anzeige und Regler der Zoom-Szene sind eigenes DOM (`.zoom-*`), nicht aus
+  `kit/controls.js`. Die Szene schaltet `stage.controls` und die Hinweiszeile selbst ab. Im Zoom
+  blenden manche Stationen früher aus, als das Paket verlangt («etwa anderthalb Zehnerpotenzen»),
+  damit sich Wolken nicht überlagern. Kandidaten für den Baukasten: `lengthText` und die
+  Helligkeit, die der Grösse im Bild folgt.

@@ -4,5 +4,11 @@
   "title": "Grössen&shy;ordnungen",
   "teaser": "Vom Wassertropfen zum Quark: wie klein ist klein?",
   "scale": 1e-06,
-  "sections": []
+  "sections": [
+    "zehnerpotenzen",
+    "tropfen-bis-atom",
+    "leere",
+    "massen",
+    "punktfoermig"
+  ]
 }
