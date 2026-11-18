@@ -22,6 +22,9 @@ export const LOOKS = {
       higgs: '#ffffff',
       ...COLOR_CHARGE,
       elements: { H: '#d6cff2', C: '#9c96b4', N: '#8f86ff', O: '#ff3a50', Na: '#ff8f3d', Cl: '#5dff9a', other: '#f2ea6a' },
+      forces: { strong: '#ff6a3d', em: '#36e2ff', weak: '#7dff6a', gravity: '#b57bff' },
+      flavors: { e: '#1fc0ff', mu: '#ff7a2a', tau: '#b44dff' },
+      cosmos: { matter: '#ff7a5c', darkMatter: '#8a6bff', darkEnergy: '#3fe0d0' },
     },
   },
   stardust: {
@@ -42,6 +45,9 @@ export const LOOKS = {
       higgs: '#ffffff',
       ...COLOR_CHARGE,
       elements: { H: '#eef8ff', C: '#8e9cab', N: '#5a7dff', O: '#ff5a4a', Na: '#ffb23d', Cl: '#3dffa2', other: '#c99bff' },
+      forces: { strong: '#ff7a3d', em: '#ffe95a', weak: '#40f0b0', gravity: '#b08cff' },
+      flavors: { e: '#3db4ff', mu: '#ff9440', tau: '#b45cff' },
+      cosmos: { matter: '#ffd84d', darkMatter: '#9b6bff', darkEnergy: '#2ee6a8' },
     },
   },
   hologram: {
@@ -62,6 +68,9 @@ export const LOOKS = {
       higgs: '#ffffff',
       ...COLOR_CHARGE,
       elements: { H: '#eefffa', C: '#8fa6a1', N: '#4d8cff', O: '#ff4d6a', Na: '#ffe14d', Cl: '#8cff4d', other: '#ff7ad9' },
+      forces: { strong: '#ff4f7b', em: '#ffd84d', weak: '#4da6ff', gravity: '#9dff7a' },
+      flavors: { e: '#4d9aff', mu: '#e8ff4d', tau: '#ff5ca8' },
+      cosmos: { matter: '#ffe066', darkMatter: '#ff6bb5', darkEnergy: '#3db0ff' },
     },
   },
 };

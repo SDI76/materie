@@ -42,7 +42,7 @@ export default defineScene({
     const distance = Math.hypot(...CAMERA);
     const g = (v) => v[look.id];
     const strong = state.mode === 'strong';
-    const size = g({ nebula: 0.2, stardust: 0.2, hologram: 0.12 });
+    const size = g({ nebula: 0.14, stardust: 0.2, hologram: 0.12 });
     const gain = g({ nebula: 1.15, stardust: 1.4, hologram: 1.1 });
 
     // Massstab unter den Teilchen, ab dem Antiquark
@@ -61,7 +61,7 @@ export default defineScene({
       const p = point({ look, color: c, size, gain: anti ? gain * 0.85 : gain });
       view.add(p);
       if (anti) {
-        const ring = line({ look, color: c, points: circle(0.075, 'xy', 64), closed: true, gain: g({ nebula: 0.5, stardust: 0.8, hologram: 0.8 }) });
+        const ring = line({ look, color: c, points: circle(0.075, 'xy', 64), closed: true, gain: g({ nebula: 1, stardust: 0.8, hologram: 0.8 }) });
         view.add(ring);
         rings.push([ring, p]);
       }
@@ -77,8 +77,8 @@ export default defineScene({
     let update = () => {};
     if (strong) {
       const tubeOptions = {
-        look, color: colors.boson, width: g({ nebula: 1.6, stardust: 1.4, hologram: 1 }), gain: g({ nebula: 0.3, stardust: 0.5, hologram: 0.95 }),
-        field: g({ nebula: 500, stardust: 600, hologram: 700 }), fieldGain: g({ nebula: 0.9, stardust: 0.7, hologram: 0.9 }),
+        look, color: colors.boson, width: g({ nebula: 0.7, stardust: 1.4, hologram: 1 }), gain: g({ nebula: 0.16, stardust: 0.5, hologram: 0.95 }),
+        field: g({ nebula: 500, stardust: 600, hologram: 700 }), fieldGain: g({ nebula: 0.45, stardust: 0.7, hologram: 0.9 }),
       };
       const antiQ = particle(colors.red, 'q̄', true);
       const quark = particle(colors.red, 'q', false);

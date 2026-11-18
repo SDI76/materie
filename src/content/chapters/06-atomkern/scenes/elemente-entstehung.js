@@ -19,6 +19,9 @@ const REGIONS = [
   },
   {
     id: 'explosionen', name: 'Explosionen und Neutronensterne', short: 'Explosionen', from: 57, to: A_MAX, hit: A_MAX, color: 'var(--element-other)', range: 'schwerer als Eisen',
+    // In Sternenstaub ist diese Farbe ein dunkles Violett; mit derselben Deckkraft wie die anderen
+    // Bereiche verschwindet sie fast im Hintergrund. Höchstens 0,3, damit die Schrift lesbar bleibt.
+    boost: { stardust: 1.8 },
     text: 'Jenseits von Eisen kostet die Fusion Energie, statt welche zu liefern. Schwerere Kerne entstehen in Sternexplosionen und beim Zusammenstoss von Neutronensternen.',
   },
 ];
@@ -40,14 +43,16 @@ export default function createScene() {
   const info = h('<div class="k6-info"><b></b><span></span></div>');
   element.append(info);
   let geo = null;
+  let lookId = null;
 
   function regions({ X, yTop, yBot }) {
     return REGIONS.map((r) => {
       const on = state.id === r.id;
+      const k = r.boost?.[lookId] ?? 1;
       const x0 = X(r.from);
       const x1 = X(r.to);
       return `
-        <rect x="${x0}" y="${yTop}" width="${x1 - x0}" height="${yBot - yTop}" style="fill: ${r.color}; opacity: ${on ? 0.24 : state.id ? 0.06 : 0.12}" />
+        <rect x="${x0}" y="${yTop}" width="${x1 - x0}" height="${yBot - yTop}" style="fill: ${r.color}; opacity: ${Math.min(0.3, k * (on ? 0.24 : state.id ? 0.06 : 0.12))}" />
         <line x1="${x1}" y1="${yTop}" x2="${x1}" y2="${yBot}" style="stroke: ${r.color}; stroke-opacity: 0.5; stroke-dasharray: 2 4" />`;
     }).join('');
   }
@@ -138,7 +143,10 @@ export default function createScene() {
     element,
     ui,
     hud: display,
-    setLook() { plot.redraw(); },
+    setLook(look) {
+      lookId = look.id;
+      plot.redraw();
+    },
     update() { plot.update(); },
     dispose() { element.removeEventListener('click', click); },
   };

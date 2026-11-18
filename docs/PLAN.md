@@ -289,3 +289,13 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   (der Zeitstrahl kennt keine Unterrouten). Die Symbole `ν_μ` und `ν_τ` stehen in
   `particles.json` und `FAKTEN.md` mit Unterstrich; besser tiefgestellt (Paket 17). Die
   Hauptsitzung hat den Modell-Hinweis zur Farbladung im Quark-Steckbrief korrigiert.
+- Nachbesserung vor Paket 17 (nach der Sichtprüfung): Neue Farbschlüssel `forces`, `flavors`
+  und `cosmos` in `looks.js`, `style.css` und DESIGN.md; Kräfte, Neutrino-Sorten und Anteile des
+  Universums nutzen sie statt geliehener Teilchenfarben. Behoben: Doppelspalt-Streifen in
+  Nebula, Paare nach dem Riss in `starke-kraft` (Nebula), Galaxie in `dunkle-materie` (Nebula),
+  Neutronen, Tochterkerne und Bereich «Explosionen» in Sternenstaub, Abtaststreifen von
+  `surface` im Hologramm (wirkt auf alle Szenen mit `surface`). Noch offen für Paket 17:
+  Doppelspalt-Streifen in Sternenstaub schwach; Doppelspalt «Wellen» im Hologramm bei 800 × 600
+  mit 0,24 % ausgebrannten Pixeln (älter als die Nachbesserung); dunkle Materie in
+  `dunkle-energie` und die Kurven in `neutrinomassen` in Sternenstaub eher blass; in
+  `starke-kraft` (Nebula, 800 × 600) berühren sich die Etiketten eines Paars fast.

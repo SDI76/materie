@@ -159,8 +159,10 @@ varying float vH;
 varying float vFade;
 varying float vX;
 void main() {
-  float sweep = exp(-abs(vX - (fract(uTime * 0.12) * 2.6 - 1.3)) * 18.0);
-  float b = 0.22 + 0.75 * abs(vH) + 0.6 * sweep;
+  // Die Abtastlinie hebt das Gitter nur leicht an; auf einer flachen Fläche (vH = 0) wäre sie
+  // sonst das hellste im Bild.
+  float sweep = exp(-abs(vX - (fract(uTime * 0.12) * 2.6 - 1.3)) * 12.0);
+  float b = 0.22 + 0.75 * abs(vH) + 0.2 * sweep;
   gl_FragColor = vec4(uColor * b * vFade, 1.0);
 }
 `;

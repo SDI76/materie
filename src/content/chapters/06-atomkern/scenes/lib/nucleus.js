@@ -90,6 +90,11 @@ const SIZE = { nebula: 0.7, stardust: 0.95, hologram: 0.85 };
 // Helligkeit der hintersten Nukleonen und wie schnell sie nach hinten abfällt.
 const DEPTH = { nebula: { floor: 0.03, steep: 1.5 }, stardust: { floor: 0.1, steep: 1.2 }, hologram: { floor: 0.12, steep: 1 } };
 
+// Helligkeit der Neutronen relativ zu den Protonen. In Sternenstaub ist die Farbe neutral ein
+// helles Graublau; gleich hell wie die Protonen wirkt sie fast weiss, und die Neutronen gehen
+// zwischen den Protonen unter. Etwas dunkler bleiben sie als graue Kugeln erkennbar.
+const NEUTRON = { nebula: 1, stardust: 0.6, hologram: 1 };
+
 // Ein Kern aus Z Protonen und N Neutronen. scale: Szeneneinheiten pro fm.
 // Am Objekt: nucleons (Liste mit { object, proton, home }), shade(camera) setzt die Helligkeit
 // nach der Tiefe: vorn hell, hinten gedämpft, damit man die einzelnen Nukleonen erkennt.
@@ -104,7 +109,7 @@ export function nucleus({ look, colors, Z, N, scale, key, gain }) {
     const object = body({ look, color: proton ? colors.pos : colors.neutral, radius: NUCLEON_RADIUS * SIZE[look.id] * scale });
     object.position.copy(q).multiplyScalar(scale);
     group.add(object);
-    return { object, proton, home: object.position.clone(), gain: base };
+    return { object, proton, home: object.position.clone(), gain: proton ? base : base * NEUTRON[look.id] };
   });
   group.radius = radiusOf(A) * scale;
   group.depth = DEPTH[look.id];

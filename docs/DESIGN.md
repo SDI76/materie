@@ -64,6 +64,16 @@ der ganzen Seite dasselbe.
 | `elements.Na` | Natrium | `#ff8f3d` | `#ffb23d` | `#ffe14d` |
 | `elements.Cl` | Chlor | `#5dff9a` | `#3dffa2` | `#8cff4d` |
 | `elements.other` | alle übrigen Atomsorten | `#f2ea6a` | `#c99bff` | `#ff7ad9` |
+| `forces.strong` | starke Kraft | `#ff6a3d` | `#ff7a3d` | `#ff4f7b` |
+| `forces.em` | elektromagnetische Kraft | `#36e2ff` | `#ffe95a` | `#ffd84d` |
+| `forces.weak` | schwache Kraft | `#7dff6a` | `#40f0b0` | `#4da6ff` |
+| `forces.gravity` | Gravitation | `#b57bff` | `#b08cff` | `#9dff7a` |
+| `flavors.e` | Elektron-Neutrino | `#1fc0ff` | `#3db4ff` | `#4d9aff` |
+| `flavors.mu` | Myon-Neutrino | `#ff7a2a` | `#ff9440` | `#e8ff4d` |
+| `flavors.tau` | Tau-Neutrino | `#b44dff` | `#b45cff` | `#ff5ca8` |
+| `cosmos.matter` | gewöhnliche Materie (Anteil am Universum) | `#ff7a5c` | `#ffd84d` | `#ffe066` |
+| `cosmos.darkMatter` | dunkle Materie (Anteil am Universum) | `#8a6bff` | `#9b6bff` | `#ff6bb5` |
+| `cosmos.darkEnergy` | dunkle Energie (Anteil am Universum) | `#3fe0d0` | `#2ee6a8` | `#3db0ff` |
 
 Die Werte für `boson` und `higgs` sind in Paket 02 im Labor (`#/labor`, Baustein `point`) in allen
 drei Looks geprüft: Sie heben sich klar von `quark` und `lepton` ab und bleiben, wie sie sind.
@@ -82,6 +92,22 @@ in `style.css`. Natrium ist orange bis gelb wie seine Flammenfarbe; im Hologramm
 dort orange ist. Bekannte Nähe: Wasserstoff ist fast weiss wie `nucleus` und `higgs`, Kohlenstoff
 grau wie `neutral`, Sauerstoff rot wie die Farbladung `red`. Eine Szene, die Atome und Kerne oder
 Hilfslinien zusammen zeigt, beschriftet sie.
+
+Die vier Kräfte (`forces`), die drei Neutrino-Sorten (`flavors`) und die drei Anteile am
+Universum (`cosmos`) haben eigene Farben, damit keine Szene dafür Teilchenfarben ausleiht. Sie
+stehen als CSS-Variablen `--force-strong`, `--force-em`, `--force-weak`, `--force-gravity`,
+`--flavor-e`, `--flavor-mu`, `--flavor-tau`, `--cosmos-matter`, `--cosmos-dark-matter` und
+`--cosmos-dark-energy` in `style.css`. Innerhalb jeder Gruppe heben sie sich in allen drei Looks
+klar voneinander ab, auch in Sternenstaub. Sie erscheinen nur zusammen mit einer Beschriftung oder
+Legende. Bekannte Nähe: Die Gruppen teilen sich den Farbkreis mit den übrigen Schlüsseln und
+untereinander. In Nebula liegen `forces.em` nah an `flavors.e` und `flavors.mu` nah an
+`forces.strong`, `cosmos.matter` und `elements.Na`. In Sternenstaub liegen `forces.gravity` nah an
+`cosmos.darkMatter`, `forces.weak` nah an `cosmos.darkEnergy` und `flavors.tau` nah an `boson`. Im
+Hologramm liegen `forces.weak` nah an `flavors.e` und `elements.N`, `cosmos.darkMatter` nah an
+`elements.other`. Gleich ist keine dieser Farben einem der Schlüssel `pos`, `neg`, `quark`,
+`lepton`, `boson`, `higgs`, `neutral` oder `accent` ihres Looks. Die Sortenfarben sind in Nebula
+gesättigter und dunkler gewählt als die übrigen Gruppen, weil die Neutrino-Szene sie mischt und
+helle Mischfarben im Leuchten von Nebula zu Weiss ausbrennen.
 
 ## Look-Baukasten
 

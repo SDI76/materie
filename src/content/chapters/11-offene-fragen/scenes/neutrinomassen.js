@@ -13,7 +13,7 @@ import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
 // (Mischmatrix aus drei Drehwinkeln, drei Phasen, die mit der Flugstrecke verschieden schnell
 // laufen). Alle Werte darin sind frei gewählt, nicht gemessen: Sie sollen nur zeigen, dass die
 // Sorte im Flug stetig wechselt und dass die drei Wahrscheinlichkeiten zusammen immer 1 ergeben.
-// Sortenfarben (nur zur Unterscheidung): lepton, quark, boson aus look.colors.
+// Sortenfarben: look.colors.flavors (CSS-Variablen --flavor-e, --flavor-mu, --flavor-tau).
 
 const CAMERA = [0, 0.1, 3.2];
 const X0 = -1.45;
@@ -23,7 +23,7 @@ const PAUSE = 1.5;
 const CYCLES = [0, 1.7, 5.2]; // Umläufe der drei Phasen über die ganze Strecke (frei gewählt)
 const ANGLES = [0.6, 0.8, 0.15]; // Drehwinkel der Mischmatrix in rad (frei gewählt)
 const NAMES = ['Elektron-Neutrino', 'Myon-Neutrino', 'Tau-Neutrino'];
-const KEYS = ['lepton', 'quark', 'boson'];
+const KEYS = ['e', 'mu', 'tau'];
 
 // Mischmatrix U = R23 · R13 · R12, reell
 function mixing() {
@@ -63,7 +63,7 @@ export default defineScene({
     group.add(view);
     const distance = Math.hypot(...CAMERA);
     const g = (v) => v[look.id];
-    const flavor = KEYS.map((k) => new THREE.Color(colors[k]));
+    const flavor = KEYS.map((k) => new THREE.Color(colors.flavors[k]));
     const mix = (p) => {
       const c = new THREE.Color(0, 0, 0);
       p.forEach((w, i) => c.add(flavor[i].clone().multiplyScalar(w)));
@@ -84,12 +84,12 @@ export default defineScene({
     view.add(trail);
 
     // Das Neutrino
-    const nu = point({ look, color: colors.lepton, size: g({ nebula: 0.34, stardust: 0.3, hologram: 0.16 }), gain: g({ nebula: 1, stardust: 1.5, hologram: 1.1 }) });
+    const nu = point({ look, color: colors.flavors.e, size: g({ nebula: 0.34, stardust: 0.3, hologram: 0.16 }), gain: g({ nebula: 1, stardust: 1.5, hologram: 1.1 }) });
     view.add(nu);
 
     // Legende: die drei Sorten
     NAMES.forEach((name, i) => {
-      const p = point({ look, color: colors[KEYS[i]], size: g({ nebula: 0.14, stardust: 0.14, hologram: 0.08 }), gain: g({ nebula: 1, stardust: 1.4, hologram: 1 }) });
+      const p = point({ look, color: colors.flavors[KEYS[i]], size: g({ nebula: 0.14, stardust: 0.14, hologram: 0.08 }), gain: g({ nebula: 1, stardust: 1.4, hologram: 1 }) });
       const x = (i - 1) * 1.15;
       view.add(at(p, x - 0.46, -0.52, 0));
       const l = tag({ text: name });
@@ -133,7 +133,7 @@ export default defineScene({
         xs.push(X(u));
         ys.push(Y(probabilities(u)[i]));
       }
-      return `<path class="k6-curve" style="--c: var(--${k}); stroke-width: 1.8" d="${path(xs, ys)}" />`;
+      return `<path class="k6-curve" style="--c: var(--flavor-${k}); stroke-width: 1.8" d="${path(xs, ys)}" />`;
     }).join('');
     plot.svg.innerHTML = `
       <line class="k6-axis" x1="${P.x0}" y1="${P.y1}" x2="${P.x1}" y2="${P.y1}" />

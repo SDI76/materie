@@ -119,7 +119,7 @@ export default defineScene({
     // Die Summe wächst nur noch langsam (mit n hoch 0,3).
     const brightness = () => {
       const n = Math.max(1, screenHits.count);
-      const k = g({ nebula: 4, stardust: 14, hologram: 18 });
+      const k = g({ nebula: 14, stardust: 14, hologram: 18 });
       screenHits.setBrightness(Math.min(1, k / n ** 0.7));
     };
     // Ein Treffer: zeigen, zählen und merken, damit ein Look-Wechsel ihn wieder zeigt.

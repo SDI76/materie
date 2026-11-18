@@ -48,7 +48,7 @@ export default defineScene({
       // Sternenstaub: Jeder Kern ist eine Kugel aus mindestens 400 Punkten. So klein gezeichnet,
       // liegen sie dicht übereinander und brennen ohne starke Dämpfung zu Weiss aus.
       const parentGain = g({ nebula: 0.8, stardust: 0.13, hologram: 0.6 });
-      const childGain = g({ nebula: 0.22, stardust: 0.05, hologram: 0.25 });
+      const childGain = g({ nebula: 0.22, stardust: 0.085, hologram: 0.25 });
       const nuclei = [];
       for (let i = 0; i < COUNT; i++) {
         const x = ((i % SIDE) - (SIDE - 1) / 2) * GAP;

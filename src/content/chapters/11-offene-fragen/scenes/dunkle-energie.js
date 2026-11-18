@@ -3,12 +3,12 @@ import { createPlot, text, corners } from '../../05-quantenmechanik/scenes/lib/p
 
 // Flache Szene: 100 Felder in einem Quadrat, ein Feld ist ein Prozent. Gewöhnliche Materie 5,
 // dunkle Materie 27, dunkle Energie 68 Felder (Anteile aus FAKTEN.md, Stand 2026). Zusammen 100.
-// Farben: accent, neutral und boson aus look.colors; die drei Anteile haben sonst keine Bedeutung.
+// Farben: look.colors.cosmos, nur hier und mit Legende (siehe DESIGN.md).
 
 const SHARES = [
-  { n: 5, key: 'accent', name: 'gewöhnliche Materie', note: 'was das Standardmodell beschreibt' },
-  { n: 27, key: 'neutral', name: 'dunkle Materie', note: 'Natur unbekannt' },
-  { n: 68, key: 'boson', name: 'dunkle Energie', note: 'Natur unbekannt' },
+  { n: 5, key: 'matter', name: 'gewöhnliche Materie', note: 'was das Standardmodell beschreibt' },
+  { n: 27, key: 'darkMatter', name: 'dunkle Materie', note: 'Natur unbekannt' },
+  { n: 68, key: 'darkEnergy', name: 'dunkle Energie', note: 'Natur unbekannt' },
 ];
 const TOTAL = SHARES.reduce((a, s) => a + s.n, 0); // 100
 
@@ -25,7 +25,7 @@ export default function createScene() {
 
   plot.onDraw((r) => {
     if (!look) return;
-    const c = look.colors;
+    const c = look.colors.cosmos;
     const W = r.x1 - r.x0;
     const H = r.y1 - r.y0;
     const legendW = r.narrow ? 190 : 250;

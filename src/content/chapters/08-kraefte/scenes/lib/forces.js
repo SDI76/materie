@@ -4,10 +4,10 @@
 // «Elementarteilchen».
 
 export const FORCES = [
-  { id: 'strong', name: 'Stark', long: 'die starke Kraft', exp: 0, strength: '1', range: 'rund 10⁻¹⁵ m', carrier: 'Gluonen', acts: 'Farbladung', color: 'quark' },
-  { id: 'em', name: 'Elektromagnetisch', long: 'die elektromagnetische Kraft', exp: -2, strength: '10⁻²', range: 'unbegrenzt', carrier: 'Photon', acts: 'elektrische Ladung', color: 'boson' },
-  { id: 'weak', name: 'Schwach', long: 'die schwache Kraft', exp: -6, strength: '10⁻⁶', range: 'rund 10⁻¹⁸ m', carrier: 'W und Z', acts: 'alle Quarks und Leptonen', color: 'lepton' },
-  { id: 'gravity', name: 'Gravitation', long: 'die Gravitation', exp: -38, strength: '10⁻³⁸', range: 'unbegrenzt', carrier: 'Graviton (vermutet)', acts: 'Masse und Energie', color: 'neutral' },
+  { id: 'strong', name: 'Stark', long: 'die starke Kraft', exp: 0, strength: '1', range: 'rund 10⁻¹⁵ m', carrier: 'Gluonen', acts: 'Farbladung', color: 'force-strong' },
+  { id: 'em', name: 'Elektromagnetisch', long: 'die elektromagnetische Kraft', exp: -2, strength: '10⁻²', range: 'unbegrenzt', carrier: 'Photon', acts: 'elektrische Ladung', color: 'force-em' },
+  { id: 'weak', name: 'Schwach', long: 'die schwache Kraft', exp: -6, strength: '10⁻⁶', range: 'rund 10⁻¹⁸ m', carrier: 'W und Z', acts: 'alle Quarks und Leptonen', color: 'force-weak' },
+  { id: 'gravity', name: 'Gravitation', long: 'die Gravitation', exp: -38, strength: '10⁻³⁸', range: 'unbegrenzt', carrier: 'Graviton (vermutet)', acts: 'Masse und Energie', color: 'force-gravity' },
 ];
 
 export const FEELERS = [
