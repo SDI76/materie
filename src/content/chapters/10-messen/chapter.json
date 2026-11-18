@@ -4,5 +4,14 @@
   "title": "Messen und Entdecken",
   "teaser": "Wie man etwas untersucht, das man nie sehen kann.",
   "scale": 1e-12,
-  "sections": []
+  "sections": [
+    "aufloesung",
+    "spektren",
+    "streuen",
+    "rastertunnel",
+    "nebelkammer",
+    "beschleuniger",
+    "detektoren",
+    "signifikanz"
+  ]
 }

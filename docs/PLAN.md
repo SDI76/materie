@@ -94,7 +94,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 12 | [Kapitel 9: Quantenfelder und Higgs](pakete/12-kapitel-quantenfelder.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | offen |
+| 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | offen |
 | 15 | [Zeitstrahl](pakete/15-zeitstrahl.md) | 03 | Sonnet | offen |
 | 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | offen |
@@ -268,3 +268,8 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   bräunlicher Balken; `entdeckung` in Sternenstaub dunkel. Ungeprüft gegen `FAKTEN.md`:
   $mc^2 = yv/\sqrt2$ und die Aussage, W und Z erhielten ihre Masse vom Higgs-Feld (Paket 17).
   Die rund 4 % Higgs-Zerfälle, die in `FAKTEN.md` fehlen, heissen «übrige Zerfälle».
+- Paket 13 (Sichtprüfung): `beschleuniger` in Nebula eher grell, Pakete in Sternenstaub klein;
+  Fremdatom in `rastertunnel` in Nebula kaum sichtbar; `detektoren` baut eine Kollision in rund
+  50 ms neu auf (möglicher Ruckler, Paket 17). Ungeprüft gegen `FAKTEN.md`: Auflösung λ/2,
+  Grenze Ultraviolett/Röntgen 10 nm, κ = 11,5 pro nm (aus der Paketaussage gerechnet).
+  Kandidaten für den Baukasten: `stats.js` (Poisson, Signifikanz), `units.js` (`lengthText`).
