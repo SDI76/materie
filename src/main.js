@@ -71,7 +71,7 @@ function route() {
     leave = timeline(root);
     nav = 'zeitstrahl';
   } else if (name === 'glossar' || name === 'teilchen') {
-    glossary(root);
+    leave = glossary(root, stage, name, a);
     nav = 'glossar';
   } else if (name === 'labor') {
     leave = lab(root, stage);

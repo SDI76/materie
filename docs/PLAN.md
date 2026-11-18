@@ -97,7 +97,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | abgenommen |
 | 15 | [Zeitstrahl](pakete/15-zeitstrahl.md) | 03 | Sonnet | abgenommen |
-| 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | offen |
+| 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | abgenommen |
 | 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | offen |
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
 
@@ -188,9 +188,9 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   Paket 18). Die Szenen der Kapitel sind so noch nicht gemessen, das macht Paket 17.
 - Der Aufbau einer Szene nach einem Look-Wechsel braucht 7 bis 21 ms und kann einen kurzen Ruckler
   geben. Paket 17 prüft, ob das stört.
-- Die Begriffskarte (Glossar-Verweis im Text) funktioniert mit der Maus. Offen für Paket 16 oder 17:
-  Tastaturfokus prüfen, Rand in Sternenstaub verstärken, `long` anzeigen, Karte verdeckt die
-  folgenden Textzeilen.
+- Die Begriffskarte (Glossar-Verweis im Text) funktioniert mit der Maus. Paket 16 hat den Rand in
+  Sternenstaub verstärkt. Offen für Paket 17 (in `src/views/chapter.js`): Tastaturfokus mit echtem
+  Tab prüfen, `long` anzeigen, Karte verdeckt die folgenden Textzeilen.
 - Kapitel-Agenten teilen sich einen einzigen Browser-Tab. Laufen mehrere gleichzeitig, stören sie
   sich beim Prüfen am Bildschirm. Kapitel darum nacheinander bauen oder höchstens eines davon im
   Browser prüfen lassen.
@@ -285,3 +285,7 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   `neutral`. Drei Texte im Zeitstrahl hat sie geschärft (1898, 1913, 1974). Bei 800 × 600
   scrollt der Zeitstrahl auch senkrecht; die Vorgeschichte (Demokrit) liegt links vor 1800 in
   der Scrollfläche, nicht fest im Fenster.
+- Paket 16: Der Zeitstrahl-Link im Steckbrief führt auf `#/zeitstrahl`, nicht auf den Eintrag
+  (der Zeitstrahl kennt keine Unterrouten). Die Symbole `ν_μ` und `ν_τ` stehen in
+  `particles.json` und `FAKTEN.md` mit Unterstrich; besser tiefgestellt (Paket 17). Die
+  Hauptsitzung hat den Modell-Hinweis zur Farbladung im Quark-Steckbrief korrigiert.
