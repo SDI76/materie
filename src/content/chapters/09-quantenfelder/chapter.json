@@ -4,5 +4,13 @@
   "title": "Quanten&shy;felder und Higgs",
   "teaser": "Teilchen als Anregungen von Feldern, und woher Masse kommt.",
   "scale": 1e-18,
-  "sections": []
+  "sections": [
+    "felder",
+    "gleiche-teilchen",
+    "vakuum",
+    "kopplung",
+    "higgs",
+    "masse",
+    "entdeckung"
+  ]
 }
