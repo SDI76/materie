@@ -95,7 +95,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 12 | [Kapitel 9: Quantenfelder und Higgs](pakete/12-kapitel-quantenfelder.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | offen |
+| 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | abgenommen |
 | 15 | [Zeitstrahl](pakete/15-zeitstrahl.md) | 03 | Sonnet | offen |
 | 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | offen |
 | 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | offen |
@@ -273,3 +273,9 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   50 ms neu auf (möglicher Ruckler, Paket 17). Ungeprüft gegen `FAKTEN.md`: Auflösung λ/2,
   Grenze Ultraviolett/Röntgen 10 nm, κ = 11,5 pro nm (aus der Paketaussage gerechnet).
   Kandidaten für den Baukasten: `stats.js` (Poisson, Signifikanz), `units.js` (`lengthText`).
+- Paket 14 (Sichtprüfung): `dunkle-energie` in Sternenstaub: 27 % und 68 % schwer zu
+  unterscheiden. `dunkle-materie` in Nebula eher ein weisslicher Fleck. Farben ohne festen
+  Schlüssel: Die Neutrino-Sorten nutzen `lepton`, `quark`, `boson`, die Anteile des Universums
+  `accent`, `neutral`, `boson`. Das widerspricht der Regel «eine Farbe bedeutet überall
+  dasselbe»; DESIGN.md braucht dafür Schlüssel (Paket 17). Ungeprüft: Planck-Länge als
+  $\sqrt{\hbar G/c^3}$, LHC-Auflösung rund 10⁻¹⁹ m.
