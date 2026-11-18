@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de" data-look="hologram" data-niveau="anschaulich">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Materie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;600&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div class="atmosphere"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#/">MATERIE</a>
+      <nav class="mainnav" aria-label="Hauptnavigation">
+        <a href="#/" data-nav="karte">Karte</a>
+        <a href="#/pfad" data-nav="pfad">Pfad</a>
+        <a href="#/zeitstrahl" data-nav="zeitstrahl">Zeitstrahl</a>
+        <a href="#/glossar" data-nav="glossar">Glossar</a>
+      </nav>
+      <div class="switches">
+        <div class="looks" id="looks" role="group" aria-label="Look wählen"></div>
+        <div class="niveau" id="niveau" role="group" aria-label="Niveau wählen"></div>
+      </div>
+    </header>
+
+    <div id="view"></div>
+
+    <p class="hint" hidden>Ziehen: drehen · Scrollen: zoomen</p>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

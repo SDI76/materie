@@ -1,0 +1,200 @@
+# Gesamtplan
+
+Stand: 18. November 2026
+
+## Ziel
+
+Eine interaktive Lernseite über die Beschaffenheit der Materie. Wer sie durcharbeitet, versteht:
+
+- woraus Stoffe, Moleküle, Atome, Kerne und Elementarteilchen bestehen,
+- welche Kräfte dort wirken und wie stark sie sind,
+- wie die Grössen und Massen zueinander stehen,
+- wie Menschen auf die Modelle gekommen sind und wie die Teilchen entdeckt wurden,
+- wie man etwas misst, das man nicht sehen kann.
+
+Die Visualisierung ist der Kern der Seite und muss herausragend sein.
+
+## Entscheidungen
+
+Diese Punkte sind mit Stefan geklärt und gelten für alle Pakete.
+
+| Thema | Entscheidung |
+|---|---|
+| Technik | Vite, Three.js (WebGL2), ohne Framework. Formeln mit KaTeX, Texte in Markdown. Kein WebGPU. |
+| Sprache | Deutsch, Schweizer Schreibweise. |
+| Looks | Drei Looks, global umschaltbar: Nebula, Sternenstaub, Hologramm. Start mit Hologramm. |
+| Niveau | Globaler Umschalter «Anschaulich» und «Physik». Physik zeigt zusätzlich Formeln und Herleitungen. |
+| Zugänge | Ein Inhalt, drei Zugänge: Skalenkarte (Startseite), geführter Pfad, historischer Zeitstrahl. |
+| Extras | Interaktive Experimente, Glossar, Teilchen-Steckbriefe. Kein Quiz, kein Lernfortschritt. |
+| Unity/Unreal | Verworfen. Die Seite bleibt im Browser. |
+
+Annahme, noch nicht ausdrücklich bestätigt: «Niveau 1 und 3» ist als Umschalter umgesetzt, bei dem
+«Physik» den anschaulichen Text ergänzt und nicht ersetzt.
+
+## Inhalt: elf Kapitel
+
+1. Grössenordnungen
+2. Stoffe und Moleküle
+3. Chemische Bindung
+4. Atommodelle
+5. Quantenmechanik
+6. Atomkern
+7. Standardmodell
+8. Die vier Kräfte
+9. Quantenfelder und Higgs
+10. Messen und Entdecken
+11. Offene Fragen
+
+Sechs Experimente zum Bedienen: Rutherford-Streuung und Wasserstoff-Spektrum (Kapitel 4),
+Bindungspotential (Kapitel 3), Doppelspalt (Kapitel 5), Nebelkammer und Kollision im Detektor
+(Kapitel 10).
+
+## Stand des Codes
+
+Fundament, Probekapitel und Baukasten-Ergänzung sind gebaut und abgenommen (Pakete 01 bis 04
+und 18). Die Verträge stehen in `ARCHITEKTUR.md`.
+
+- `index.html`, `src/style.css`: Kopfzeile mit Schriftzug, Navigation (Karte, Pfad, Zeitstrahl,
+  Glossar) und den Umschaltern für Look und Niveau. Tokens pro Look inklusive Farbschlüssel.
+- `src/main.js`: Router (Hash-Routen), globaler Zustand Look und Niveau mit `localStorage`.
+- `src/stage.js`: Renderer, Kamera, Steuerung, Bloom, Bildschleife; hängt Szenen ein und aus.
+  Im Entwicklungsmodus als `window.__stage` erreichbar, mit `tick(ms)` zum Rendern von Hand.
+- `src/looks.js`: Look-Tabelle mit Hintergrund, Standard-Bloom, Pixelverhältnis und Farben.
+- `src/ui.js`: DOM-Helfer `h`, `choice`, `de`.
+- `src/kit/`: Look-Baukasten mit Bausteinen (`body`, `point`, `cloud`, `line`, `surface`,
+  `label`), Szenen-Helfer `defineScene` und Bedienelementen (`controls.js`).
+- `src/views/`: Pfad, Kapitelseite und Labor (`#/labor`, zeigt jeden Baustein in jedem Look) sind
+  fertig. Karte, Zeitstrahl und Glossar sind Platzhalter bis zu den Paketen 05, 15 und 16.
+- `src/content/`: `index.js` sammelt Kapitel, Abschnitte, Szenen und Glossare per
+  `import.meta.glob`, `render.js` setzt Markdown mit Formeln, Blöcken und Glossar-Verweisen um.
+  `particles.json` und `timeline.json` sind gefüllt. Elf Kapitel unter `chapters/`; nur
+  `04-atommodelle` ist fertig (sechs Abschnitte) und dient als Muster. Die übrigen haben eine
+  `chapter.json` ohne Abschnitte.
+- `src/scenes/orbital/`: die Orbital-Szene mit eigenen Shadern pro Look. Sie ist abgestimmt und
+  wird nicht mehr verändert.
+- `src/physics/`: Konstanten, Wellenfunktionen (JavaScript und GLSL), Wellenlänge zu Farbe.
+- `scripts/check-content.js`: Inhaltsprüfung (`npm run check`). Stand: 0 Fehler, 43 Warnungen für
+  die noch fehlenden Abschnitte der anderen Kapitel.
+
+Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abgenommen.
+
+## Arbeitspakete
+
+| Nr | Paket | Braucht | Modell | Status |
+|---|---|---|---|---|
+| 01 | [Gerüst](pakete/01-geruest.md) | Studie | Opus | abgenommen |
+| 02 | [Look-Baukasten](pakete/02-look-baukasten.md) | 01 | Opus | abgenommen |
+| 03 | [Inhaltssystem und Daten](pakete/03-inhaltssystem.md) | 01 | Sonnet | abgenommen |
+| 04 | [Kapitel 4: Atommodelle](pakete/04-kapitel-atommodelle.md) (Probekapitel) | 02, 03 | Opus | abgenommen |
+| 05 | [Skalenkarte und Kapitel 1](pakete/05-skalenkarte.md) | 04 abgenommen, 18 | Opus | offen |
+| 06 | [Kapitel 2: Stoffe und Moleküle](pakete/06-kapitel-stoffe.md) | 04 abgenommen, 18 | Opus | offen |
+| 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | offen |
+| 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | offen |
+| 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | offen |
+| 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | offen |
+| 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | offen |
+| 12 | [Kapitel 9: Quantenfelder und Higgs](pakete/12-kapitel-quantenfelder.md) | 04 abgenommen, 18 | Opus | offen |
+| 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | offen |
+| 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | offen |
+| 15 | [Zeitstrahl](pakete/15-zeitstrahl.md) | 03 | Sonnet | offen |
+| 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | offen |
+| 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | offen |
+| 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
+
+Status-Werte: `offen`, `in Arbeit`, `gebaut` (Abnahmepunkte vom Umsetzer geprüft), `abgenommen`
+(von Stefan oder von der Hauptsitzung gesichtet, siehe unten).
+
+Zur Spalte «Modell»: Opus für alles mit Shadern, 3D-Szenen und Simulationen. Sonnet genügt für
+Daten, Textseiten und DOM-Ansichten. Sichtprüfung der visuellen Pakete durch die Hauptsitzung
+oder Stefan, weil Bildqualität sich nicht aus dem Code ablesen lässt.
+
+## Reihenfolge
+
+1. **Fundament, nacheinander:** 01, dann 02 und 03. Die beiden letzten fassen verschiedene Dateien
+   an und können parallel laufen.
+2. **Probekapitel:** 04. Danach schaut Stefan Ton, Tiefe und Optik an. Was er ändern will, fliesst
+   in `INHALT.md` und `DESIGN.md` ein, bevor weitere Kapitel entstehen.
+3. **Baukasten-Ergänzung:** 18, sobald Stefan das Probekapitel abgenommen hat.
+4. **Kapitel, nacheinander:** 05 bis 14, zuerst 05 (die neue Startseite). Jedes Kapitel lebt in
+   einem eigenen Ordner (`src/content/chapters/NN-name/`) und fasst keine gemeinsamen Dateien an.
+   Vom Code her könnten sie parallel laufen, beim Prüfen im Browser stören sie sich aber (siehe
+   «Offene Punkte»). Danach 15 und 16.
+5. **Abschluss:** 17.
+
+## Die Hauptsitzung: übergeben und abnehmen
+
+Eine Sitzung führt durch die Pakete. Sie baut nicht selbst, sondern übergibt jedes Paket an einen
+Subagenten mit dem Modell aus der Tabelle und nimmt das Ergebnis ab. Pro Paket:
+
+1. **Vorbereiten:** Prüfen, dass der Entwicklungsserver auf Port 5173 antwortet, sonst starten
+   (ein Subagent kann das nicht). Den Projektordner ohne `node_modules` als Sicherung kopieren
+   oder, sobald es ein Git-Repository gibt, den Stand committen.
+2. **Übergeben:** mit dem Auftrag aus dem nächsten Abschnitt. Dazu sagen: nur die Dateien des
+   Pakets anfassen, `.claude/launch.json` nicht ändern, keinen zweiten Server starten, den Build
+   in einen Ordner ausserhalb des Projekts schreiben.
+3. **Abnehmen:** Der Bericht des Subagenten ist eine Behauptung, kein Beleg. Die Hauptsitzung
+   prüft selbst:
+   - `npm run check` und `npm run build`.
+   - Jeden Text gegen die Tabelle im Paket und jede Zahl gegen `FAKTEN.md`. Erster Satz knüpft an,
+     Grundtext stimmt ohne Physik-Block, Fehlvorstellungen aus `INHALT.md` sind ausgeräumt.
+   - Jede Szene im Browser in allen drei Looks, nach dem Qualitätsmassstab in `DESIGN.md` und im
+     Vergleich mit Kapitel 04. Vorgehen in `KAPITEL-VORLAGE.md`, Abschnitt «Prüfen im Browser».
+     Besonders hinsehen: ausgebrannte helle Stellen, Szene hinter Kopfzeile oder Textpanel,
+     Bedienelemente ausserhalb des sichtbaren Bereichs, ein Look, der nur umgefärbt ist.
+   - Jedes Experiment einmal bedienen und die Messwerte gegen die Physik halten.
+   - Durch das Kapitel klicken und Look wechseln: Konsole leer, `renderer.info.memory` stabil.
+4. **Nachbessern:** Kleinigkeiten behebt die Hauptsitzung selbst. Genügt eine Szene dem
+   Qualitätsmassstab nicht, geht sie mit einer genauen Beschreibung des Mangels zurück an den
+   Subagenten.
+5. **Lernen:** Was sich für alle Kapitel als Regel erweist, kommt in `KAPITEL-VORLAGE.md`,
+   `INHALT.md` oder `DESIGN.md`, bevor das nächste Paket startet.
+6. **Status** auf `abgenommen` setzen, Offenes unter «Offene Punkte» eintragen.
+
+Anhalten und Stefan fragen: wenn ein Paket etwas verlangt, das den Entscheidungen oben
+widerspricht, wenn eine Szene auch nach zwei Runden nicht genügt, oder wenn ein Fakt in
+`FAKTEN.md` falsch scheint.
+
+**Zwei feste Haltepunkte für eine Sichtprüfung von aussen:** nach der Abnahme von Paket 05 und
+vor dem Start von Paket 17. Die Hauptsitzung committet, meldet «Bereit für die Sichtprüfung» mit
+einer Liste der Abschnitte und wartet, bis Stefan sie weiterschickt. Was die Sichtprüfung
+bemängelt, steht danach unter «Offene Punkte» mit dem Vermerk «Sichtprüfung».
+
+## Ein Paket übergeben
+
+Für einen Subagenten oder eine neue Sitzung genügt dieser Auftrag:
+
+> Lies `CLAUDE.md` und `docs/PLAN.md`. Setze das Arbeitspaket `docs/pakete/NN-name.md` vollständig
+> um und halte dich an die dort genannten Dokumente. Prüfe jeden Abnahmepunkt. Führe den Status in
+> `docs/PLAN.md` nach und berichte, was geprüft ist und was nicht.
+
+Laufen doch einmal mehrere Pakete gleichzeitig, bekommt jeder Agent die ausdrückliche Anweisung,
+nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
+
+## Offene Punkte
+
+- Das Projekt ist seit dem 18. November 2026 ein Git-Repository (Zweig `main`, `.gitignore` für
+  `node_modules` und `dist`). Die Hauptsitzung committet vor dem ersten Paket den Ausgangsstand
+  und danach jedes abgenommene Paket einzeln, damit sich Pakete prüfen und zurückrollen lassen.
+  Kein Push.
+- Schriften laden derzeit von Google Fonts. Paket 17 bindet sie lokal ein.
+- Die Werte in `FAKTEN.md` stammen aus dem Gedächtnis des planenden Modells und sind noch nicht
+  gegen Quellen geprüft. Das macht Paket 17. Bis dahin gelten sie für die Kapitel als verbindlich.
+- Getestet ist die Seite nur in der Browser-Ansicht der Claude-App auf einem M1 Pro. Andere
+  Browser und Mobilgeräte prüft Paket 17.
+- Der Composer rendert mit Pixelverhältnis 1, auch wenn der Renderer 1,5 oder 2 hat. Paket 02 hat
+  entschieden, dass das so bleibt: Die Bausteine sind scharf genug, und die Orbital-Szene ist
+  darauf abgestimmt.
+- Bilder pro Sekunde: Bei sichtbarer Browser-Ansicht zeigt das Labor über 100 (M1 Pro, nach
+  Paket 18). Die Szenen der Kapitel sind so noch nicht gemessen, das macht Paket 17.
+- Der Aufbau einer Szene nach einem Look-Wechsel braucht 7 bis 21 ms und kann einen kurzen Ruckler
+  geben. Paket 17 prüft, ob das stört.
+- Die Begriffskarte (Glossar-Verweis im Text) funktioniert mit der Maus. Offen für Paket 16 oder 17:
+  Tastaturfokus prüfen, Rand in Sternenstaub verstärken, `long` anzeigen, Karte verdeckt die
+  folgenden Textzeilen.
+- Kapitel-Agenten teilen sich einen einzigen Browser-Tab. Laufen mehrere gleichzeitig, stören sie
+  sich beim Prüfen am Bildschirm. Kapitel darum nacheinander bauen oder höchstens eines davon im
+  Browser prüfen lassen.
+- `scripts/check-content.js` enthält eine Kopie von `slug()` aus `src/content/index.js`, weil es
+  ohne Vite läuft. Wer die Regel ändert, ändert beide Stellen.
+- Ein Subagent kann den Entwicklungsserver nicht selbst starten. Vor dem Delegieren muss er
+  laufen, sonst bleibt die Prüfung im Browser beim planenden Modell.

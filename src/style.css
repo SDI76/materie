@@ -1,0 +1,756 @@
+/* Drei Looks: dieselbe Seite, drei visuelle Richtungen über [data-look].
+   Die Farbschlüssel (--accent, --pos, …) entsprechen LOOKS[look].colors in src/looks.js. */
+
+:root {
+  --text: #f1ecff;
+  --muted: #a99fd1;
+  --pos: #ff3fd0;
+  --neg: #2f8cff;
+  --accent: #ff3fd0;
+  --neutral: #a99fd1;
+  --nucleus: #fff3d6;
+  --quark: #ff3fd0;
+  --lepton: #2f8cff;
+  --boson: #ffc247;
+  --higgs: #ffffff;
+  --red: #ff4d4d;
+  --green: #3dff7a;
+  --blue: #4d7dff;
+  --element-h: #d6cff2;
+  --element-c: #9c96b4;
+  --element-n: #8f86ff;
+  --element-o: #ff3a50;
+  --element-na: #ff8f3d;
+  --element-cl: #5dff9a;
+  --element-other: #f2ea6a;
+  --panel: rgba(22, 12, 54, 0.42);
+  --line: rgba(255, 255, 255, 0.14);
+  --font: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 20px;
+  --glow-a: rgba(255, 63, 208, 0.16);
+  --glow-b: rgba(74, 107, 255, 0.2);
+}
+
+[data-look='stardust'] {
+  --text: #e9f6ff;
+  --muted: #7f95a8;
+  --pos: #5ff2ff;
+  --neg: #c4ff3d;
+  --accent: #c4ff3d;
+  --neutral: #7f95a8;
+  --nucleus: #ffffff;
+  --quark: #5ff2ff;
+  --lepton: #c4ff3d;
+  --boson: #ff7ad9;
+  --higgs: #ffffff;
+  --element-h: #eef8ff;
+  --element-c: #8e9cab;
+  --element-n: #5a7dff;
+  --element-o: #ff5a4a;
+  --element-na: #ffb23d;
+  --element-cl: #3dffa2;
+  --element-other: #c99bff;
+  --panel: transparent;
+  --line: rgba(160, 220, 255, 0.2);
+  --font: 'Sora', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 0px;
+  --glow-a: rgba(95, 242, 255, 0.07);
+  --glow-b: rgba(196, 255, 61, 0.04);
+}
+
+[data-look='hologram'] {
+  --text: #eafff9;
+  --muted: #79a79c;
+  --pos: #ff8a1f;
+  --neg: #19ffc6;
+  --accent: #19ffc6;
+  --neutral: #79a79c;
+  --nucleus: #ffffff;
+  --quark: #ff8a1f;
+  --lepton: #19ffc6;
+  --boson: #b48cff;
+  --higgs: #ffffff;
+  --element-h: #eefffa;
+  --element-c: #8fa6a1;
+  --element-n: #4d8cff;
+  --element-o: #ff4d6a;
+  --element-na: #ffe14d;
+  --element-cl: #8cff4d;
+  --element-other: #ff7ad9;
+  --panel: rgba(4, 28, 30, 0.55);
+  --line: rgba(25, 255, 198, 0.3);
+  --font: 'Chakra Petch', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius: 0px;
+  --glow-a: rgba(25, 255, 198, 0.08);
+  --glow-b: rgba(255, 138, 31, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#stage:active { cursor: grabbing; }
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(60% 70% at 78% 18%, var(--glow-a), transparent 70%),
+    radial-gradient(55% 65% at 12% 92%, var(--glow-b), transparent 70%);
+}
+[data-look='hologram'] .atmosphere {
+  background:
+    repeating-linear-gradient(0deg, rgba(25, 255, 198, 0.035) 0 1px, transparent 1px 4px),
+    radial-gradient(60% 70% at 78% 18%, var(--glow-a), transparent 70%),
+    radial-gradient(55% 65% at 12% 92%, var(--glow-b), transparent 70%);
+}
+
+/* Kopfzeile */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 32px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+.mainnav { display: flex; gap: 22px; margin-right: auto; margin-left: 24px; }
+.mainnav a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+}
+.mainnav a:hover { color: var(--text); }
+.mainnav a[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); }
+.switches { display: flex; gap: 18px; }
+.looks, .niveau { display: flex; gap: 6px; }
+.switches button { padding: 6px 12px; font-size: 12px; }
+
+button {
+  font: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+button:hover { color: var(--text); border-color: var(--text); }
+button.on {
+  color: #05030f;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px -4px var(--accent);
+}
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Inhaltspanel */
+.panel {
+  position: fixed;
+  left: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 372px;
+  max-height: calc(100vh - 170px);
+  overflow: auto;
+  padding: 30px 30px 26px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+.eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  margin: 0 0 20px;
+  font-size: 40px;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+.lead, .text p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.55; }
+.lead code, .text code {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.look-note { margin: 0 0 22px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.orbitals { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.orbitals button { font-family: var(--mono); min-width: 52px; padding: 8px 0; }
+.orbital-desc { margin: 0 0 20px; min-height: 3em; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.legend {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 16px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+.legend .pos { background: var(--pos); box-shadow: 0 0 10px var(--pos); }
+.legend .neg { background: var(--neg); box-shadow: 0 0 10px var(--neg); }
+
+/* Blöcke im Text. Das Niveau «Anschaulich» blendet den Physik-Block aus. */
+.block-physik { margin: 0 0 12px; padding-left: 14px; border-left: 1px solid var(--accent); }
+.block-physik p:last-child { margin-bottom: 0; }
+[data-niveau='anschaulich'] .block-physik { display: none; }
+.note { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.scene-ui { margin-top: 10px; }
+
+/* Abschnittsnavigation */
+.section-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.section-nav a { color: var(--muted); text-decoration: none; }
+.section-nav a:hover { color: var(--text); }
+.section-nav .dots { display: flex; gap: 8px; }
+.section-nav .dots a {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.section-nav .dots a[aria-current] { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+/* Seiten ohne Szene: Pfad und Platzhalter */
+.page {
+  position: fixed;
+  left: 32px;
+  top: 96px;
+  bottom: 28px;
+  width: 620px;
+  max-width: calc(100vw - 64px);
+  overflow: auto;
+  padding: 30px 30px 26px;
+}
+.page h1 { margin-bottom: 14px; }
+.path-list { margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.path-list a {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.path-list a:hover { background: var(--panel); }
+.path-num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.path-body strong { display: block; font-size: 17px; font-weight: 600; }
+.path-teaser { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.path-status {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.path-status.ready { color: var(--accent); }
+
+/* Bühnenbereich für flache Szenen, neben dem Textpanel */
+.flat-stage { position: fixed; top: 96px; right: 32px; bottom: 28px; left: 436px; pointer-events: none; }
+.flat-stage > * { pointer-events: auto; }
+
+/* Messwerte unten rechts */
+.hud {
+  position: fixed;
+  right: 32px;
+  bottom: 28px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+}
+.hud dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-size: 10.5px; align-self: center; }
+.hud dd { margin: 0; font-variant-numeric: tabular-nums; }
+.hud .wide { grid-column: 1 / -1; color: var(--muted); font-size: 10.5px; margin-top: 4px; }
+
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* Look B: kein Kasten, nur eine Linie; Text steht frei im Raum. */
+[data-look='stardust'] .panel {
+  border: 0;
+  border-left: 1px solid var(--line);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 6px 0 6px 28px;
+}
+[data-look='stardust'] .page { border-left: 1px solid var(--line); }
+[data-look='stardust'] h1 { font-weight: 300; font-size: 42px; letter-spacing: -0.03em; }
+[data-look='stardust'] button { border-radius: 4px; }
+[data-look='stardust'] .brand { font-weight: 600; }
+
+/* Look C: technische Rahmen mit Eckmarken. */
+[data-look='hologram'] .panel {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+[data-look='hologram'] h1 { text-transform: uppercase; font-weight: 600; font-size: 34px; letter-spacing: 0.02em; line-height: 1.1; }
+[data-look='hologram'] button { border-radius: 0; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
+[data-look='hologram'] .mainnav a { font-family: var(--font); font-size: 12px; }
+[data-look='hologram'] .hud { padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); }
+
+/* Mittlere Breiten: die Kopfzeile bricht um, Panel und Seiten rücken nach unten. */
+@media (max-width: 1180px) {
+  .topbar { flex-wrap: wrap; row-gap: 10px; }
+  .panel { top: calc(50% + 28px); max-height: calc(100vh - 226px); }
+  .page, .flat-stage { top: 140px; }
+}
+
+@media (max-width: 900px) {
+  .topbar { padding: 14px 16px; flex-wrap: wrap; row-gap: 10px; }
+  .mainnav { margin-left: 8px; gap: 16px; }
+  .page { left: 16px; right: 16px; top: 120px; bottom: 16px; width: auto; max-width: none; padding: 20px; }
+  .flat-stage { left: 16px; right: 16px; top: 120px; bottom: 48vh; }
+  .panel {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 16px;
+    transform: none;
+    width: auto;
+    max-height: 46vh;
+    padding: 20px;
+  }
+  h1 { font-size: 28px !important; margin-bottom: 14px; }
+  .hud, .hint { display: none; }
+}
+
+/* --- Inhalt: Blöcke, Formeln, Begriffe (Paket 03) --- */
+:root { --card-bg: rgba(16, 8, 42, 0.92); }
+[data-look='stardust'] { --card-bg: rgba(2, 5, 12, 0.94); }
+[data-look='hologram'] { --card-bg: rgba(2, 13, 16, 0.94); }
+
+.text strong { font-weight: 600; }
+.text em { font-style: italic; }
+.text ul, .text ol { margin: 0 0 12px; padding-left: 20px; font-size: 15.5px; line-height: 1.55; }
+.text li { margin-bottom: 4px; }
+.text li::marker { color: var(--accent); }
+.text table { width: 100%; margin: 0 0 12px; border-collapse: collapse; font-size: 13.5px; line-height: 1.4; }
+.text th, .text td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.text th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Blöcke: physik hat die Akzentlinie (oben), modell und experiment tragen eine Kopfzeile. */
+.block-modell, .block-experiment {
+  margin: 0 0 12px;
+  padding: 10px 14px 4px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) / 3);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.block-modell p:last-child, .block-experiment p:last-child { margin-bottom: 8px; }
+.block-label {
+  margin: 0 0 6px !important;
+  font-family: var(--mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.block-experiment { border-color: var(--accent); }
+[data-look='stardust'] .block-modell, [data-look='stardust'] .block-experiment {
+  border: 0;
+  border-left: 1px dashed var(--muted);
+  border-radius: 0;
+  background: none;
+}
+[data-look='stardust'] .block-experiment { border-left-color: var(--accent); }
+[data-look='hologram'] .block-modell, [data-look='hologram'] .block-experiment { border-radius: 0; }
+
+/* Formeln nehmen die Textfarbe des Looks an; abgesetzte Formeln scrollen waagrecht. */
+.katex { color: inherit; font-size: 1.08em; }
+.katex-display { margin: 8px 0 12px; padding: 2px 0 6px; overflow-x: auto; overflow-y: hidden; }
+.katex-display > .katex { white-space: nowrap; }
+.katex-error { color: var(--red); font-family: var(--mono); font-size: 13px; }
+.text p .katex { white-space: nowrap; }
+
+/* Verweise im Text */
+a.term {
+  color: inherit;
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a.term:hover { color: var(--accent); text-decoration-style: solid; }
+a.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.term-particle { text-decoration-style: solid; color: var(--accent); }
+
+.term-card {
+  position: fixed;
+  z-index: 20;
+  width: 260px;
+  max-width: calc(100vw - 16px);
+  padding: 10px 14px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) / 2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.term-card[hidden] { display: none; }
+.term-card b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+[data-look='hologram'] .term-card, [data-look='stardust'] .term-card { border-radius: 0; }
+
+/* --- Baukasten und Labor (Paket 02) --- */
+
+/* Etiketten-Ebene über dem Canvas (stage.js). Fängt keine Mausereignisse ab. */
+.label-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* Baustein label: steht über seinem Punkt, ein kurzer Strich zeigt nach unten auf den Punkt. */
+.kit-label {
+  padding-bottom: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--text);
+}
+.kit-label span { display: block; }
+.kit-label::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 10px;
+  background: linear-gradient(var(--line), var(--accent));
+}
+.kit-label.value { font-family: var(--mono); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+/* Nebula: weiche Glaspille mit Leuchten. */
+[data-look='nebula'] .kit-label span {
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px -6px var(--accent);
+}
+[data-look='nebula'] .kit-label::after { background: linear-gradient(transparent, var(--accent)); opacity: 0.8; }
+
+/* Sternenstaub: kein Kasten, freier Text mit feinem Strich. */
+[data-look='stardust'] .kit-label { font-weight: 300; letter-spacing: 0.04em; }
+[data-look='stardust'] .kit-label span { padding: 0 2px; text-shadow: 0 0 6px #000; }
+[data-look='stardust'] .kit-label.value span { color: var(--accent); }
+[data-look='stardust'] .kit-label::after { background: var(--muted); height: 8px; }
+
+/* Hologramm: Rahmen mit abgeschnittener Ecke, Grossbuchstaben. */
+[data-look='hologram'] .kit-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+[data-look='hologram'] .kit-label.value { text-transform: none; letter-spacing: 0.02em; }
+[data-look='hologram'] .kit-label span {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+}
+[data-look='hologram'] .kit-label::after { background: var(--accent); }
+
+/* Labor */
+.lab-parts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.lab-parts button { font-family: var(--mono); padding: 7px 12px; }
+.lab-colors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+  padding: 16px 4px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+.lab-colors li { display: flex; align-items: center; gap: 7px; }
+.lab-colors i { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.lab-colors .hex { margin-left: auto; color: var(--muted); }
+.lab-controls { margin-bottom: 14px; }
+
+@media (max-width: 1200px) {
+  /* Die Hinweiszeile würde sonst unter die Messwerte geraten. */
+  .hint { display: none; }
+}
+
+/* --- Baukasten: Bedienelemente (Paket 18) --- */
+
+/* Behälter der Bedienelemente im Textpanel (<div class="scene-ui kit-ui">). Die Knöpfe selbst
+   tragen die Form des Looks aus den allgemeinen Regeln für button. */
+.kit-ui { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.kit-ui[hidden] { display: none; }
+.kit-buttons { display: flex; flex-direction: column; gap: 10px; }
+.kit-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.kit-row button { padding: 7px 13px; }
+.kit-caption {
+  margin: 0 0 -4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kit-slider { display: block; }
+.kit-slider[hidden] { display: none; }
+.kit-slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kit-slider output { color: var(--text); letter-spacing: 0.02em; text-transform: none; font-size: 12px; font-variant-numeric: tabular-nums; }
+.kit-slider input { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.kit-slider input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* Messwert-Anzeige einer Szene. Zeilen nur für «Physik» tragen block-physik, aber nicht dessen
+   Linie am Rand. */
+.kit-hud { max-width: 340px; }
+.kit-hud .block-physik { margin: 0; padding: 0; border: 0; }
+.kit-hud .wide { max-width: 320px; margin-left: auto; text-align: right; }
+/* Spuren und Bahnen laufen unter der Anzeige durch: In Nebula ein Glaspanel wie das Textpanel,
+   in Sternenstaub (ohne Kasten) ein dunkler Schatten unter der Schrift. */
+[data-look='nebula'] .kit-hud {
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) / 2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+[data-look='stardust'] .kit-hud { text-shadow: 0 0 4px #000, 0 0 10px #000; }
+
+/* --- Kapitel 04: Atommodelle --- */
+
+/* Schalen: Element neben dem Regler */
+.k4-element-card { display: flex; align-items: center; gap: 14px; }
+.k4-symbol {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) / 2);
+}
+.k4-element-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.k4-name { font-size: 16px; font-weight: 600; }
+.k4-config { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.k4-noble {
+  margin-left: auto;
+  padding: 3px 9px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+.k4-noble[hidden] { display: none; }
+[data-look='hologram'] .k4-symbol, [data-look='hologram'] .k4-noble { border-radius: 0; }
+[data-look='stardust'] .k4-noble { border-radius: 4px; }
+
+/* Rutherford: Verteilung der Ablenkwinkel */
+.k4-chart { margin-top: 8px !important; }
+.k4-chart svg { display: block; width: 260px; height: 128px; margin-left: auto; overflow: visible; }
+.k4-chart .k4-grid line { stroke: var(--line); stroke-width: 1; }
+.k4-chart .k4-axis line { stroke: var(--muted); stroke-width: 1; }
+.k4-chart .k4-axis .k4-mark { stroke-dasharray: 2 3; opacity: 0.7; }
+.k4-chart text { fill: var(--muted); font-family: var(--mono); font-size: 9px; }
+.k4-chart .k4-bars rect { fill: var(--pos); opacity: 0.75; }
+.k4-chart .k4-curve { fill: none; stroke: var(--text); stroke-width: 1.5; }
+[data-niveau='anschaulich'] .k4-chart .k4-curve { display: none; }
+.k4-legend { margin: 2px 0 0; display: flex; justify-content: flex-end; gap: 6px; align-items: center; font-size: 10px; }
+.k4-legend > .block-physik { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; }
+[data-niveau='anschaulich'] .k4-legend > .block-physik { display: none; }
+.k4-key-bar, .k4-key-curve { display: inline-block; width: 12px; height: 8px; }
+.k4-key-bar { background: var(--pos); opacity: 0.75; }
+.k4-key-curve { height: 0; border-top: 1.5px solid var(--text); }
+
+/* Bohr: Spektrum-Streifen */
+.k4-spectrum { margin-top: 10px !important; width: var(--w); position: relative; font-family: var(--mono); }
+.k4-spectrum-labels { position: relative; height: 26px; }
+.k4-spectrum-labels span {
+  position: absolute;
+  bottom: 2px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--muted);
+}
+.k4-spectrum-labels span.low { bottom: 13px; }
+.k4-spectrum-labels span.now { color: var(--text); }
+.k4-spectrum-strip { position: relative; height: 26px; display: flex; gap: 0; }
+.k4-spectrum-strip .k4-edge { width: var(--edge); border: 1px dashed var(--line); }
+.k4-spectrum-strip .k4-visible { flex: 1; opacity: 0.18; }
+.k4-lines { position: absolute; inset: 0; }
+.k4-lines i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; }
+.k4-lines i.vis { background: var(--c); box-shadow: 0 0 6px var(--c), 0 0 14px var(--c); }
+.k4-lines i.out { background: var(--muted); opacity: 0.8; }
+.k4-lines i.now { width: 3px; margin-left: -1.5px; }
+.k4-lines i.out.now { background: var(--text); opacity: 1; }
+.k4-spectrum-scale { display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px; color: var(--muted); }
+.k4-spectrum-scale span:nth-child(2) { margin-left: calc(var(--edge) - 60px); }
+.k4-spectrum-scale span:nth-child(3) { margin-right: calc(var(--edge) - 52px); }
+
+/* Unter 900 px blendet die Seite die Messwerte aus. Diagramm und Spektrum gehören hier aber zum
+   Experiment: Die Anzeige bleibt, kleiner, oben rechts über der Szene. */
+@media (max-width: 900px) {
+  .hud.k4-hud {
+    display: grid;
+    top: 118px;
+    right: 12px;
+    bottom: auto;
+    transform: scale(0.78);
+    transform-origin: top right;
+  }
+}
+
+/* --- Seitengerüst, nach der Abnahme von Kapitel 04 --- */
+
+/* Hintergrundfarbe des Looks, dieselbe wie in looks.js. */
+:root { --bg: #06041a; }
+[data-look='stardust'] { --bg: #02050c; }
+[data-look='hologram'] { --bg: #020d10; }
+
+/* Die Kopfzeile bleibt lesbar, auch wenn eine Szene bis an den oberen Rand reicht. */
+.topbar {
+  z-index: 5;
+  padding-bottom: 40px;
+  background: linear-gradient(to bottom, var(--bg) 45%, transparent);
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+
+/* Textpanel: Der Text scrollt, Bedienelemente der Szene und Navigation bleiben sichtbar. */
+@media (min-width: 901px) {
+  .panel { display: flex; flex-direction: column; overflow: hidden; }
+  .panel > * { flex: none; }
+  .panel > .text {
+    flex: 1 1 auto;
+    min-height: 120px;
+    overflow: auto;
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+  .panel > .scene-ui { max-height: 44vh; overflow: auto; }
+  .panel.lab-panel { display: block; overflow: auto; }
+}
+
+/* Sternenstaub hat kein Kasten-Panel. Ein Verlauf hält den Text lesbar, wenn eine Szene darunter läuft. */
+@media (min-width: 901px) {
+  [data-look='stardust'] .panel {
+    background: linear-gradient(to right, var(--bg) 65%, transparent);
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "atommodelle",
+  "number": 4,
+  "title": "Atom&shy;modelle",
+  "teaser": "Von der unteilbaren Kugel zur Wahrscheinlichkeitswolke.",
+  "scale": 1e-10,
+  "sections": [
+    "dalton",
+    "thomson",
+    "rutherford",
+    "bohr",
+    "orbitale",
+    "schalen"
+  ]
+}

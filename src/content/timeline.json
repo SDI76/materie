@@ -1,0 +1,410 @@
+[
+  {
+    "year": -400,
+    "title": "Idee unteilbarer Teilchen: «atomos»",
+    "people": "Leukipp, Demokrit",
+    "topic": "atom",
+    "chapter": "atommodelle",
+    "section": "dalton"
+  },
+  {
+    "year": 1803,
+    "title": "Atomhypothese erklärt feste Mengenverhältnisse",
+    "people": "John Dalton",
+    "topic": "atom",
+    "chapter": "atommodelle",
+    "section": "dalton"
+  },
+  {
+    "year": 1814,
+    "title": "Dunkle Linien im Sonnenspektrum",
+    "people": "Joseph von Fraunhofer",
+    "topic": "messen",
+    "chapter": "messen",
+    "section": "spektren"
+  },
+  {
+    "year": 1859,
+    "title": "Spektralanalyse: jedes Element hat eigene Linien",
+    "people": "Kirchhoff, Bunsen",
+    "topic": "messen",
+    "chapter": "messen",
+    "section": "spektren"
+  },
+  {
+    "year": 1869,
+    "title": "Periodensystem der Elemente",
+    "people": "Dmitri Mendelejew",
+    "topic": "atom",
+    "chapter": "atommodelle",
+    "section": "schalen"
+  },
+  {
+    "year": 1896,
+    "title": "Radioaktivität entdeckt",
+    "people": "Henri Becquerel",
+    "topic": "kern",
+    "chapter": "atomkern",
+    "section": "radioaktivitaet"
+  },
+  {
+    "year": 1897,
+    "title": "Elektron entdeckt",
+    "people": "J. J. Thomson",
+    "topic": "teilchen",
+    "chapter": "atommodelle",
+    "section": "thomson"
+  },
+  {
+    "year": 1898,
+    "title": "Polonium und Radium entdeckt",
+    "people": "Marie und Pierre Curie",
+    "topic": "kern",
+    "chapter": "atomkern",
+    "section": "radioaktivitaet"
+  },
+  {
+    "year": 1900,
+    "title": "Energie kommt in Portionen",
+    "people": "Max Planck",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "quanten"
+  },
+  {
+    "year": 1905,
+    "title": "Lichtquanten erklären den Photoeffekt",
+    "people": "Albert Einstein",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "quanten"
+  },
+  {
+    "year": 1908,
+    "title": "Brownsche Bewegung vermessen: Atome sind real",
+    "people": "Einstein, Jean Perrin",
+    "topic": "atom",
+    "chapter": "stoffe",
+    "section": "temperatur"
+  },
+  {
+    "year": 1909,
+    "title": "Alphateilchen prallen von Goldfolie zurück",
+    "people": "Geiger, Marsden",
+    "topic": "atom",
+    "chapter": "atommodelle",
+    "section": "rutherford"
+  },
+  {
+    "year": 1911,
+    "title": "Kernmodell des Atoms",
+    "people": "Ernest Rutherford",
+    "topic": "atom",
+    "chapter": "atommodelle",
+    "section": "rutherford"
+  },
+  {
+    "year": 1911,
+    "title": "Nebelkammer macht Teilchenspuren sichtbar",
+    "people": "C. T. R. Wilson",
+    "topic": "messen",
+    "chapter": "messen",
+    "section": "nebelkammer"
+  },
+  {
+    "year": 1912,
+    "title": "Röntgenbeugung zeigt das Kristallgitter",
+    "people": "Max von Laue",
+    "topic": "messen",
+    "chapter": "stoffe",
+    "section": "kristalle"
+  },
+  {
+    "year": 1913,
+    "title": "Bohrsches Atommodell",
+    "people": "Niels Bohr",
+    "topic": "atom",
+    "chapter": "atommodelle",
+    "section": "bohr"
+  },
+  {
+    "year": 1919,
+    "title": "Proton als Baustein der Kerne erkannt",
+    "people": "Ernest Rutherford",
+    "topic": "kern",
+    "chapter": "atomkern",
+    "section": "nukleonen"
+  },
+  {
+    "year": 1922,
+    "title": "Spin zeigt sich im Magnetfeld",
+    "people": "Stern, Gerlach",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "spin"
+  },
+  {
+    "year": 1924,
+    "title": "Materie hat Wellennatur",
+    "people": "Louis de Broglie",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "materiewellen"
+  },
+  {
+    "year": 1925,
+    "title": "Ausschlussprinzip",
+    "people": "Wolfgang Pauli",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "spin"
+  },
+  {
+    "year": 1926,
+    "title": "Wellengleichung und Wahrscheinlichkeitsdeutung",
+    "people": "Schrödinger, Born",
+    "topic": "quanten",
+    "chapter": "atommodelle",
+    "section": "orbitale"
+  },
+  {
+    "year": 1927,
+    "title": "Unschärferelation",
+    "people": "Werner Heisenberg",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "unschaerfe"
+  },
+  {
+    "year": 1927,
+    "title": "Elektronen werden am Kristall gebeugt",
+    "people": "Davisson, Germer",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "materiewellen"
+  },
+  {
+    "year": 1928,
+    "title": "Gleichung sagt Antimaterie voraus",
+    "people": "Paul Dirac",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "antimaterie"
+  },
+  {
+    "year": 1930,
+    "title": "Neutrino vorgeschlagen",
+    "people": "Wolfgang Pauli",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "leptonen"
+  },
+  {
+    "year": 1932,
+    "title": "Neutron entdeckt",
+    "people": "James Chadwick",
+    "topic": "kern",
+    "chapter": "atomkern",
+    "section": "nukleonen"
+  },
+  {
+    "year": 1932,
+    "title": "Positron entdeckt",
+    "people": "Carl Anderson",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "antimaterie"
+  },
+  {
+    "year": 1932,
+    "title": "Zyklotron beschleunigt Protonen auf über 1 MeV",
+    "people": "Ernest Lawrence",
+    "topic": "messen",
+    "chapter": "messen",
+    "section": "beschleuniger"
+  },
+  {
+    "year": 1935,
+    "title": "Theorie der Kernkraft",
+    "people": "Hideki Yukawa",
+    "topic": "kern",
+    "chapter": "atomkern",
+    "section": "kernkraft"
+  },
+  {
+    "year": 1936,
+    "title": "Myon entdeckt",
+    "people": "Anderson, Neddermeyer",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "leptonen"
+  },
+  {
+    "year": 1938,
+    "title": "Kernspaltung",
+    "people": "Hahn, Strassmann, Meitner, Frisch",
+    "topic": "kern",
+    "chapter": "atomkern",
+    "section": "spaltung-fusion"
+  },
+  {
+    "year": 1947,
+    "title": "Pion entdeckt",
+    "people": "Powell, Lattes, Occhialini",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "hadronen"
+  },
+  {
+    "year": 1948,
+    "title": "Quantenelektrodynamik",
+    "people": "Feynman, Schwinger, Tomonaga",
+    "topic": "teilchen",
+    "chapter": "kraefte",
+    "section": "elektromagnetismus"
+  },
+  {
+    "year": 1952,
+    "title": "Blasenkammer",
+    "people": "Donald Glaser",
+    "topic": "messen",
+    "chapter": "messen",
+    "section": "nebelkammer"
+  },
+  {
+    "year": 1956,
+    "title": "Neutrino nachgewiesen",
+    "people": "Cowan, Reines",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "leptonen"
+  },
+  {
+    "year": 1961,
+    "title": "Doppelspaltversuch mit Elektronen",
+    "people": "Claus Jönsson",
+    "topic": "quanten",
+    "chapter": "quantenmechanik",
+    "section": "doppelspalt"
+  },
+  {
+    "year": 1964,
+    "title": "Quarkmodell",
+    "people": "Gell-Mann, Zweig",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "quarks"
+  },
+  {
+    "year": 1964,
+    "title": "Higgs-Mechanismus",
+    "people": "Higgs, Englert, Brout",
+    "topic": "teilchen",
+    "chapter": "quantenfelder",
+    "section": "higgs"
+  },
+  {
+    "year": 1967,
+    "title": "Elektroschwache Theorie",
+    "people": "Weinberg, Salam, Glashow",
+    "topic": "teilchen",
+    "chapter": "kraefte",
+    "section": "vereinheitlichung"
+  },
+  {
+    "year": 1968,
+    "title": "Quarks im Proton nachgewiesen",
+    "people": "SLAC",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "quarks"
+  },
+  {
+    "year": 1973,
+    "title": "Asymptotische Freiheit der starken Kraft",
+    "people": "Gross, Wilczek, Politzer",
+    "topic": "teilchen",
+    "chapter": "kraefte",
+    "section": "starke-kraft"
+  },
+  {
+    "year": 1974,
+    "title": "Charm-Quark (J/ψ)",
+    "people": "Richter, Ting",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "generationen"
+  },
+  {
+    "year": 1975,
+    "title": "Tauon entdeckt",
+    "people": "Martin Perl",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "leptonen"
+  },
+  {
+    "year": 1977,
+    "title": "Bottom-Quark",
+    "people": "Leon Lederman",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "generationen"
+  },
+  {
+    "year": 1979,
+    "title": "Gluon nachgewiesen",
+    "people": "DESY",
+    "topic": "teilchen",
+    "chapter": "kraefte",
+    "section": "starke-kraft"
+  },
+  {
+    "year": 1981,
+    "title": "Rastertunnelmikroskop",
+    "people": "Binnig, Rohrer",
+    "topic": "messen",
+    "chapter": "messen",
+    "section": "rastertunnel"
+  },
+  {
+    "year": 1983,
+    "title": "W- und Z-Boson",
+    "people": "CERN (Rubbia, van der Meer)",
+    "topic": "teilchen",
+    "chapter": "kraefte",
+    "section": "schwache-kraft"
+  },
+  {
+    "year": 1995,
+    "title": "Top-Quark",
+    "people": "Fermilab",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "generationen"
+  },
+  {
+    "year": 1998,
+    "title": "Neutrinos haben Masse",
+    "people": "Super-Kamiokande",
+    "topic": "teilchen",
+    "chapter": "offene-fragen",
+    "section": "neutrinomassen"
+  },
+  {
+    "year": 2000,
+    "title": "Tau-Neutrino",
+    "people": "Fermilab (DONUT)",
+    "topic": "teilchen",
+    "chapter": "standardmodell",
+    "section": "leptonen"
+  },
+  {
+    "year": 2012,
+    "title": "Higgs-Boson",
+    "people": "CERN (ATLAS, CMS)",
+    "topic": "teilchen",
+    "chapter": "quantenfelder",
+    "section": "entdeckung"
+  }
+]
