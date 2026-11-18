@@ -91,7 +91,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | offen |
+| 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | offen |
 | 12 | [Kapitel 9: Quantenfelder und Higgs](pakete/12-kapitel-quantenfelder.md) | 04 abgenommen, 18 | Opus | offen |
 | 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | offen |
@@ -252,3 +252,8 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   in Sternenstaub kaum sichtbar. Ungeprüft gegen `FAKTEN.md`: Kernladungszahlen (nur in Szenen),
   Massenverhältnis Wasserstoff zu Helium «drei zu eins» (aus dem Paket). Kandidaten für den
   Baukasten: `nucleus.js` (dichte Packung eines Kerns), `chart.js` (Diagramm in der Anzeige).
+- Paket 10: `.kit-label` hat im Hologramm `text-transform: uppercase` und macht aus Teilchensymbolen
+  Grossbuchstaben (u → U, μ → Μ). Kapitel 7 umgeht das mit `scenes/lib/tag.js`. Für Paket 17:
+  im Baukasten lösen. Die Hauptsitzung hat in `hadronen` «nur in zwei Kombinationen» zu «fast
+  immer» abgeschwächt und Tetra- und Pentaquarks im Modell-Hinweis erwähnt.
+  Kandidaten für den Baukasten: `flux.js` (Flussröhre), `tag.js`, `table.js` (Teilchentabelle).
