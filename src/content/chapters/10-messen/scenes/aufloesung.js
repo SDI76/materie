@@ -1,7 +1,7 @@
 import { slider, buttons, hud } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
 import { wavelengthToColor, VISIBLE_MIN } from '../../../../physics/wavelength.js';
-import { createPlot, corners, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, corners, text } from '../../../../kit/plot.js';
 import { lengthText, rgb } from './lib/units.js';
 
 // Flache Szene: zwei leuchtende Punkte im Abstand der Grösse eines Gegenstands, betrachtet mit

@@ -1,10 +1,9 @@
 import * as THREE from 'three';
 import { defineScene, point, line, circle, label, button, hud } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
-import { fluxTube } from '../../07-standardmodell/scenes/lib/flux.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
+import { fluxTube } from '../../../../kit/flux.js';
 
 // Betazerfall in vier Schritten (Knopf «Weiter»): Neutron (u d d); ein Down-Quark wird zum
 // Up-Quark und sendet ein W⁻ aus; das W⁻ zerfällt in Elektron und Antineutrino; übrig ist ein
@@ -51,7 +50,7 @@ export default defineScene({
       const a = Math.PI / 2 + (i * 2 * Math.PI) / 3;
       const base = v3(HX + Math.cos(a) * R, Math.sin(a) * R, 0);
       const p = point({ look, color: colors[COLORS[i]], size, gain });
-      const t = tag({ text: i === 0 ? 'u' : 'd' });
+      const t = label({ text: i === 0 ? 'u' : 'd' });
       view.add(p, t);
       return { p, t, base, phase: Math.random() * 6 };
     });
@@ -69,7 +68,7 @@ export default defineScene({
 
     // W-Boson mit Wellenlinie vom Quark, danach Elektron und Antineutrino
     const w = point({ look, color: colors.boson, size: size * 1.1, gain });
-    const wTag = tag({ text: 'W⁻' });
+    const wTag = label({ text: 'W⁻' });
     const wave = new THREE.Group();
     const pts = [];
     for (let i = 0; i <= 80; i++) {
@@ -78,10 +77,10 @@ export default defineScene({
     }
     wave.add(line({ look, color: colors.boson, points: pts, width: 0.9, gain: g({ nebula: 0.7, stardust: 0.9, hologram: 0.9 }) }));
     const e = point({ look, color: colors.lepton, size, gain });
-    const eTag = tag({ text: 'e⁻' });
+    const eTag = label({ text: 'e⁻' });
     const nu = point({ look, color: colors.lepton, size: size * 0.9, gain: gain * 0.7 });
     const nuRing = line({ look, color: colors.lepton, points: circle(0.07, 'xy', 64), closed: true, gain: g({ nebula: 0.5, stardust: 0.7, hologram: 0.7 }) });
-    const nuTag = tag({ text: 'ν̄ₑ' });
+    const nuTag = label({ text: 'ν̄ₑ' });
     view.add(w, wTag, wave, e, eTag, nu, nuRing, nuTag);
 
     const X = new THREE.Vector3(1, 0, 0);

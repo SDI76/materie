@@ -79,10 +79,17 @@ void main() {
 }
 `;
 
-// Gerade Linien (smooth: false) sind schon in kurze Stücke geteilt (straight); zwei Röhrenstücke
-// pro Punkt genügen. Sechs wie bei weichen Kurven machten den Neuaufbau vieler Spuren langsam.
+// Gerade Linien (smooth: false) sind schon in kurze Stücke geteilt (straight). Die Röhre folgt
+// dort dem Polygonzug selbst und hat ihre Ringe genau auf seinen Punkten: Die Ecken bleiben scharf,
+// die Kanten gerade, und es braucht nur ein bis zwei Röhrenstücke pro Punkt. Sechs wie bei weichen
+// Kurven machten den Neuaufbau vieler Spuren langsam.
 function nebula(curve, c, width, smooth) {
-  const segments = Math.min(1600, Math.max(64, curve.points.length * (smooth ? 6 : 2)));
+  let segments = Math.min(1600, Math.max(64, curve.points.length * 6));
+  if (!smooth) {
+    curve = new Polyline(curve.points, curve.closed);
+    segments = curve.edges * Math.max(1, Math.ceil(64 / curve.edges));
+    if (segments > 1600) segments = Math.min(1600, curve.edges);
+  }
   const progress = { value: 1 };
   const group = new THREE.Group();
   for (const [radius, power, strength] of [[0.006, 1.5, 0.9], [0.026, 3.0, 0.13]]) {
@@ -93,6 +100,28 @@ function nebula(curve, c, width, smooth) {
   }
   group.userData.progress = progress;
   return group;
+}
+
+// Polygonzug als Kurve für TubeGeometry: t läuft gleichmässig über die Punkte, nicht über die
+// Länge, damit jeder Ring der Röhre auf einem Punkt liegt (die Punkte aus straight liegen auf
+// jeder Kante ohnehin gleichmässig).
+class Polyline extends THREE.Curve {
+  constructor(points, closed) {
+    super();
+    this.points = points;
+    this.closed = closed;
+    this.edges = closed ? points.length : points.length - 1;
+  }
+
+  getPoint(t, target = new THREE.Vector3()) {
+    const x = Math.min(Math.max(t, 0), 1) * this.edges;
+    const i = Math.min(Math.floor(x), this.edges - 1);
+    return target.copy(this.points[i]).lerp(this.points[(i + 1) % this.points.length], x - i);
+  }
+
+  getPointAt(u, target) { return this.getPoint(u, target); }
+
+  getTangentAt(u, target) { return this.getTangent(u, target); }
 }
 
 // Sternenstaub: Perlenkette aus Punkten in gleichen Abständen entlang der Kurve.

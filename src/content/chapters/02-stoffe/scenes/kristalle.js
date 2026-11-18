@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, line, label, buttons, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, v3, boxEdges, withBloom } from './lib/parts.js';
-import { fit } from './lib/fit.js';
+import { at, v3, boxEdges, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 
 // Gitter-Betrachter: Kochsalz, Diamant, Graphit. Abstände aus FAKTEN.md und Paket 06 (pm):
 // NaCl-Würfel 564, Diamant C–C 154, Graphit C–C 142 in der Schicht und 335 von Schicht zu Schicht.

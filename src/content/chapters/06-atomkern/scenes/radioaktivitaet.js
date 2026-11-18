@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { defineScene, body, point, line, label, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { path, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
-import { chart } from './lib/chart.js';
+import { at, v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
+import { path, text } from '../../../../kit/plot.js';
+import { chart } from '../../../../kit/chart.js';
 import { nucleus, tint } from './lib/nucleus.js';
 
 // Zerfallsfeld: 400 Kerne. Jeder zerfällt in jedem Bild mit derselben Wahrscheinlichkeit

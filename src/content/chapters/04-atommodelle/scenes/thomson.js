@@ -1,7 +1,8 @@
 import { defineScene, body, point, cloud, line, circle, label, dispose, slider, buttons, hud } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
 import * as THREE from 'three';
-import { at, v3, signed } from './lib/parts.js';
+import { at, v3 } from '../../../../kit/parts.js';
+import { signed } from './lib/parts.js';
 
 // Zwei Zustände: Thomsons Kathodenstrahlröhre und sein Atommodell («Rosinenkuchen»).
 //

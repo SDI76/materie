@@ -2,9 +2,8 @@ import * as THREE from 'three';
 import { defineScene, dispose, point, line, label, hud } from '../../../../kit/index.js';
 import { de } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { at, v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag as symbolTag } from './lib/tag.js';
+import { at, v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Elektron, Myon und Tauon nebeneinander, darunter Balken für die Masse, massstäblich (Massen aus
 // particles.json, Verhältnis 1 zu 207 zu 3477). Myon und Tauon zerfallen nach einer zufälligen Zeit
@@ -45,7 +44,7 @@ export default defineScene({
       const p = byId[L.id];
       const dot = at(point({ look, color: colors.lepton, size, gain }), L.x, Y_POINT, 0);
       view.add(dot);
-      view.add(at(symbolTag({ text: `${p.name} ${p.symbol}` }), L.x, Y_POINT + 0.11, 0));
+      view.add(at(label({ text: `${p.name} ${p.symbol}` }), L.x, Y_POINT + 0.11, 0));
       // Balken: Umriss und senkrechte Füllstriche, Höhe proportional zur Masse
       const hgt = Math.max(0.002, (p.mass.ev / tau) * BAR_MAX);
       const x0 = L.x - BAR_W / 2;

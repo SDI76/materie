@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, point, line, circle, label, dispose, slider, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Ein Speicherring wie der LHC, nicht massstäblich: zwei Strahlrohre, in denen Protonenpakete
 // gegenläufig kreisen. Markiert sind Magnete (lenken) und Beschleunigungsstrecken (schieben an).
@@ -60,7 +60,7 @@ export default defineScene({
     for (let i = 0; i < MAGNETS; i++) {
       const a = (i / MAGNETS) * Math.PI * 2 + Math.PI / MAGNETS;
       if (CAVITIES.some((c) => Math.abs(Math.atan2(Math.sin(a - c), Math.cos(a - c))) < 0.3)) continue;
-      for (const s of [-1, 1]) view.add(line({ look, color: colors.neutral, points: arc(a - 0.17, a + 0.17, R + s * GAP * 2.2), smooth: false, width: 3, gain: g({ nebula: 0.5, stardust: 0.8, hologram: 0.8 }) }));
+      for (const s of [-1, 1]) view.add(line({ look, color: colors.neutral, points: arc(a - 0.17, a + 0.17, R + s * GAP * 2.2), smooth: false, width: 3, gain: g({ nebula: 0.3, stardust: 0.8, hologram: 0.8 }) }));
     }
     const magnetTag = label({ look, text: 'Magnet: lenkt' });
     magnetTag.position.copy(onRing(Math.PI / MAGNETS + ((2 * Math.PI) / MAGNETS) * 7, R + 0.22));
@@ -91,7 +91,7 @@ export default defineScene({
       for (let i = 0; i <= 10; i++) pts.push(onRing(-dir * i * 0.018, r));
       return pts;
     };
-    const bunchSize = g({ nebula: 0.075, stardust: 0.07, hologram: 0.05 });
+    const bunchSize = g({ nebula: 0.075, stardust: 0.095, hologram: 0.05 });
     const beams = [1, -1].map((dir) => Array.from({ length: N }, (_, k) => {
       const o = new THREE.Group();
       const p = point({ look, color: colors.pos, size: bunchSize, gain: g({ nebula: 0.9, stardust: 1.2, hologram: 1 }) });

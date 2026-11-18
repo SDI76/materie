@@ -1,12 +1,11 @@
 import * as THREE from 'three';
 import { defineScene, point, line, circle, label, slider, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { path, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
-import { chart } from '../../06-atomkern/scenes/lib/chart.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
-import { fluxTube } from '../../07-standardmodell/scenes/lib/flux.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
+import { path, text } from '../../../../kit/plot.js';
+import { chart } from '../../../../kit/chart.js';
+import { fluxTube } from '../../../../kit/flux.js';
 import { fieldGroup } from './lib/field.js';
 import { dragInPlane } from './lib/drag.js';
 
@@ -65,13 +64,16 @@ export default defineScene({
         view.add(ring);
         rings.push([ring, p]);
       }
-      const t = tag({ text });
+      const t = label({ text });
       view.add(t);
-      return { p, t };
+      return { p, t, anti };
     }
+    // Unter 900 px liegen Quark und Antiquark eines Paars so nah, dass sich ihre Etiketten
+    // berühren. Dort steht das Etikett des Antiteilchens eine Etikettenhöhe höher.
     const place2 = (o, x) => {
       o.p.position.set(x, 0, 0);
-      o.t.position.set(x, size * 0.55, 0);
+      const up = o.anti && window.innerWidth <= 900 ? 0.19 : 0;
+      o.t.position.set(x, size * 0.55 + up, 0);
     };
 
     let update = () => {};

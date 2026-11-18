@@ -1,6 +1,6 @@
 import { slider, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { createPlot, path, area, corners, text } from './lib/plot.js';
+import { createPlot, path, area, corners, text } from '../../../../kit/plot.js';
 
 // Flache Szene: Teilchen im Kasten mit unendlich hohen Wänden. Oben die Welle ψn(x) = sin(nπx/L),
 // unten ihr Quadrat, die Wahrscheinlichkeitsdichte. «Messen» zieht einen Ort nach |ψ|² (echter

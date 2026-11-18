@@ -1,6 +1,6 @@
 import { hud } from '../../../../kit/index.js';
 import { particles } from '../../../index.js';
-import { createPlot, text, corners } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, text, corners } from '../../../../kit/plot.js';
 import { svgText } from './lib/axis.js';
 
 // Flache Szene: die Massen der zwölf Materieteilchen als Balken auf einer logarithmischen Achse

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, point, line, surface, label, slider, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Rastertunnelmikroskop. Links die Probe: eine Lage Atome im Sechseckgitter mit dem Atomabstand
 // von Gold (0,29 nm = Durchmesser des Goldatoms, FAKTEN.md). Darüber die Spitze, die in fester
@@ -94,11 +94,12 @@ export default defineScene({
       sample.add(b);
     }
     if (field.adatom) {
-      const b = body({ look, color: colors.elements.Na, radius: rAtom * 0.85, gain: g({ nebula: 0.8, stardust: 1, hologram: 0.9 }) });
+      // In Nebula liegt Natrium (orange) nah an den übrigen Atomen (gelb): dort heller.
+      const b = body({ look, color: colors.elements.Na, radius: rAtom * 0.85, gain: g({ nebula: 1.4, stardust: 1, hologram: 0.9 }) });
       b.position.set(field.adatom[0] * S, 0.1 * S - rAtom * 0.85, field.adatom[1] * S);
       sample.add(b);
       const t = label({ look, text: 'Fremdatom' });
-      t.position.set(field.adatom[0] * S, 0.12, field.adatom[1] * S + 0.25);
+      t.position.set(field.adatom[0] * S, 0.1 * S + rAtom, field.adatom[1] * S); // über dem Atom, nicht davor
       sample.add(t);
     }
     // Rahmen des abgetasteten Felds

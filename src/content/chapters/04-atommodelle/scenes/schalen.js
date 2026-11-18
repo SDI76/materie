@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { defineScene, body, point, line, circle, label, slider, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at } from './lib/parts.js';
+import { at } from '../../../../kit/parts.js';
 
 // Schalenmodell für die Elemente 1 bis 18: drei Ringe mit 2, 8 und 8 Plätzen.
 // Die Ringe sind Energiestufen, keine Bahnen; die Elektronen stehen darum still.

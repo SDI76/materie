@@ -1,7 +1,7 @@
 import { slider, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { HBAR } from '../../../../physics/constants.js';
-import { createPlot, path, area, corners, text } from './lib/plot.js';
+import { createPlot, path, area, corners, text } from '../../../../kit/plot.js';
 
 // Flache Szene: ein Wellenpaket eines Elektrons mit glockenförmiger Hülle. Oben die Welle selbst
 // (Realteil und Hülle), unten links die Verteilung des Orts |ψ(x)|², rechts die des Impulses
@@ -158,16 +158,16 @@ export default function createScene() {
 
       ${narrow ? text(left.x0 + 4, low.y0 + 4, 'Ort', 'k5-title') : text(left.x0, low.y0 - 8, 'Wo? Verteilung des Orts', 'k5-title')}
       ${corners(left.x0 - 8, low.y0 - 2, left.x1 + 8, base + 2)}
-      <path class="k5-fill" style="--c: var(--pos)" d="${area(ox, oy, base)}" />
-      <path class="k5-curve" style="--c: var(--pos)" d="${path(ox, oy)}" />
+      <path class="k5-fill" style="--c: var(--accent)" d="${area(ox, oy, base)}" />
+      <path class="k5-curve" style="--c: var(--accent)" d="${path(ox, oy)}" />
       <line class="k5-axis" x1="${left.x0}" y1="${base}" x2="${left.x1}" y2="${base}" />
       ${bracket(LX(-data.dX), LX(data.dX), yHalfX, 'Δx')}
       ${[-1, 0, 1].map((x) => text(LX(x), base + 16, `${de(x, 0)} nm`, '', 'middle')).join('')}
 
       ${narrow ? text(right.x0 + 4, low.y0 + 4, 'Impuls', 'k5-title') : text(right.x0, low.y0 - 8, 'Wie schnell? Verteilung des Impulses', 'k5-title')}
       ${corners(right.x0 - 8, low.y0 - 2, right.x1 + 8, base + 2)}
-      <path class="k5-fill" style="--c: var(--neg)" d="${area(px, py, base)}" />
-      <path class="k5-curve" style="--c: var(--neg)" d="${path(px, py)}" />
+      <path class="k5-fill" style="--c: var(--accent)" d="${area(px, py, base)}" />
+      <path class="k5-curve" style="--c: var(--accent)" d="${path(px, py)}" />
       <line class="k5-axis" x1="${right.x0}" y1="${base}" x2="${right.x1}" y2="${base}" />
       ${bracket(Math.max(right.x0, RX(K0 - data.dK)), Math.min(right.x1, RX(K0 + data.dK)), yHalfK, 'Δp')}
       ${[0, 50, 100].map((k) => text(RX(k), base + 16, `${de(k, 0)}${k === 100 ? ' ħ/nm' : ''}`, '', 'middle')).join('')}`;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { line, cloud } from '../../../../../kit/index.js';
-import { v3 } from '../../../02-stoffe/scenes/lib/parts.js';
+import { line } from './line.js';
+import { cloud } from './cloud.js';
+import { v3 } from './parts.js';
 
 // Gerade Flussröhre zwischen zwei Punkten, die sich in jedem Bild bewegen dürfen. Gebaut wird sie
 // einmal mit der Länge L0 entlang x; set(a, b) dreht, verschiebt und streckt sie nur entlang ihrer

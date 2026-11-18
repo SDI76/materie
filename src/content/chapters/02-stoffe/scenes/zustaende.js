@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { defineScene, body, line, slider, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { createSystem, advance, neighbours, NEAR } from './lib/lj.js';
-import { v3, withBloom } from './lib/parts.js';
-import { fit } from './lib/fit.js';
+import { v3, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 
 // 300 Teilchen in einer Ebene mit Lennard-Jones-Wechselwirkung (lib/lj.js), Verlet-Verfahren,
 // periodische Ränder. Der Regler setzt die Zieltemperatur eines sanften Thermostats, der die
@@ -67,7 +67,7 @@ export default withBloom(defineScene({
     }));
 
     const r = 0.5 * UNIT;
-    const gain = { nebula: 0.8, stardust: 1, hologram: 1 }[look.id];
+    const gain = { nebula: 0.8, stardust: 0.7, hologram: 1 }[look.id];
     const atoms = [];
     for (let i = 0; i < N; i++) {
       const a = body({ look, color: colors.elements.other, radius: r, gain });
@@ -78,6 +78,17 @@ export default withBloom(defineScene({
       for (let i = 0; i < N; i++) atoms[i].position.set((sys.x[i] - LX / 2) * UNIT, (sys.y[i] - LY / 2) * UNIT, 0);
     };
     place();
+    // Sternenstaub zeichnet Punkte fester Grösse: Schrumpft das Bild (schmale Fenster), liegen sie
+    // dichter und brennen zusammen aus. Dort folgt die Helligkeit der Grösse im Bild.
+    let shown = 1;
+    if (look.id === 'stardust') {
+      onFrame(() => {
+        const k = Math.min(1, view.scale.x) ** 2;
+        if (Math.abs(k - shown) < 0.01) return;
+        shown = k;
+        for (const a of atoms) a.setGain(gain * k);
+      });
+    }
 
     let measure = 0;
     onFrame((t, dt) => {

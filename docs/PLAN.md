@@ -98,7 +98,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | abgenommen |
 | 15 | [Zeitstrahl](pakete/15-zeitstrahl.md) | 03 | Sonnet | abgenommen |
 | 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | abgenommen |
-| 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | offen |
+| 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | abgenommen |
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
 
 Status-Werte: `offen`, `in Arbeit`, `gebaut` (Abnahmepunkte vom Umsetzer geprüft), `abgenommen`
@@ -299,3 +299,30 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   mit 0,24 % ausgebrannten Pixeln (älter als die Nachbesserung); dunkle Materie in
   `dunkle-energie` und die Kurven in `neutrinomassen` in Sternenstaub eher blass; in
   `starke-kraft` (Nebula, 800 × 600) berühren sich die Etiketten eines Paars fast.
+- Paket 17 (in drei Teilen: A Fakten und Inhalt, B Technik, C Darstellung): Werte nach PDG 2026
+  und CODATA 2022 nachgeführt (Higgs 125,1 GeV, W 80,36 GeV, Strange, Bottom, LHC-Zeitplan).
+  Stefan hat vier Korrekturen entschieden: Dirac (Gleichung 1928, Vorhersage 1931),
+  Stern-Gerlach (Aufspaltung 1922, als Spin gedeutet erst später), SLAC ohne Energiezahl,
+  Kohlenstoff-14 rund 5700 Jahre. Gemeinsame Helfer liegen jetzt in `src/kit/` (parts, fit,
+  plot, chart, flux); `07/lib/tag.js` ist durch `keepCase` im Baukasten ersetzt. Noch offen:
+  - Nicht geprüft: echtes Safari und Firefox (nur Code gelesen), echte Geräte und Berührung,
+    echte Bildraten (nur Rechenzeit pro Bild, alle Szenen unter 10 ms im Median), echtes
+    `prefers-reduced-motion` (nur nachgestellt).
+  - Punkte behalten ihre Pixelgrösse, wenn `fit`/`place` eine Szene verkleinert; bei 800 px
+    drängen sie sich (Sternenstaub: `kristalle`, `radioaktivitaet`, `rastertunnel`, Ausbrand
+    ≤ 0,05 %). Lösung im Baukasten (`POINT_SIZE` mit Massstab) braucht eine eigene Prüfrunde,
+    weil die Skalenkarte stark skaliert.
+  - Kapitel 4 auf dem Telefon: `dalton`, `thomson`, `bohr`, `schalen` liegen teils unter der
+    Anzeige und dem Panel (nur `rutherford` ist angepasst).
+  - Skalenkarte: Haar in Nebula und Hologramm, helle Schicht der Atomwolke im Hologramm,
+    gleichmässiger Schleier der Atomwolke in Nebula.
+  - Lookwechsel ruckelt in `detektoren` (Nebula, rund 150 ms) und `zustaende` (Hologramm,
+    rund 160 ms): voller Neuaufbau, bräuchte geteilte Geometrie im Baukasten.
+  - Die Startseite lädt den Chunk `content` (alle Texte, 72 kB gzip); ihn erst bei Bedarf zu
+    laden, verlangt eine Änderung am Vertrag von `content/index.js`.
+  - Die 3D-Szenen selbst (drehen, zoomen, Spuren anklicken) gehen nur mit Maus oder Berührung;
+    die Zeichenfläche hat keine Beschriftung für Bildschirmleser.
+  - Der Build läuft mit `npm run preview`, nicht von `file://` (absolute Pfade; README sagt es).
+  - Ungeprüft: «mehr als zehn Stellen» beim magnetischen Moment des Elektrons (Kapitel 11).
+    Uneinheitlich, aber kein Widerspruch: Punktteilchen «unter 10⁻¹⁸ m» (Kapitel 1),
+    Auflösung der Beschleuniger «rund 10⁻¹⁹ m» (Kapitel 11).

@@ -1,6 +1,6 @@
 import { button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { createPlot, path, corners, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, path, corners, text } from '../../../../kit/plot.js';
 import { M_LO, M_HI, BIN, NBINS, WINDOW, addBatch, analyse, lowEdge } from './lib/stats.js';
 
 // Flache Szene: Histogramm der Masse von Photonenpaaren, nachgestellt (lib/stats.js). «Daten
@@ -13,12 +13,12 @@ const MAX_CLICKS = 14;
 const Z_MAX = 8; // Ende der Skala in der Anzeige
 
 const CSS = `
-.k10-sig .k10-bar { fill: var(--pos); fill-opacity: 0.22; stroke: var(--pos); stroke-width: 1.2; }
+.k10-sig .k10-bar { fill: var(--boson); fill-opacity: 0.22; stroke: var(--boson); stroke-width: 1.2; }
 .k10-sig .k10-win { fill: var(--accent); fill-opacity: 0.07; }
 .k10-sig .k10-fit { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 6 5; }
 .k10-sig .k10-band { fill: var(--neutral); fill-opacity: 0.18; }
-.k10-sig .k10-res { fill: var(--pos); }
-[data-look='nebula'] .k10-sig .k10-bar { filter: drop-shadow(0 0 4px var(--pos)); fill-opacity: 0.3; }
+.k10-sig .k10-res { fill: var(--boson); }
+[data-look='nebula'] .k10-sig .k10-bar { filter: drop-shadow(0 0 4px var(--boson)); fill-opacity: 0.3; }
 [data-look='stardust'] .k10-sig .k10-bar { stroke-dasharray: 1 3; fill-opacity: 0.1; }
 [data-look='stardust'] .k10-sig .k10-fit { stroke-dasharray: 0 5; stroke-linecap: round; stroke-width: 2.4; }
 [data-look='hologram'] .k10-sig .k10-bar { fill-opacity: 0.12; stroke-width: 1; }

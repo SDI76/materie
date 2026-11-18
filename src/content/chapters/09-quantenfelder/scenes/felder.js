@@ -1,8 +1,7 @@
 import * as THREE from 'three';
-import { defineScene, button, hud } from '../../../../kit/index.js';
+import { defineScene, button, hud, label } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { place } from '../../../../kit/fit.js';
 import { field, pick } from './lib/field.js';
 import { packet, move, wrap } from './lib/physics.js';
 
@@ -41,11 +40,11 @@ export default defineScene({
     };
     const surf = field({
       look, color: colors.lepton, size: SIZE, resolution: RES, height, range: WAVE.amp * 1.15,
-      gain: g({ nebula: 0.7, stardust: 1.25, hologram: 0.9 }),
+      gain: g({ nebula: 1.05, stardust: 1.25, hologram: 0.9 }),
     });
     view.add(surf);
 
-    const name = tag({ text: 'Elektron-Feld', kind: 'name', gain: 0.85 });
+    const name = label({ text: 'Elektron-Feld', kind: 'name', gain: 0.85 });
     name.position.set(0, 0.02, SIZE * 0.36);
     view.add(name);
 

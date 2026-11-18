@@ -137,6 +137,9 @@ const BUILD = {
     };
     g.add(line({ look, color: colors.neutral, points: arc(0.74, 0.45, 1.45), width: 1.6, gain: 1.3 }));
     g.add(line({ look, color: colors.neutral, points: arc(0.6, 0.85, 1.2), width: 1.2, gain: 0.9 }));
+    // Gegenüber, unten links, sammelt der Tropfen das Licht wie eine Linse: ein breiter, schwacher
+    // Lichtsaum am Rand.
+    g.add(line({ look, color: colors.neutral, points: arc(0.66, 3.65, 4.6), width: 2.4, gain: 0.4 }));
     return g;
   },
 

@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { defineScene, body, line, circle, label, buttons, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { MOLECULES, COVALENT, VDW, placed, extent } from './lib/molecules.js';
-import { at, v3, withBloom } from './lib/parts.js';
-import { fit } from './lib/fit.js';
+import { at, v3, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 
 // Molekül-Betrachter. Lage der Atome aus FAKTEN.md, massstäblich. Zwei Darstellungen:
 // «Kugel und Stab» mit den kovalenten Radien aus Paket 06, auf die Hälfte verkleinert, damit die

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, point, line, label, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, v3, withBloom } from '../../02-stoffe/scenes/lib/parts.js';
-import { fit } from '../../02-stoffe/scenes/lib/fit.js';
+import { at, v3, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 
 // Experiment Bindungspotential: zwei Atome auf einer Achse, darunter die Energiekurve. Ein Atom
 // lässt sich ziehen; losgelassen schwingen beide gedämpft um die Bindungslänge.

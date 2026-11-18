@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { defineScene, cloud, point, buttons, hud } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { path, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
-import { chart } from '../../06-atomkern/scenes/lib/chart.js';
+import { place } from '../../../../kit/fit.js';
+import { path, text } from '../../../../kit/plot.js';
+import { chart } from '../../../../kit/chart.js';
 
 // Veranschaulichung, keine Messdaten: eine Spiralscheibe aus Punkten, in 24 Ringen, die sich mit
 // je eigener Winkelgeschwindigkeit drehen. Die Geschwindigkeit v im Abstand r kommt aus einer von

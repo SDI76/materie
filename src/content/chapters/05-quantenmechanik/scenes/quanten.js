@@ -3,8 +3,8 @@ import { defineScene, point, line, surface, label, dispose, slider, buttons, hud
 import { h, de } from '../../../../ui.js';
 import { wavelengthToColor, VISIBLE_MIN } from '../../../../physics/wavelength.js';
 import { HC_EV_NM } from '../../../../physics/constants.js';
-import { at, v3, withBloom } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from './lib/place.js';
+import { at, v3, withBloom } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Photoeffekt: Licht fällt als einzelne Lichtpakete auf eine Metallplatte. Ein Paket mit mehr
 // Energie als die Austrittsarbeit löst ein Elektron, sonst geschieht nichts (die Platte wird nur

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, point, line, circle, surface, label, dispose, slider, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from './lib/place.js';
+import { at, v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { hits } from './lib/hits.js';
 
 // Experiment Doppelspalt: Quelle links, Wand mit zwei Spalten, Schirm rechts (1 m dahinter).
@@ -116,11 +116,12 @@ export default defineScene({
     const screenHits = hits({ look, color: mode === 'balls' ? colors.neutral : colors.neg, max: MAX_HITS, size: g({ nebula: 0.022, stardust: 0.022, hologram: 0.012 }) });
     inner.add(screenHits);
     // Je mehr Treffer, desto schwächer der einzelne, sonst brennen die hellen Streifen aus.
-    // Die Summe wächst nur noch langsam (mit n hoch 0,3).
+    // Die Summe wächst nur noch langsam (mit n hoch 0,3). Sternenstaub zeigt kleine Funken, die sich
+    // kaum überlagern; dort darf der einzelne Treffer heller bleiben (Summe mit n hoch 0,5).
     const brightness = () => {
       const n = Math.max(1, screenHits.count);
       const k = g({ nebula: 14, stardust: 14, hologram: 18 });
-      screenHits.setBrightness(Math.min(1, k / n ** 0.7));
+      screenHits.setBrightness(Math.min(1, k / n ** g({ nebula: 0.7, stardust: 0.5, hologram: 0.7 })));
     };
     // Ein Treffer: zeigen, zählen und merken, damit ein Look-Wechsel ihn wieder zeigt.
     const hit = (z, t) => {
@@ -143,7 +144,6 @@ export default defineScene({
       const cx = (XS + XC) / 2;
       const wave = surface({
         look, color: colors.accent, size, resolution: 180,
-        gain: g({ nebula: 0.75, stardust: 1, hologram: 0.85 }),
         height: (x, z, t) => {
           const xw = x + cx;
           if (xw < XS || xw > XC || Math.abs(z) > ZS) return 0;
@@ -158,7 +158,13 @@ export default defineScene({
       });
       wave.position.x = cx;
       inner.add(wave);
-      onFrame((t) => wave.update(t));
+      // Die Punkte von Sternenstaub behalten ihre Grösse, wenn das Bild schrumpft (schmale
+      // Fenster); dann liegen sie dichter. Die Helligkeit folgt darum der Grösse im Bild.
+      const waveGain = g({ nebula: 0.75, stardust: 0.5, hologram: 0.85 });
+      onFrame((t) => {
+        wave.setGain(look.id === 'stardust' ? waveGain * Math.min(1, view.scale.x) : waveGain);
+        wave.update(t);
+      });
       // Intensität als Kurve auf dem Schirm und als dichte Punkte (sofort da, ohne Aufblitzen)
       const pts = [];
       for (let i = 0; i <= 240; i++) {
@@ -167,7 +173,10 @@ export default defineScene({
       }
       inner.add(line({ look, color: colors.accent, points: pts, gain: g({ nebula: 0.7, stardust: 1, hologram: 1 }) }));
       for (let i = 0; i < 5000; i++) screenHits.add(XC - 0.004, (Math.random() * 2 - 1) * (YS - 0.03), sampleZ(p), -100);
-      screenHits.setBrightness(g({ nebula: 0.12, stardust: 0.35, hologram: 0.45 }));
+      // Wird das Bild verkleinert (schmale Fenster), liegen die Treffer dichter; dann jeden dunkler
+      // zeichnen, sonst brennen die hellen Streifen aus.
+      const waveBright = g({ nebula: 0.12, stardust: 0.35, hologram: 0.45 });
+      onFrame(() => screenHits.setBrightness(waveBright * Math.min(1, view.scale.x)));
       state.launch = () => {};
       return;
     }

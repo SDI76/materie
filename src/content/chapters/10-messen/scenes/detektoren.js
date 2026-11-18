@@ -1,9 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, point, line, circle, label, dispose, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { LAYERS, INFO, makeEvent, crossing, pairMass, missing } from './lib/detector.js';
 
 // Schnitt durch einen Detektor quer zum Strahl. Vier Schichten von innen nach aussen. Ein
@@ -134,7 +133,7 @@ export default defineScene({
         }
         // Etikett, sichtbar erst nach der Auflösung
         const [lx, ly] = crossing(p.path, p.muon ? 1.3 : p.hcal ? LAYERS.hcal[1] + 0.06 : p.ecal ? LAYERS.ecal[1] + 0.06 : LAYERS.tracker[1]);
-        const t = tag({ text: info.symbol[p.charge > 0 ? 1 : 0], kind: 'name', gain: 0 });
+        const t = label({ text: info.symbol[p.charge > 0 ? 1 : 0], kind: 'name', gain: 0 });
         if (p.kind === 'neutrino') t.position.set(Math.cos(p.phi) * 0.95, Math.sin(p.phi) * 0.95, 0);
         else t.position.set(lx, ly, 0);
         holder.add(t);

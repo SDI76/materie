@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, line, slider, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3, withBloom } from '../../02-stoffe/scenes/lib/parts.js';
-import { fit } from '../../02-stoffe/scenes/lib/fit.js';
+import { v3, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 import { createIce, advance, bonds, TYPES } from './lib/water.js';
 
 // 30 Wassermoleküle in einer Ebene (lib/water.js). Zwischen passend ausgerichteten Nachbarn

@@ -2,7 +2,8 @@ import { h } from '../ui.js';
 import { button } from '../kit/index.js';
 import { zoomScene } from '../content/chapters/01-groessenordnungen/scenes/lib/zoom.js';
 
-const createScene = zoomScene({ mode: 'map', start: -2 });
+// Start bei rund 5 mm Bildbreite: Der Tropfen (2 mm) füllt das Bild und ist als Tropfen zu erkennen.
+const createScene = zoomScene({ mode: 'map', start: -2.3 });
 
 // Skalenkarte (Startseite): die Zoom-Szene im Vollbild, oben links ein kurzer Einstieg.
 // Gibt eine Aufräumfunktion zurück, die die Szene aushängt.

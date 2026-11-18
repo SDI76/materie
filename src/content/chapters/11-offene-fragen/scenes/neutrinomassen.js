@@ -1,11 +1,10 @@
 import * as THREE from 'three';
-import { defineScene, point, cloud, hud } from '../../../../kit/index.js';
+import { defineScene, point, cloud, hud, label } from '../../../../kit/index.js';
 import { de } from '../../../../ui.js';
-import { at } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { path, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
-import { chart } from '../../06-atomkern/scenes/lib/chart.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { at } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
+import { path, text } from '../../../../kit/plot.js';
+import { chart } from '../../../../kit/chart.js';
 
 // Veranschaulichung: ein Neutrino fliegt von links nach rechts und startet als Elektron-Neutrino.
 // Seine Farbe ist die Mischung der drei Sortenfarben nach ihren Wahrscheinlichkeiten. Die
@@ -92,7 +91,7 @@ export default defineScene({
       const p = point({ look, color: colors.flavors[KEYS[i]], size: g({ nebula: 0.14, stardust: 0.14, hologram: 0.08 }), gain: g({ nebula: 1, stardust: 1.4, hologram: 1 }) });
       const x = (i - 1) * 1.15;
       view.add(at(p, x - 0.46, -0.52, 0));
-      const l = tag({ text: name });
+      const l = label({ text: name });
       l.center.set(0, 0.5);
       view.add(at(l, x - 0.36, -0.52, 0));
     });
@@ -133,7 +132,7 @@ export default defineScene({
         xs.push(X(u));
         ys.push(Y(probabilities(u)[i]));
       }
-      return `<path class="k6-curve" style="--c: var(--flavor-${k}); stroke-width: 1.8" d="${path(xs, ys)}" />`;
+      return `<path class="k6-curve" style="--c: var(--flavor-${k})" d="${path(xs, ys)}" />`;
     }).join('');
     plot.svg.innerHTML = `
       <line class="k6-axis" x1="${P.x0}" y1="${P.y1}" x2="${P.x1}" y2="${P.y1}" />

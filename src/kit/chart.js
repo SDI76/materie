@@ -1,8 +1,8 @@
-import { h } from '../../../../../ui.js';
+import { h } from '../ui.js';
 
 // Kleines Diagramm in der Messwert-Anzeige (Klasse wide, wie die Diagramme in Kapitel 4 und 5),
 // mit Beschriftungen in der Grösse der Messwerte (12 px). Farben über CSS-Variablen des Looks.
-// Pro Look eine eigene Strichart wie in lib/plot.js von Kapitel 5.
+// Pro Look eine eigene Strichart wie in plot.js.
 
 const CSS = `
 .k6-chart { margin-top: 10px !important; }
@@ -15,7 +15,7 @@ const CSS = `
 .k6-chart .k6-curve { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .k6-chart .k6-dot { fill: var(--c); }
 [data-look='nebula'] .k6-chart .k6-curve { filter: drop-shadow(0 0 3px var(--c)); }
-[data-look='stardust'] .k6-chart .k6-curve { stroke-dasharray: 0 3.6; stroke-width: 2.4; }
+[data-look='stardust'] .k6-chart .k6-curve { stroke-dasharray: 0 3.6; stroke-width: 2.6; filter: drop-shadow(0 0 2px var(--c)); }
 [data-look='hologram'] .k6-chart .k6-curve { stroke-width: 1.4; }
 /* Unter 900 px steht die Anzeige oben rechts über der Szene (k4-hud) und darf nicht in das Textpanel
    reichen: Diagramm kleiner, Hinweiszeile weg (sie wiederholt den Modell-Hinweis). */

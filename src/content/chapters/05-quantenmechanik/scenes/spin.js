@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, point, line, label, dispose, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from './lib/place.js';
+import { at, v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { hits } from './lib/hits.js';
 
 // Stern-Gerlach-Versuch: Silberatome fliegen aus einem Ofen zwischen den Polen eines Magneten
@@ -79,7 +79,7 @@ export default defineScene({
     }));
     inner.add(at(label({ text: 'Schirm' }), XC, SY + 0.03, -SZ));
 
-    const screen = hits({ look, color: atomColor, max: MAX, size: g({ nebula: 0.02, stardust: 0.02, hologram: 0.011 }) });
+    const screen = hits({ look, color: atomColor, max: MAX, size: g({ nebula: 0.026, stardust: 0.024, hologram: 0.013 }) });
     inner.add(screen);
     const brightness = () => {
       const n = Math.max(1, screen.count);
@@ -96,7 +96,7 @@ export default defineScene({
       const s = state.mode === 'measure' ? (Math.random() < 0.5 ? 1 : -1) : Math.random() * 2 - 1;
       const atom = point({ look, color: atomColor, size: g({ nebula: 0.045, stardust: 0.035, hologram: 0.02 }), gain: g({ nebula: 0.5, stardust: 0.7, hologram: 0.6 }) });
       inner.add(at(atom, XO, 0, z));
-      flights.push({ atom, x: XO, z, s, jitter: gauss() * 0.018, gen: state.gen });
+      flights.push({ atom, x: XO, z, s, jitter: gauss() * 0.03, gen: state.gen });
     }
 
     onFrame((t, dt) => {

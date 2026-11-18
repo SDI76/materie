@@ -2,10 +2,9 @@ import * as THREE from 'three';
 import { defineScene, point, cloud, line, circle, label, buttons, slider, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { v3, withBloom } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag as symbolTag } from './lib/tag.js';
-import { fluxTube } from './lib/flux.js';
+import { v3, withBloom } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
+import { fluxTube } from '../../../../kit/flux.js';
 
 // Das Innere eines Protons (oder Neutrons). Massstab: 1 Szeneneinheit = 1 fm, die Hülle hat den
 // Durchmesser 1,7 fm (Ladungsradius 0,84 fm aus FAKTEN.md, gerundet).
@@ -87,7 +86,7 @@ const create = defineScene({
       const color = COLORS[state.order[i]];
       const p = point({ look, color: colors[color], size: quarkSize, gain: quarkGain });
       p.userData.valence = i;
-      const tag = symbolTag({ text: byId[flavor].symbol });
+      const tag = label({ text: byId[flavor].symbol });
       view.add(p, tag);
       return { flavor, base, waves, p, tag, pos: base.clone() };
     });

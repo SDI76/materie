@@ -1,5 +1,5 @@
 import { particles } from '../../../../index.js';
-import { h } from '../../../../../ui.js';
+import { h, keepCase } from '../../../../../ui.js';
 
 // Flache Szene: die 17 Elementarteilchen im üblichen Raster. Drei Spalten für die Generationen,
 // je zwei Zeilen Quarks und Leptonen, daneben die vier Kraftteilchen und aussen das Higgs-Boson.
@@ -109,6 +109,7 @@ export function createTable({ ariaLabel, highlight = () => true, axis = false })
     b.style.setProperty('--c', colorVar(p));
     b.querySelector('.k7-sym').innerHTML = symbolHtml(p.symbol);
     b.querySelector('.k7-name').textContent = p.name;
+    keepCase(b.querySelector('.k7-name'), p.name);
     b.querySelector('.k7-mass').textContent = massShort(p);
     b.setAttribute('aria-label', `${p.name}, ${p.mass.text}`);
     b.addEventListener('click', (e) => {

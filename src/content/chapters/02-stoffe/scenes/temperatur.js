@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, line, dispose, slider, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3, withBloom } from './lib/parts.js';
-import { fit } from './lib/fit.js';
+import { v3, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 
 // Brownsche Bewegung in einer Ebene: Ein grosses Korn wird von vielen kleinen, schnellen Molekülen
 // gestossen (elastische Stösse). Die Moleküle stossen nur das Korn und die Wände, nicht einander.

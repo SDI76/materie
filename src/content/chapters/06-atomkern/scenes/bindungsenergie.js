@@ -1,6 +1,6 @@
 import { hud } from '../../../../kit/index.js';
 import { de } from '../../../../ui.js';
-import { createPlot, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, text } from '../../../../kit/plot.js';
 import { drawCurve, perNucleon, A_FORMULA, A_MAX, PEAK } from './lib/curve.js';
 
 // Flache Szene: Bindungsenergie pro Nukleon über der Massenzahl (lib/curve.js), mit den Pfeilen

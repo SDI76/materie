@@ -1,9 +1,8 @@
 import * as THREE from 'three';
-import { defineScene, line, slider, button, hud } from '../../../../kit/index.js';
+import { defineScene, line, slider, button, hud, label } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { field } from './lib/field.js';
 
 // Das Photon-Feld ohne ein einziges Teilchen. Es zittert: Überlagerung vieler Schwingungen mit
@@ -145,7 +144,7 @@ export default defineScene({
     });
     view.add(surf);
 
-    const name = tag({ text: 'Photon-Feld, ohne Teilchen', kind: 'name', gain: 0.85 });
+    const name = label({ text: 'Photon-Feld, ohne Teilchen', kind: 'name', gain: 0.85 });
     name.position.set(0, 0.02, SIZE * 0.37);
     view.add(name);
 
@@ -167,7 +166,7 @@ export default defineScene({
       plates.add(line({ look, color: colors.neutral, points: [v3(tail, y, 0), v3(tip, y, 0)], smooth: false, width: 1.6, gain: arrowGain }));
       plates.add(line({ look, color: colors.neutral, points: [v3(tip + s * 0.09, y + 0.06, 0), v3(tip, y, 0), v3(tip + s * 0.09, y - 0.06, 0)], smooth: false, width: 1.6, gain: arrowGain }));
     }
-    const press = tag({ text: 'Druck von aussen', kind: 'name', gain: 0.85 });
+    const press = label({ text: 'Druck von aussen', kind: 'name', gain: 0.85 });
     press.position.set(D + 0.4, 0.58, 0);
     plates.add(press);
     plates.visible = state.plates;

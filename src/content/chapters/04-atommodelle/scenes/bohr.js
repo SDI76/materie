@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { defineScene, body, point, line, circle, label, dispose, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { wavelengthToColor, VISIBLE_MIN, VISIBLE_MAX } from '../../../../physics/wavelength.js';
-import { at, v3 } from './lib/parts.js';
+import { at, v3 } from '../../../../kit/parts.js';
 
 // Bohr-Modell des Wasserstoffatoms mit Spektrum. Bahnradien r_n = n² a0 massstäblich
 // (alle Bahnen im selben Massstab), der Kern nicht.

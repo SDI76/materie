@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-// Kleine Helfer, die mehrere Szenen von Kapitel 2 teilen.
+// Kleine Helfer, die Szenen in vielen Kapiteln teilen (bis Paket 17 in Kapitel 2).
 
 export const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 

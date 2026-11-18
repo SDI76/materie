@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { defineScene, body, line, label, slider, buttons, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { H, EV } from '../../../../physics/constants.js';
-import { at, v3, withBloom } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from './lib/place.js';
+import { at, v3, withBloom } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Materiewelle λ = h/p. Ein Wellenzug läuft durchs Bild, darunter ein Wasserstoffatom (0,11 nm)
 // im selben Massstab: 2,5 Szeneneinheiten pro Nanometer. Massen aus FAKTEN.md; die Masse des

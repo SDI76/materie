@@ -1,4 +1,4 @@
-import { createPlot, path, corners, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, path, corners, text } from '../../../../kit/plot.js';
 import { FORCES } from './lib/forces.js';
 
 // Flache Szene, schematisch: die Stärke dreier Kräfte über der Energie. Links stehen die

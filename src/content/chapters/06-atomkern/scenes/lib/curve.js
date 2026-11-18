@@ -1,5 +1,5 @@
 import { de } from '../../../../../ui.js';
-import { path, corners, text } from '../../../05-quantenmechanik/scenes/lib/plot.js';
+import { path, corners, text } from '../../../../../kit/plot.js';
 
 // Bindungsenergie pro Nukleon über der Massenzahl, für die Szenen «bindungsenergie» und
 // «elemente-entstehung». Kurve aus der Tröpfchenformel (Koeffizienten aus Paket 09) entlang der

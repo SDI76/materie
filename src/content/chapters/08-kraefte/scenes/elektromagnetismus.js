@@ -1,9 +1,8 @@
 import * as THREE from 'three';
-import { defineScene, point, line, buttons, button, hud } from '../../../../kit/index.js';
+import { defineScene, point, line, buttons, button, hud, label } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { fieldGroup } from './lib/field.js';
 import { dragInPlane } from './lib/drag.js';
 
@@ -48,7 +47,7 @@ export default defineScene({
     // In Nebula leuchtet das Blau der negativen Ladung schwächer als das Rosa der positiven.
     const make = (c, text, boost = 1) => {
       const p = point({ look, color: c, size, gain: gain * boost });
-      const t = tag({ text });
+      const t = label({ text });
       view.add(p, t);
       return { p, t };
     };
@@ -63,7 +62,7 @@ export default defineScene({
       pts.push(v3(x, 0.04 * Math.sin((x / PACKET) * Math.PI * 8) * Math.sin((x / PACKET) * Math.PI), 0));
     }
     packet.add(line({ look, color: colors.boson, points: pts, width: 1.1, gain: g({ nebula: 0.9, stardust: 1, hologram: 1 }) }));
-    const packetTag = tag({ text: 'Photon (Rechenbild)', kind: 'name', gain: 0.85 });
+    const packetTag = label({ text: 'Photon (Rechenbild)', kind: 'name', gain: 0.85 });
     view.add(packet, packetTag);
     packet.visible = state.exchange;
     packetTag.visible = state.exchange;

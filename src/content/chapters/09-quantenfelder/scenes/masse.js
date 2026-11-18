@@ -1,11 +1,10 @@
 import * as THREE from 'three';
-import { defineScene, point, cloud, line, button, hud } from '../../../../kit/index.js';
+import { defineScene, point, cloud, line, button, hud, label } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { v3, withBloom } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
-import { fluxTube } from '../../07-standardmodell/scenes/lib/flux.js';
+import { v3, withBloom } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
+import { fluxTube } from '../../../../kit/flux.js';
 
 // Links ein Proton, vereinfacht wie in Kapitel 7: drei Valenzquarks, Flussröhren zu einem
 // Treffpunkt, eine Hülle. Rechts ein Balken für die Masse des Protons (938,272 MeV/c²), unten der
@@ -73,7 +72,7 @@ const create = defineScene({
       const base = v3(Math.cos(a) * 0.33, Math.sin(a) * 0.33, 0);
       const waves = [0, 1, 2].map(() => [0, 1, 2].map(() => [0.35 + Math.random() * 0.7, Math.random() * Math.PI * 2, 0.025 + Math.random() * 0.03]));
       const p = point({ look, color: colors[COLORS[i]], size: quarkSize, gain: g({ nebula: 1, stardust: 1.5, hologram: 1.1 }) });
-      const t = tag({ text: byId[flavor].symbol, kind: 'name', gain: 0.85 });
+      const t = label({ text: byId[flavor].symbol, kind: 'name', gain: 0.85 });
       proton.add(p, t);
       return { base, waves, p, t, pos: base.clone() };
     });
@@ -86,7 +85,7 @@ const create = defineScene({
       return t;
     });
     const junction = v3(0, 0, 0);
-    const protonTag = tag({ text: 'Proton', kind: 'name', gain: 0.85 });
+    const protonTag = label({ text: 'Proton', kind: 'name', gain: 0.85 });
     protonTag.position.set(0, -HULL - 0.12, 0);
     proton.add(protonTag);
 
@@ -98,7 +97,7 @@ const create = defineScene({
     const quarkH = (QUARKS / PROTON) * BAR.h;
     const restH = BAR.h - quarkH;
     const density = g({ nebula: 2600, stardust: 9000, hologram: 7000 }); // Punkte pro Flächeneinheit
-    const restGain = g({ nebula: 0.3, stardust: 0.5, hologram: 0.45 });
+    const restGain = g({ nebula: 0.4, stardust: 0.5, hologram: 0.45 }); // Nebula unter 0,4 wirkt bräunlich
     const rest = cloud({ look, color: colors.boson, positions: box(Math.round(density * BAR.w * restH), -hw, hw, 0, restH, BAR.d), reveal: false, gain: restGain });
     // Der Quarkanteil ist nur rund 1 % hoch; er bekommt dichtere Punkte, damit er sichtbar bleibt.
     const quarkFill = cloud({ look, color: colors.quark, positions: box(g({ nebula: 260, stardust: 600, hologram: 500 }), -hw, hw, 0, quarkH, BAR.d), reveal: false, gain: g({ nebula: 0.7, stardust: 1.2, hologram: 1 }) });
@@ -112,12 +111,12 @@ const create = defineScene({
     const quarkLine = line({ look, color: colors.quark, points: [v3(-hw - 0.03, quarkH / 2, 0), v3(-hw - 0.16, quarkH / 2, 0)], smooth: false, gain: lineGain * 1.4 });
     bar.add(quarkLine);
 
-    const totalTag = tag({ text: '', kind: 'value' });
+    const totalTag = label({ text: '', kind: 'value' });
     totalTag.position.set(0, BAR.h + 0.03, 0);
-    const restTag = tag({ text: 'Energie der starken Kraft · 929 MeV', kind: 'name', gain: 0.9 });
+    const restTag = label({ text: 'Energie der starken Kraft · 929 MeV', kind: 'name', gain: 0.9 });
     restTag.position.set(-hw - 0.04, BAR.h * 0.55, 0);
     restTag.center.set(1, 0.5);
-    const quarkTag = tag({ text: 'Massen der Quarks · 9 MeV', kind: 'name', gain: 0.9 });
+    const quarkTag = label({ text: 'Massen der Quarks · 9 MeV', kind: 'name', gain: 0.9 });
     quarkTag.position.set(-hw - 0.18, quarkH / 2, 0);
     quarkTag.center.set(1, 0.5);
     stack.add(totalTag, restTag);

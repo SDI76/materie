@@ -1,9 +1,8 @@
 import * as THREE from 'three';
-import { defineScene, point, hud } from '../../../../kit/index.js';
+import { defineScene, point, hud, label } from '../../../../kit/index.js';
 import { de, reducedMotion } from '../../../../ui.js';
-import { at } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { at } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Veranschaulichung: 40 Paare aus Materie (neg) und Antimaterie (pos) und ein einzelnes
 // Materieteilchen, das keinen Partner hat, in einem Raster aus 41 Plätzen. Die Paare lösen sich
@@ -63,7 +62,7 @@ export default defineScene({
     const [ex, ey, ez] = place3(extraSlot);
     const extra = at(point({ look, color: colors.neg, size: size * 1.15, gain }), ex - SPLIT, ey, ez);
     view.add(extra);
-    const extraTag = tag({ text: 'bleibt übrig' });
+    const extraTag = label({ text: 'bleibt übrig' });
     view.add(at(extraTag, ex - SPLIT, ey - 0.12, ez));
     extraTag.setGain(0);
 
@@ -71,7 +70,7 @@ export default defineScene({
     const top = ((ROWS - 1) / 2) * DY + 0.05 + 0.34;
     for (const [name, key, x] of [['Materie', 'neg', -0.6], ['Antimaterie', 'pos', 0.35]]) {
       view.add(at(point({ look, color: colors[key], size: size * 0.9, gain }), x, top, 0));
-      const l = tag({ text: name });
+      const l = label({ text: name });
       l.center.set(0, 0.5);
       view.add(at(l, x + 0.1, top, 0));
     }

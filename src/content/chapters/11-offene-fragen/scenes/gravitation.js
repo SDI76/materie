@@ -1,5 +1,5 @@
 import { hud } from '../../../../kit/index.js';
-import { createPlot, text, corners } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, text, corners } from '../../../../kit/plot.js';
 import { pw, svgText } from './lib/axis.js';
 
 // Flache Szene: eine logarithmische Längenachse von 10⁻¹⁰ m bis 10⁻³⁵ m (links gross, rechts klein).

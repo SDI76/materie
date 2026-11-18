@@ -1,10 +1,9 @@
 import * as THREE from 'three';
-import { defineScene, point, line, circle, buttons, button, hud } from '../../../../kit/index.js';
+import { defineScene, point, line, circle, buttons, button, hud, label } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { field } from './lib/field.js';
 import { speedOf } from './lib/physics.js';
 
@@ -73,9 +72,9 @@ export default defineScene({
       view.add(line({ look, color: colors.neutral, points: [v3(c.x, GROUND_Y, c.z), v3(c.x, FIELD_Y, c.z)], smooth: false, gain: groundGain * 0.7 }));
     }
     const mark = corners[1];
-    const valueTag = tag({ text: 'Feldwert 246 GeV', kind: 'value', gain: 0.9 });
+    const valueTag = label({ text: 'Feldwert 246 GeV', kind: 'value', gain: 0.9 });
     valueTag.position.set(mark.x, FIELD_Y + 0.04, mark.z);
-    const zeroTag = tag({ text: 'Feldwert null', kind: 'value', gain: 0.7 });
+    const zeroTag = label({ text: 'Feldwert null', kind: 'value', gain: 0.7 });
     zeroTag.position.set(mark.x, GROUND_Y + 0.02, mark.z);
     view.add(valueTag, zeroTag);
 
@@ -97,7 +96,7 @@ export default defineScene({
       }
       halo.position.y = 0.004;
       holder.add(halo);
-      const t = tag({ text: byId[lane.id].symbol, kind: 'name', gain: selected ? 1 : 0.6 });
+      const t = label({ text: byId[lane.id].symbol, kind: 'name', gain: selected ? 1 : 0.6 });
       t.position.set(0, 0.12, 0);
       holder.add(t);
       // Bahn als schwache Linie

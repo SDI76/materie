@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { defineScene, body, line, label, buttons, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { MOLECULES, VDW, placed } from './lib/molecules.js';
-import { at, v3, boxEdges, withBloom } from './lib/parts.js';
-import { fit } from './lib/fit.js';
+import { at, v3, boxEdges, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 
 // Ein Behälter mit Molekülen: Element (nur O₂), Verbindung (nur H₂O) oder Gemisch (Luft, vier N₂
 // auf ein O₂). Gestalt der Moleküle aus FAKTEN.md, Abstände massstäblich zueinander. Die Kugeln

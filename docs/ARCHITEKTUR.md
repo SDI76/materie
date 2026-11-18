@@ -42,7 +42,7 @@ src/
         dalton.md             ein Abschnitt pro Datei
         glossary.json
         scenes/dalton.js      Szene zum Abschnitt, gleicher Name
-  kit/                        Look-Baukasten (Paket 02)
+  kit/                        Look-Baukasten (Paket 02) und gemeinsame Helfer der Kapitel
   scenes/orbital/             Orbital-Szene aus der Look-Studie
   physics/
     constants.js
@@ -213,6 +213,24 @@ höchstens fünf Bedienelemente, zusammen höchstens rund 220 px hoch.
 
 Werte im Text formatiert die Szene mit `de(zahl, stellen)` aus `src/ui.js`; Einheiten hängt
 `slider` mit festem Leerzeichen an.
+
+### Gemeinsame Helfer der Kapitel
+
+Hilfscode, den mindestens drei Kapitel brauchen, steht seit Paket 17 im Baukasten. Er wird direkt
+aus seiner Datei geholt, nicht über `index.js` (etwa `import { place } from '…/kit/fit.js'`).
+Was nur ein oder zwei Kapitel brauchen, bleibt in deren `scenes/lib/`.
+
+| Datei | Aufruf | Hinweise |
+|---|---|---|
+| `parts.js` | `v3(x, y, z)`, `at(object, x, y, z)`, `boxEdges(hx, hy, hz)`, `withBloom(create, byLook)` | `boxEdges` liefert die Kanten eines Quaders für `line({ smooth: false })`. `withBloom` gibt einer Szene eigene Bloom-Werte für einzelne Looks. |
+| `fit.js` | `fit(object, stage, size, distance, lift?)`, `place(…)` mit denselben Angaben | in jedem Bild aufrufen. Hält das Hauptobjekt im freien Bereich rechts vom Textpanel, unter 900 px zwischen Kopfzeile und Textpanel. `place` rückt es unter 900 px zusätzlich links neben die Messwert-Anzeige (Klasse `k4-hud`). |
+| `plot.js` | `createPlot(ariaLabel)`, `path`, `area`, `corners`, `text` | flache SVG-Diagramme mit Strichart pro Look (Klassen `k5-*`, weil sie aus Kapitel 5 stammen). `text` setzt bei Symbolen und Zahlen mit Einheit die Klasse `keep-case`. |
+| `chart.js` | `chart(width, height, ariaLabel)` | kleines SVG-Diagramm in der Messwert-Anzeige (Klasse `wide k6-chart`). |
+| `flux.js` | `fluxTube({ look, color, width?, gain?, field?, fieldGain?, spread? })` | gerade Flussröhre mit Gluon-Schleier; `set(a, b)` und `update(t, dt)` in jedem Bild. |
+
+Etiketten mit Teilchensymbolen brauchen keinen eigenen Helfer mehr: `label` und die
+Bedienelemente behalten über `keepCase()` aus `src/ui.js` die Schreibung von Symbolen und Zahlen
+mit Einheit, auch wo der Look Grossbuchstaben setzt.
 
 ## Look-Tabelle (`looks.js`)
 

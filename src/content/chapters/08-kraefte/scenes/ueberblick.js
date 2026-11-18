@@ -1,4 +1,4 @@
-import { createPlot, corners, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, corners, text } from '../../../../kit/plot.js';
 import { FORCES, FEELERS, pow10 } from './lib/forces.js';
 
 // Flache Szene: vier Karten nebeneinander, je mit der Stärke als Balken auf einer

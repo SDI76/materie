@@ -1418,5 +1418,7 @@ a.term-particle { text-decoration-style: solid; color: var(--accent); }
   .page, .flat-stage, .gl { top: 152px; }
   .tl, .map-intro { top: 144px; }
   .zoom-rail, .zoom-overlay[data-mode='chapter'] .zoom-readout { top: 156px; }
-  .hud.k4-hud { top: 150px; }
+  /* Neben der Anzeige bleibt sonst kaum Platz für die Szene (fit.js, place): kleiner, ohne Hinweiszeile. */
+  .hud.k4-hud { top: 150px; transform: scale(0.62); }
+  .hud.k4-hud > .wide:not(:has(*)) { display: none; }
 }

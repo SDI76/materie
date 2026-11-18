@@ -2,11 +2,10 @@ import * as THREE from 'three';
 import { defineScene, point, cloud, line, circle, label, dispose, slider, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { HC_EV_NM } from '../../../../physics/constants.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { nucleus } from '../../06-atomkern/scenes/lib/nucleus.js';
-import { fluxTube } from '../../07-standardmodell/scenes/lib/flux.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { fluxTube } from '../../../../kit/flux.js';
 import { lengthText } from './lib/units.js';
 
 // Ein Elektronenstrahl trifft ein Ziel, in drei Stufen der Energie: 100 eV auf ein Atom, 100 MeV
@@ -107,7 +106,7 @@ export default defineScene({
       const a = Math.PI / 2 + (i * 2 * Math.PI) / 3;
       const home = v3(Math.cos(a) * R * 0.55, Math.sin(a) * R * 0.55, 0);
       const p = proton.keep(point({ look, color: colors.quark, size: quarkSize }), g({ nebula: 1.1, stardust: 1.4, hologram: 1.1 }));
-      const t = proton.keep(tag({ text: s, kind: 'name' }), 0.9);
+      const t = proton.keep(label({ text: s, kind: 'name' }), 0.9);
       return { p, t, home, phase: Math.random() * 6, flash: 0 };
     });
     const tubes = quarks.map(() => proton.keep(fluxTube({

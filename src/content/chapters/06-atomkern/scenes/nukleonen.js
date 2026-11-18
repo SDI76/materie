@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { defineScene, line, circle, label, buttons, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
+import { place } from '../../../../kit/fit.js';
 import { nucleus, radiusOf } from './lib/nucleus.js';
 
 // Ein Kern als dichter Haufen aus Nukleonen: Protonen in pos, Neutronen in neutral. Alle Kerne im

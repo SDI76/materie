@@ -1,5 +1,5 @@
 import { hud } from '../../../../kit/index.js';
-import { createPlot, text, corners } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, text, corners } from '../../../../kit/plot.js';
 
 // Flache Szene: 100 Felder in einem Quadrat, ein Feld ist ein Prozent. Gewöhnliche Materie 5,
 // dunkle Materie 27, dunkle Energie 68 Felder (Anteile aus FAKTEN.md, Stand 2026). Zusammen 100.
@@ -50,7 +50,7 @@ export default function createScene() {
         style = `fill: ${color}; fill-opacity: ${sh.n < 10 ? 0.9 : 0.4}; stroke: none; filter: drop-shadow(0 0 ${sh.n < 10 ? 6 : 3}px ${color});`;
         extra = `rx="${s * 0.22}"`;
       } else if (look.id === 'stardust') {
-        style = `fill: ${color}; fill-opacity: ${sh.n < 10 ? 0.7 : 0.14}; stroke: ${color}; stroke-opacity: 0.9; stroke-dasharray: 1 3; stroke-linecap: round;`;
+        style = `fill: ${color}; fill-opacity: ${sh.n < 10 ? 0.7 : 0.32}; stroke: ${color}; stroke-opacity: 1; stroke-dasharray: 1 2.2; stroke-linecap: round;`;
         extra = `rx="2"`;
       } else {
         style = `fill: ${color}; fill-opacity: ${sh.n < 10 ? 0.65 : 0.12}; stroke: ${color}; stroke-opacity: 0.85;`;

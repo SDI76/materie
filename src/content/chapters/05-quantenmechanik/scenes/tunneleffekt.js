@@ -1,7 +1,7 @@
 import { slider, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { HBAR, EV } from '../../../../physics/constants.js';
-import { createPlot, path, area, corners, text } from './lib/plot.js';
+import { createPlot, path, area, corners, text } from '../../../../kit/plot.js';
 
 // Flache Szene: Ein Wellenpaket eines Elektrons läuft auf eine rechteckige Barriere zu.
 // Zeitabhängige Schrödinger-Gleichung in einer Dimension, 1024 Gitterpunkte, Verfahren nach

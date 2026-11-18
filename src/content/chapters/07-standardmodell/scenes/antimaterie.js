@@ -2,9 +2,8 @@ import * as THREE from 'three';
 import { defineScene, point, body, line, label, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { at, v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag as symbolTag } from './lib/tag.js';
+import { at, v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Zerstrahlung: Elektron (neg) und Positron (pos) nähern sich und werden zu zwei Lichtpaketen, die
 // in entgegengesetzte Richtungen davonfliegen (Impuls null). Umkehren: Ein energiereiches
@@ -37,8 +36,8 @@ export default defineScene({
 
     const electron = point({ look, color: colors.neg, size, gain });
     const positron = point({ look, color: colors.pos, size, gain });
-    const eTag = symbolTag({ text: 'Elektron e⁻' });
-    const pTag = symbolTag({ text: 'Positron e⁺' });
+    const eTag = label({ text: 'Elektron e⁻' });
+    const pTag = label({ text: 'Positron e⁺' });
     pTag.center.set(0.5, 0); // unter dem Positron, damit sich die Etiketten beim Treffen nicht decken
     view.add(electron, positron, eTag, pTag);
 

@@ -1,6 +1,6 @@
 import { buttons } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
-import { createPlot, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, text } from '../../../../kit/plot.js';
 
 // Flache Szene: drei Feynman-Diagramme als SVG, Zeit von links nach rechts. Gerade Linien mit
 // Pfeil sind Materieteilchen (Pfeil gegen die Zeit: Antiteilchen), Wellenlinien Kraftteilchen,

@@ -1,10 +1,9 @@
 import * as THREE from 'three';
-import { defineScene, dispose, point, line, button, hud } from '../../../../kit/index.js';
+import { defineScene, dispose, point, line, button, hud, label } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { field } from './lib/field.js';
 import { pickDecay } from './lib/physics.js';
 
@@ -47,11 +46,11 @@ export default defineScene({
         if (r2 > 0.5) return 0;
         return bump * 0.1 * Math.exp(-r2 / (2 * 0.12 * 0.12)) * Math.cos(Math.sqrt(r2) * 26 - time * 9);
       },
-      gain: g({ nebula: 0.45, stardust: 0.55, hologram: 0.45 }),
+      gain: g({ nebula: 0.45, stardust: 0.85, hologram: 0.45 }),
     });
     surf.position.y = -0.06;
     view.add(surf);
-    const fieldTag = tag({ text: 'Higgs-Feld', kind: 'name', gain: 0.75 });
+    const fieldTag = label({ text: 'Higgs-Feld', kind: 'name', gain: 0.75 });
     fieldTag.position.set(0, -0.04, SIZE * 0.36);
     view.add(fieldTag);
 
@@ -65,7 +64,7 @@ export default defineScene({
     });
     const higgs = point({ look, color: colors.higgs, size: g({ nebula: 0.2, stardust: 0.17, hologram: 0.12 }), gain: 0 });
     view.add(higgs);
-    const higgsTag = tag({ text: 'H', kind: 'name', gain: 0 });
+    const higgsTag = label({ text: 'H', kind: 'name', gain: 0 });
     higgsTag.position.set(0, 0.1, 0);
     view.add(higgsTag);
 
@@ -104,12 +103,12 @@ export default defineScene({
             spray.push(q);
           }
         }
-        const label = decay.tags[i] ? tag({ text: decay.tags[i], kind: 'name' }) : null;
-        if (label) holder.add(label);
+        const name = decay.tags[i] ? label({ text: decay.tags[i], kind: 'name' }) : null;
+        if (name) holder.add(name);
         holder.add(item);
         // Helligkeit am Anfang merken, zum Ausblenden am Ende des Flugs
         const glows = [...item.children, ...spray].map((o) => ({ o, base: gainOf(o) }));
-        return { d, item, spray, label, glows };
+        return { d, item, spray, label: name, glows };
       });
       // übrige Zerfälle: schwacher Blitz, keine bestimmten Teilchen
       let flash = null;

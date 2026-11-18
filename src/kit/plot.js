@@ -1,6 +1,6 @@
-import { h } from '../../../../../ui.js';
+import { h, isSymbolic } from '../ui.js';
 
-// Flache Diagramme (SVG) für die Szenen «wellenfunktion», «unschaerfe» und «tunneleffekt».
+// Flache Diagramme (SVG), zuerst für Kapitel 5, heute in den Kapiteln 5, 6, 8, 10 und 11.
 // Farben kommen aus den CSS-Variablen des Looks (dieselben Werte wie LOOKS[look].colors).
 // Pro Look eine eigene Strichart: Nebula leuchtende Schläuche, Sternenstaub Punktketten,
 // Hologramm feine Linien mit Rahmenecken.
@@ -98,8 +98,10 @@ export function corners(x0, y0, x1, y1, s = 10) {
   return `<path class="k5-frame" d="M${x0} ${y0 + s}V${y0}H${x0 + s}M${x1 - s} ${y0}H${x1}V${y0 + s}M${x1} ${y1 - s}V${y1}H${x1 - s}M${x0 + s} ${y1}H${x0}V${y1 - s}" />`;
 }
 
-// Text mit Klasse, Anker und optionalen Attributen; der Inhalt wird maskiert.
+// Text mit Klasse, Anker und optionalen Attributen; der Inhalt wird maskiert. Symbole und Zahlen
+// mit Einheit behalten ihre Schreibung, auch wo der Look Grossbuchstaben setzt (keep-case).
 export function text(x, y, content, cls = '', anchor = 'start', extra = '') {
   const safe = String(content).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  if (isSymbolic(String(content))) cls = `${cls} keep-case`.trim();
   return `<text class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" ${extra}>${safe}</text>`;
 }

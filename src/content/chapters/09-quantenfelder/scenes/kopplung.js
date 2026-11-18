@@ -1,9 +1,8 @@
 import * as THREE from 'three';
-import { defineScene, dispose, line, circle, slider, hud } from '../../../../kit/index.js';
+import { defineScene, dispose, line, circle, slider, hud, label } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { field } from './lib/field.js';
 import { packet, encounter } from './lib/physics.js';
 
@@ -52,8 +51,8 @@ export default defineScene({
     view.add(upper, lower);
 
     const tags = [
-      [tag({ text: 'Elektron-Feld', kind: 'name', gain: 0.85 }), UP],
-      [tag({ text: 'Photon-Feld', kind: 'name', gain: 0.85 }), DOWN],
+      [label({ text: 'Elektron-Feld', kind: 'name', gain: 0.85 }), UP],
+      [label({ text: 'Photon-Feld', kind: 'name', gain: 0.85 }), DOWN],
     ];
     for (const [t, y] of tags) {
       t.position.set(-SIZE * 0.42, y + 0.02, SIZE * 0.12);

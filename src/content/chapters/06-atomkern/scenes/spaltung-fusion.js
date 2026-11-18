@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, label, dispose, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
+import { at } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { nucleus, pack, protonMask, radiusOf, NUCLEON_RADIUS } from './lib/nucleus.js';
 
 // Spaltung: Ein Neutron trifft Uran-235, der Kern streckt sich, schnürt sich ein und teilt sich in

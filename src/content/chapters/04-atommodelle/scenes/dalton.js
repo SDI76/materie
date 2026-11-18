@@ -1,6 +1,6 @@
 import { defineScene, body, label, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, v3 } from './lib/parts.js';
+import { at, v3 } from '../../../../kit/parts.js';
 
 // Daltons Atome als Kugeln: zwei H₂ und ein O₂ werden zu zwei H₂O. Ein drittes H₂ bleibt übrig.
 // Die Grössen sind frei gewählt; der Winkel im Wassermolekül (104,5°) stammt aus FAKTEN.md.

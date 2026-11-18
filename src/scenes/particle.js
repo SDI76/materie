@@ -1,10 +1,9 @@
 import * as THREE from 'three';
-import { defineScene, point, line, circle, cloud } from '../kit/index.js';
+import { defineScene, point, line, circle, cloud, label } from '../kit/index.js';
 import { particles } from '../content/index.js';
-import { v3 } from '../content/chapters/02-stoffe/scenes/lib/parts.js';
-import { fit } from '../content/chapters/02-stoffe/scenes/lib/fit.js';
-import { fluxTube } from '../content/chapters/07-standardmodell/scenes/lib/flux.js';
-import { tag } from '../content/chapters/07-standardmodell/scenes/lib/tag.js';
+import { v3 } from '../kit/parts.js';
+import { fit } from '../kit/fit.js';
+import { fluxTube } from '../kit/flux.js';
 import { fieldLines } from '../content/chapters/08-kraefte/scenes/lib/field.js';
 
 // Szene eines Teilchen-Steckbriefs (#/teilchen/<id>). particleScene(p) liefert eine Szenenfunktion
@@ -73,7 +72,7 @@ export function particleScene(p) {
         const size = g({ nebula: 0.4, stardust: 0.4, hologram: 0.3 });
         const dot = point({ look, color: colors[p.class], size, gain: g({ nebula: 1.2, stardust: 1.4, hologram: 1.1 }) });
         view.add(dot);
-        const symbol = tag({ text: p.symbol });
+        const symbol = label({ text: p.symbol });
         symbol.position.set(0, size * 0.9, 0);
         view.add(symbol);
 
@@ -84,7 +83,7 @@ export function particleScene(p) {
             view.add(ring);
             return ring;
           });
-          const charge = tag({ text: '' });
+          const charge = label({ text: '' });
           charge.position.set(0, -size * 0.45, 0);
           charge.center.set(0.5, 0);
           view.add(charge);
@@ -121,9 +120,9 @@ export function particleScene(p) {
             ring = line({ look, color: colors[c], points: circle(size * 0.75, 'xy', 64), closed: true, gain: 0.8 });
             view.add(ring);
           }
-          const label = tag({ text: symbolOf(id) });
-          view.add(label);
-          return { dot, ring, label, base: spots[i], phase: Math.random() * Math.PI * 2 };
+          const name = label({ text: symbolOf(id) });
+          view.add(name);
+          return { dot, ring, label: name, base: spots[i], phase: Math.random() * Math.PI * 2 };
         });
 
         const tubes = [];

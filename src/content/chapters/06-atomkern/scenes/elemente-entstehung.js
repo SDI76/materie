@@ -1,6 +1,6 @@
 import { buttons, hud } from '../../../../kit/index.js';
-import { h } from '../../../../ui.js';
-import { createPlot, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { h, keepCase } from '../../../../ui.js';
+import { createPlot, text } from '../../../../kit/plot.js';
 import { drawCurve, A_MAX } from './lib/curve.js';
 
 // Flache Szene: das Diagramm aus «bindungsenergie» mit drei eingefärbten Bereichen, je nachdem, wo
@@ -74,7 +74,9 @@ export default function createScene() {
   function show() {
     const r = byId[state.id];
     info.style.setProperty('--c', r ? r.color : 'var(--muted)');
-    info.querySelector('b').textContent = r ? `${r.name} · ${r.range}` : 'Woher die Kerne kommen';
+    const title = r ? `${r.name} · ${r.range}` : 'Woher die Kerne kommen';
+    info.querySelector('b').textContent = title;
+    keepCase(info.querySelector('b'), title);
     info.querySelector('span').textContent = r ? r.text : 'Klicke auf einen der drei Bereiche.';
     plot.redraw();
     showNote();

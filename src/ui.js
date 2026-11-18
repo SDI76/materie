@@ -43,8 +43,12 @@ export const de = (x, digits) =>
 // Texte, deren Gross- und Kleinschreibung etwas bedeutet: Symbole wie u, Na, e⁻, γ oder mc². Wo
 // CSS Grossbuchstaben setzt (Hologramm, Beschriftungen), würden daraus andere Zeichen (μ → Μ,
 // Na → NA). Solche Texte bekommen die Klasse keep-case. Als Symbol gilt ein Text mit griechischen
-// Buchstaben, Hoch- oder Tiefzahlen, = oder /, oder ein Zeichen wie u, H oder Na.
+// Buchstaben, Hoch- oder Tiefzahlen, = oder /, ein Zeichen wie u, H oder Na, oder eine Zahl mit
+// Einheit wie 9 MeV oder 0,11 nm (aus MeV würde MEV, aus mm Megameter).
 const SYMBOLIC = /[\u00B2\u00B3\u00B5\u00B9\u0300-\u036F\u0370-\u03FF\u2070-\u209F=/]/;
+const UNIT = /\d[\s\u00A0\u202F]*(?:[fpnµm]?m|[kMGT]?eV|[mk]?g|[mµn]?s|K)\b/;
+export const isSymbolic = (text) =>
+  SYMBOLIC.test(text) || UNIT.test(text) || /^([A-Z][a-z]?|[a-z])$/.test(text);
 export function keepCase(element, text) {
-  element.classList.toggle('keep-case', SYMBOLIC.test(text) || /^([A-Z][a-z]?|[a-z])$/.test(text));
+  element.classList.toggle('keep-case', isSymbolic(text));
 }

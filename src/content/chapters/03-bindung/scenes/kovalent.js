@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, body, cloud, sampleDensity, line, circle, label, slider, buttons, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, withBloom } from '../../02-stoffe/scenes/lib/parts.js';
-import { fit } from '../../02-stoffe/scenes/lib/fit.js';
+import { at, withBloom } from '../../../../kit/parts.js';
+import { fit } from '../../../../kit/fit.js';
 
 // Zwei Wasserstoffkerne und die Wolke eines Elektrons im Molekülorbital aus zwei 1s-Funktionen:
 // Summe (bindend) oder Differenz (lockernd). Bohr-Radius aus FAKTEN.md, Längen in pm.

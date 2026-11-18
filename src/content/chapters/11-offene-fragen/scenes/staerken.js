@@ -2,9 +2,8 @@ import * as THREE from 'three';
 import { defineScene, point, label, hud } from '../../../../kit/index.js';
 import { particles } from '../../../index.js';
 import { reducedMotion } from '../../../../ui.js';
-import { at } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { at } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Die 17 Elementarteilchen als Lichtpunkte in den Farben ihrer Klassen, geordnet wie in der
 // Teilchentabelle aus Kapitel 7: drei Spalten für die Generationen, zwei Zeilen Quarks, zwei Zeilen
@@ -40,7 +39,7 @@ export default defineScene({
     const add = (p, col, row) => {
       const [x, y, z] = spot(col, row);
       view.add(at(point({ look, color: colors[p.class], size, gain }), x, y, z));
-      const t = tag({ text: p.symbol.replace('_', '') });
+      const t = label({ text: p.symbol.replace('_', '') });
       t.center.set(0.5, 1);
       view.add(at(t, x, y - 0.13, z));
     };

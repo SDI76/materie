@@ -1,7 +1,7 @@
 import { buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { wavelengthToColor } from '../../../../physics/wavelength.js';
-import { createPlot, corners, text } from '../../05-quantenmechanik/scenes/lib/plot.js';
+import { createPlot, corners, text } from '../../../../kit/plot.js';
 
 // Flache Szene: Spektrum einer Probe von 380 bis 750 nm, darunter die drei Vergleichsspektren.
 // Leuchtendes Gas: helle Linien auf Schwarz. Durchleuchtetes Gas: dunkle Linien im Regenbogen.

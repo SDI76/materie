@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { defineScene, body, point, cloud, line, label, dispose, slider, buttons, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
-import { at, v3 } from './lib/parts.js';
+import { at, v3 } from '../../../../kit/parts.js';
 import {
   trajectory, randomImpact, contactDistance, minAngle, rutherfordDensity, solidAngle, BEAM_RADIUS, VIEW_LEFT, VIEW_RADIUS,
 } from './lib/scatter.js';
@@ -121,7 +121,11 @@ export default defineScene({
     const group = new THREE.Group();
     scene.add(group);
     // Unter 900 px rückt das Textpanel nach unten, die Bühne verschiebt das Bild schon nach oben.
-    onFrame(() => { group.position.y = window.innerWidth > 900 ? LIFT : 0; });
+    // Auf Telefonen steht die Messwert-Anzeige rechts neben dem Kern (k4-hud): Kern nach links.
+    onFrame(() => {
+      group.position.y = window.innerWidth > 900 ? LIFT : 0;
+      group.position.x = window.innerWidth <= 480 ? -0.3 : 0;
+    });
     const element = ELEMENTS[state.Z];
     if (state.model === 'kern') {
       const r = element.radius * S;

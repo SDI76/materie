@@ -123,7 +123,7 @@ export default function createScene() {
       <text class="k8-strong" x="${cx + gapPx / 2 + r + 42}" y="${y + 4}">Proton</text>`;
   }
 
-  // Freier Bereich wie in lib/plot.js von Kapitel 5: über der Messwert-Anzeige, unter 900 px
+  // Freier Bereich wie in kit/plot.js: über der Messwert-Anzeige, unter 900 px
   // links von ihr.
   let shown = '';
   function layout() {

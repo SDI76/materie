@@ -1,9 +1,8 @@
 import * as THREE from 'three';
-import { defineScene, buttons, hud } from '../../../../kit/index.js';
+import { defineScene, buttons, hud, label } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag } from '../../07-standardmodell/scenes/lib/tag.js';
+import { place } from '../../../../kit/fit.js';
 import { field, pick } from './lib/field.js';
 import { packet, move } from './lib/physics.js';
 
@@ -54,7 +53,7 @@ export default defineScene({
         height: active ? height : flat, gain: (active ? on : off) * k,
       });
       surf.position.y = levelOf(i);
-      const name = tag({ text: f.name, kind: 'name', gain: active ? 1 : 0.55 });
+      const name = label({ text: f.name, kind: 'name', gain: active ? 1 : 0.55 });
       name.position.set(-SIZE * 0.47, levelOf(i) + 0.02, 0);
       view.add(surf, name);
       return { f, surf, name, active };

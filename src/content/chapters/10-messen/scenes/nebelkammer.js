@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { defineScene, cloud, line, label, dispose, button, hud } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
-import { v3, boxEdges } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
+import { v3, boxEdges } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 import { hits } from '../../05-quantenmechanik/scenes/lib/hits.js';
 import { KINDS, pickKind, makeTrack } from './lib/tracks.js';
 
@@ -55,11 +55,17 @@ export default defineScene({
       const core = line({ look, color: c, points: pts.length > 1 ? pts : [pts[0], pts[0].clone().add(v3(0.001, 0, 0))], smooth: false, width: kind === 'alpha' ? 2.6 : 0.8, gain: base });
       core.setProgress(0);
       const drops = hits({ look, color: c, max: t.drops.length, size: kind === 'alpha' ? 0.012 : 0.008 });
-      drops.setBrightness(kind === 'alpha' ? g({ nebula: 0.22, stardust: 0.6, hologram: 0.4 }) : g({ nebula: 0.8, stardust: 1, hologram: 1 }));
+      // Die Tröpfchen behalten ihre Grösse in Pixeln, wenn die Kammer auf schmalen Fenstern kleiner
+      // wird; dann liegen sie dichter und werden darum dunkler gezeichnet (in onFrame).
+      const bright = kind === 'alpha' ? g({ nebula: 0.22, stardust: 0.6, hologram: 0.4 }) : g({ nebula: 0.8, stardust: 1, hologram: 1 });
+      drops.setBrightness(bright * Math.min(1, view.scale.x));
+      // Eine Alpha-Spur setzt viele Tröpfchen kurz nacheinander. Im Hologramm überlagern sich ihre
+      // Ringe sonst zu einem weissen Fleck.
+      if (kind === 'alpha' && look.id === 'hologram') drops.setFlash(0.25);
       view.add(core, drops);
       state.counts[kind]++;
       state.refresh?.();
-      tracks.push({ kind, t, core, drops, base, age: 0, added: 0 });
+      tracks.push({ kind, t, core, drops, base, bright, age: 0, added: 0 });
     }
     let next = 0.3;
 
@@ -100,6 +106,7 @@ export default defineScene({
       }
       for (let i = tracks.length - 1; i >= 0; i--) {
         const tr = tracks[i];
+        tr.drops.setBrightness(tr.bright * Math.min(1, view.scale.x));
         // Eine angeklickte Spur bleibt stehen, bis eine andere gewählt wird.
         if (!(tr.picked && tr.age > GROW[tr.kind])) tr.age += dt;
         const u = Math.min(1, tr.age / GROW[tr.kind]);

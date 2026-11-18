@@ -1,11 +1,10 @@
 import * as THREE from 'three';
-import { defineScene, point, line, circle, button, hud } from '../../../../kit/index.js';
+import { defineScene, point, line, circle, button, hud, label } from '../../../../kit/index.js';
 import { h } from '../../../../ui.js';
 import { particles } from '../../../index.js';
-import { v3 } from '../../02-stoffe/scenes/lib/parts.js';
-import { place } from '../../05-quantenmechanik/scenes/lib/place.js';
-import { tag as symbolTag } from './lib/tag.js';
-import { fluxTube } from './lib/flux.js';
+import { v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
+import { fluxTube } from '../../../../kit/flux.js';
 
 // Hadron-Baukasten. Man fügt Quarks (u, d, s, c) und Antiquarks hinzu. Erlaubt sind drei Quarks
 // (Baryon), drei Antiquarks (Antibaryon) und ein Quark mit einem Antiquark (Meson); alles andere
@@ -91,7 +90,7 @@ export default defineScene({
         ring = line({ look, color: colors[c], points: circle(size * 0.75, 'xy', 64), closed: true, gain: 0.8 });
         view.add(ring);
       }
-      const tag = symbolTag({ text: `${symbol(id)} · ${isAnti(id) ? ANTI[c] : NAMES[c]}` });
+      const tag = label({ text: `${symbol(id)} · ${isAnti(id) ? ANTI[c] : NAMES[c]}` });
       view.add(tag);
       return { id, p, ring, tag, base: spots[i].clone(), phase: Math.random() * Math.PI * 2 };
     });
