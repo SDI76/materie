@@ -198,9 +198,9 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   ohne Vite läuft. Wer die Regel ändert, ändert beide Stellen.
 - Ein Subagent kann den Entwicklungsserver nicht selbst starten. Vor dem Delegieren muss er
   laufen, sonst bleibt die Prüfung im Browser beim planenden Modell.
-- Paket 05: Die Glossar-Begriffe «Molekül», «Atomkern» und «Elektronenvolt» stehen jetzt in
-  Kapitel 1 und Kapitel 4 (drei Warnungen in `npm run check`). Paket 16 entscheidet, welcher
-  Eintrag bleibt.
+- Paket 05: Die Glossar-Begriffe «Molekül», «Atomkern» und «Elektronenvolt» standen in Kapitel 1
+  und Kapitel 4. Vor Paket 16 hat die Hauptsitzung sie aus Kapitel 4 entfernt; es gilt der
+  Eintrag aus Kapitel 1. `npm run check` meldet seither 0 Warnungen.
 - Paket 05: Ungeprüft gegen `FAKTEN.md` ist die Massenzahl von Gold, A = 197 (Abschnitt `leere`).
   Paket 17 prüft sie.
 - Paket 05: Skala, Anzeige und Regler der Zoom-Szene sind eigenes DOM (`.zoom-*`), nicht aus
