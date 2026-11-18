@@ -5,7 +5,8 @@
     "people": "Leukipp, Demokrit",
     "topic": "atom",
     "chapter": "atommodelle",
-    "section": "dalton"
+    "section": "dalton",
+    "text": "Leukipp und Demokrit nahmen an, dass sich Stoffe nicht endlos teilen lassen, sondern aus kleinsten, unteilbaren Teilchen bestehen, den «atomos». Beweisen konnten sie das nicht, aber der Gedanke blieb stehen, bis Dalton ihn als Erster auf Messungen stützte."
   },
   {
     "year": 1803,
@@ -13,7 +14,8 @@
     "people": "John Dalton",
     "topic": "atom",
     "chapter": "atommodelle",
-    "section": "dalton"
+    "section": "dalton",
+    "text": "John Dalton erklärte 1803, dass jedes Element aus winzigen, gleichen Atomen besteht und sich Atome in kleinen ganzen Zahlen zu Verbindungen zusammenlagern. Damit hatten die festen Mengenverhältnisse bei chemischen Reaktionen eine Erklärung, denn ein Atom lässt sich nicht halbieren."
   },
   {
     "year": 1814,
@@ -21,7 +23,8 @@
     "people": "Joseph von Fraunhofer",
     "topic": "messen",
     "chapter": "messen",
-    "section": "spektren"
+    "section": "spektren",
+    "text": "Joseph von Fraunhofer fand 1814 im zerlegten Sonnenlicht dunkle Linien. Was sie bedeuten, zeigte sich erst 1859, als Kirchhoff und Bunsen sie einzelnen Elementen zuordneten."
   },
   {
     "year": 1859,
@@ -29,7 +32,8 @@
     "people": "Kirchhoff, Bunsen",
     "topic": "messen",
     "chapter": "messen",
-    "section": "spektren"
+    "section": "spektren",
+    "text": "Kirchhoff und Bunsen erkannten 1859, dass jede Linie im Spektrum zu einem bestimmten Element gehört. Seither weiss man, woraus Sterne bestehen, ohne je dort gewesen zu sein."
   },
   {
     "year": 1869,
@@ -37,7 +41,8 @@
     "people": "Dmitri Mendelejew",
     "topic": "atom",
     "chapter": "atommodelle",
-    "section": "schalen"
+    "section": "schalen",
+    "text": "Dmitri Mendelejew ordnete die Elemente 1869 im Periodensystem so, dass sich ähnliche Eigenschaften regelmässig wiederholen. Den Grund dafür kannte man damals nicht, er liegt im Aufbau der Elektronenschalen."
   },
   {
     "year": 1896,
@@ -45,7 +50,8 @@
     "people": "Henri Becquerel",
     "topic": "kern",
     "chapter": "atomkern",
-    "section": "radioaktivitaet"
+    "section": "radioaktivitaet",
+    "text": "Henri Becquerel entdeckte 1896 die Radioaktivität: Manche Stoffe senden von selbst Strahlung aus. Heute weiss man, dass sich dabei Atomkerne von selbst in andere umwandeln."
   },
   {
     "year": 1897,
@@ -53,7 +59,8 @@
     "people": "J. J. Thomson",
     "topic": "teilchen",
     "chapter": "atommodelle",
-    "section": "thomson"
+    "section": "thomson",
+    "text": "J. J. Thomson wies 1897 an Kathodenstrahlen nach, dass sie aus negativ geladenen Teilchen bestehen, die viel leichter sind als jedes Atom. Damit waren Atome nicht mehr unteilbar, und es blieb die Frage, wo in ihnen die positive Ladung sitzt."
   },
   {
     "year": 1898,
@@ -61,7 +68,8 @@
     "people": "Marie und Pierre Curie",
     "topic": "kern",
     "chapter": "atomkern",
-    "section": "radioaktivitaet"
+    "section": "radioaktivitaet",
+    "text": "Marie und Pierre Curie fanden 1898 die strahlenden Elemente Polonium und Radium. Später zeigte sich, dass die Strahlung von zerfallenden Atomkernen stammt und der Zeitpunkt für den einzelnen Kern reiner Zufall ist."
   },
   {
     "year": 1900,
@@ -69,7 +77,8 @@
     "people": "Max Planck",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "quanten"
+    "section": "quanten",
+    "text": "Max Planck nahm 1900 an, dass Energie nur in Paketen abgegeben wird, und nannte sie Quanten. Das war die erste Entdeckung der Quantenphysik."
   },
   {
     "year": 1905,
@@ -77,7 +86,8 @@
     "people": "Albert Einstein",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "quanten"
+    "section": "quanten",
+    "text": "Albert Einstein erklärte 1905 den Photoeffekt: Licht schlägt Elektronen nur dann aus einem Metall, wenn jedes einzelne Lichtpaket genug Energie mitbringt. Damit galt Licht nicht mehr nur als Welle, sondern kommt in Paketen, die heute Photonen heissen."
   },
   {
     "year": 1908,
@@ -85,7 +95,8 @@
     "people": "Einstein, Jean Perrin",
     "topic": "atom",
     "chapter": "stoffe",
-    "section": "temperatur"
+    "section": "temperatur",
+    "text": "Jean Perrin mass 1908 unter dem Mikroskop nach, wie ein Staubkorn im Wasser hin und her zittert, und fand Einsteins Rechnung von 1905 bestätigt. Seither gelten Atome als bewiesen, nicht mehr als blosse Annahme."
   },
   {
     "year": 1909,
@@ -93,7 +104,8 @@
     "people": "Geiger, Marsden",
     "topic": "atom",
     "chapter": "atommodelle",
-    "section": "rutherford"
+    "section": "rutherford",
+    "text": "Geiger und Marsden schossen 1909 Alphateilchen auf eine dünne Goldfolie, und einzelne prallten zurück. Das widersprach der Annahme, die positive Ladung sei gleichmässig im Atom verteilt."
   },
   {
     "year": 1911,
@@ -101,7 +113,8 @@
     "people": "Ernest Rutherford",
     "topic": "atom",
     "chapter": "atommodelle",
-    "section": "rutherford"
+    "section": "rutherford",
+    "text": "Ernest Rutherford schloss 1911 aus diesen Rückprallern, dass fast die ganze Masse und die ganze positive Ladung des Atoms in einem winzigen Kern sitzen. Der Kern ist Zehntausende Male kleiner als das Atom, und Thomsons gleichmässig verteilte positive Ladung hielt nicht stand."
   },
   {
     "year": 1911,
@@ -109,7 +122,8 @@
     "people": "C. T. R. Wilson",
     "topic": "messen",
     "chapter": "messen",
-    "section": "nebelkammer"
+    "section": "nebelkammer",
+    "text": "C. T. R. Wilson baute 1911 die erste Nebelkammer, in der ein geladenes Teilchen eine Spur aus Tröpfchen hinterlässt. Aus Dicke, Länge und Form der Spur, im Magnetfeld auch aus der Krümmung, lässt sich ablesen, was für ein Teilchen es war."
   },
   {
     "year": 1912,
@@ -117,7 +131,8 @@
     "people": "Max von Laue",
     "topic": "messen",
     "chapter": "stoffe",
-    "section": "kristalle"
+    "section": "kristalle",
+    "text": "Max von Laue schickte 1912 Röntgenstrahlen durch einen Kristall, und das Gitter lenkte sie zu einem Punktmuster ab. Damit wurde das Kristallgitter erstmals sichtbar."
   },
   {
     "year": 1913,
@@ -125,7 +140,8 @@
     "people": "Niels Bohr",
     "topic": "atom",
     "chapter": "atommodelle",
-    "section": "bohr"
+    "section": "bohr",
+    "text": "Niels Bohr nahm 1913 in seinem Modell an, dass Elektronen nur auf bestimmten Bahnen kreisen und dort nicht strahlen, beim Sprung auf eine innere Bahn aber ein Photon aussenden. Damit erklärte er, warum leuchtender Wasserstoff nur Licht weniger, scharf bestimmter Farben aussendet."
   },
   {
     "year": 1919,
@@ -133,7 +149,8 @@
     "people": "Ernest Rutherford",
     "topic": "kern",
     "chapter": "atomkern",
-    "section": "nukleonen"
+    "section": "nukleonen",
+    "text": "Ernest Rutherford erkannte 1919 das Proton als Baustein der Kerne. Die Zahl der Protonen legt seither fest, welches Element ein Atom ist."
   },
   {
     "year": 1922,
@@ -141,7 +158,8 @@
     "people": "Stern, Gerlach",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "spin"
+    "section": "spin",
+    "text": "Stern und Gerlach schickten 1922 Silberatome durch ein ungleichmässiges Magnetfeld und fanden auf dem Schirm statt eines verschmierten Flecks zwei getrennte. Teilchen haben also eine eingebaute Drehgrösse, den Spin, und eine Messung findet nur zwei Einstellungen."
   },
   {
     "year": 1924,
@@ -149,7 +167,8 @@
     "people": "Louis de Broglie",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "materiewellen"
+    "section": "materiewellen",
+    "text": "Louis de Broglie schlug 1924 vor, dass auch ein Elektron oder ein Proton eine Wellenlänge hat, die Materiewelle. Damit galten Teilchen nicht mehr nur als kleine Kugeln, sondern auch als Wellen."
   },
   {
     "year": 1925,
@@ -157,7 +176,8 @@
     "people": "Wolfgang Pauli",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "spin"
+    "section": "spin",
+    "text": "Wolfgang Pauli stellte 1925 die Regel auf, dass zwei Elektronen nie im selben Zustand sein können. Daraus folgt der Schalenaufbau der Atome, und sie lassen sich nicht ineinanderschieben."
   },
   {
     "year": 1926,
@@ -165,7 +185,8 @@
     "people": "Schrödinger, Born",
     "topic": "quanten",
     "chapter": "atommodelle",
-    "section": "orbitale"
+    "section": "orbitale",
+    "text": "Schrödinger beschrieb das Elektron 1926 mit einer Wellenfunktion, und Born deutete sie als Wahrscheinlichkeit, das Elektron an einem Ort zu finden. Damit gab es keine Bahnen mehr, sondern Orbitale als Form dieser Aufenthaltswahrscheinlichkeit."
   },
   {
     "year": 1927,
@@ -173,7 +194,8 @@
     "people": "Werner Heisenberg",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "unschaerfe"
+    "section": "unschaerfe",
+    "text": "Werner Heisenberg fand 1927, dass sich Ort und Impuls eines Teilchens nie zugleich scharf festlegen lassen. Das liegt nicht an ungenauen Messgeräten, sondern an der Wellennatur selbst."
   },
   {
     "year": 1927,
@@ -181,7 +203,8 @@
     "people": "Davisson, Germer",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "materiewellen"
+    "section": "materiewellen",
+    "text": "Davisson und Germer schickten 1927 Elektronen auf einen Kristall, und sie wurden an den Atomreihen gebeugt wie Licht an einem feinen Gitter. Damit war de Broglies Idee der Materiewellen bestätigt."
   },
   {
     "year": 1928,
@@ -189,7 +212,8 @@
     "people": "Paul Dirac",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "antimaterie"
+    "section": "antimaterie",
+    "text": "Paul Dirac sagte 1928 aus seiner Gleichung für das Elektron voraus, dass es zu jedem Materieteilchen ein Antiteilchen gibt. Damit stand eine Vorhersage im Raum, die Anderson 1932 mit dem Positron bestätigte."
   },
   {
     "year": 1930,
@@ -197,7 +221,8 @@
     "people": "Wolfgang Pauli",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "leptonen"
+    "section": "leptonen",
+    "text": "Wolfgang Pauli schlug 1930 das Neutrino vor. Es ist ungeladen, fast masselos und kaum aufzuhalten, nachgewiesen wurde es erst 1956."
   },
   {
     "year": 1932,
@@ -205,7 +230,8 @@
     "people": "James Chadwick",
     "topic": "kern",
     "chapter": "atomkern",
-    "section": "nukleonen"
+    "section": "nukleonen",
+    "text": "James Chadwick fand 1932 das Neutron, das ungeladene Teilchen im Atomkern. Damit bestand der Kern aus Protonen und Neutronen, und Isotope eines Elements sind Kerne mit verschieden vielen Neutronen."
   },
   {
     "year": 1932,
@@ -213,7 +239,8 @@
     "people": "Carl Anderson",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "antimaterie"
+    "section": "antimaterie",
+    "text": "Carl Anderson fand 1932 das Positron, das positiv geladene Gegenstück zum Elektron. Damit war Diracs Vorhersage von 1928 bestätigt."
   },
   {
     "year": 1932,
@@ -221,7 +248,8 @@
     "people": "Ernest Lawrence",
     "topic": "messen",
     "chapter": "messen",
-    "section": "beschleuniger"
+    "section": "beschleuniger",
+    "text": "Das Zyklotron von Ernest Lawrence beschleunigte 1932 Protonen auf über 1 MeV. Beschleuniger liefern seither Teilchen mit Energie auf Bestellung, statt dass man auf Teilchen aus radioaktiven Stoffen oder aus dem All angewiesen ist."
   },
   {
     "year": 1935,
@@ -229,7 +257,8 @@
     "people": "Hideki Yukawa",
     "topic": "kern",
     "chapter": "atomkern",
-    "section": "kernkraft"
+    "section": "kernkraft",
+    "text": "Hideki Yukawa erklärte 1935 die kurze Reichweite der Kernkraft damit, dass ein Teilchen mit Masse sie überträgt. Dieses Teilchen, das Pion, wurde 1947 gefunden."
   },
   {
     "year": 1936,
@@ -237,7 +266,8 @@
     "people": "Anderson, Neddermeyer",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "leptonen"
+    "section": "leptonen",
+    "text": "Anderson und Neddermeyer entdeckten 1936 das Myon. Damit zeigte sich, dass es zum Elektron schwerere Verwandte gibt: Das Myon ist rund 200-mal so schwer und zerfällt in Sekundenbruchteilen."
   },
   {
     "year": 1938,
@@ -245,7 +275,8 @@
     "people": "Hahn, Strassmann, Meitner, Frisch",
     "topic": "kern",
     "chapter": "atomkern",
-    "section": "spaltung-fusion"
+    "section": "spaltung-fusion",
+    "text": "Hahn, Strassmann, Meitner und Frisch entdeckten und deuteten 1938 die Kernspaltung: Ein schwerer Kern zerbricht in zwei mittelschwere Kerne und gibt dabei Energie ab. Treffen die frei werdenden Neutronen weitere Kerne, entsteht eine Kettenreaktion."
   },
   {
     "year": 1947,
@@ -253,7 +284,8 @@
     "people": "Powell, Lattes, Occhialini",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "hadronen"
+    "section": "hadronen",
+    "text": "Powell, Lattes und Occhialini fanden 1947 das Pion, mit dem Yukawa die Kernkraft erklärt hatte. Es ist ein Meson, und mit ihm beginnt der Teilchenzoo aus Hadronen."
   },
   {
     "year": 1948,
@@ -261,7 +293,8 @@
     "people": "Feynman, Schwinger, Tomonaga",
     "topic": "teilchen",
     "chapter": "kraefte",
-    "section": "elektromagnetismus"
+    "section": "elektromagnetismus",
+    "text": "Feynman, Schwinger und Tomonaga arbeiteten 1948 die Quantenelektrodynamik aus, die Theorie der elektromagnetischen Kraft, die von Photonen übertragen wird. Ihre Vorhersagen sind so genau geprüft wie die keiner anderen Theorie der Physik."
   },
   {
     "year": 1952,
@@ -269,7 +302,8 @@
     "people": "Donald Glaser",
     "topic": "messen",
     "chapter": "messen",
-    "section": "nebelkammer"
+    "section": "nebelkammer",
+    "text": "Donald Glaser stellte 1952 die Blasenkammer vor, die wie die Nebelkammer Teilchen über ihre Spur erkennbar macht. Damit hatte die Teilchenphysik neben der Nebelkammer ein zweites solches Instrument."
   },
   {
     "year": 1956,
@@ -277,7 +311,8 @@
     "people": "Cowan, Reines",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "leptonen"
+    "section": "leptonen",
+    "text": "Cowan und Reines wiesen 1956 das Neutrino nach, das Pauli 1930 vorgeschlagen hatte. Es spürt nur die schwache Kraft und die Gravitation, darum fliegt fast jedes ungehindert durch Materie."
   },
   {
     "year": 1961,
@@ -285,7 +320,8 @@
     "people": "Claus Jönsson",
     "topic": "quanten",
     "chapter": "quantenmechanik",
-    "section": "doppelspalt"
+    "section": "doppelspalt",
+    "text": "Claus Jönsson zeigte 1961 den Doppelspaltversuch mit Elektronen: Einzeln nacheinander geschickt, ergeben erst viele Punkte zusammen ein Streifenmuster. Jedes einzelne Elektron folgt also einer Welle, die durch beide Spalte zugleich geht."
   },
   {
     "year": 1964,
@@ -293,7 +329,8 @@
     "people": "Gell-Mann, Zweig",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "quarks"
+    "section": "quarks",
+    "text": "Gell-Mann und Zweig schlugen 1964 die Quarks vor, um den Teilchenzoo zu ordnen. Protonen und Neutronen sind damit keine Elementarteilchen mehr, sondern bestehen aus Quarks."
   },
   {
     "year": 1964,
@@ -301,7 +338,8 @@
     "people": "Higgs, Englert, Brout",
     "topic": "teilchen",
     "chapter": "quantenfelder",
-    "section": "higgs"
+    "section": "higgs",
+    "text": "Higgs, Englert und Brout schlugen 1964 das Higgs-Feld vor, das als einziges Feld auch im Vakuum einen festen Wert hat. Teilchen, die daran koppeln, erhalten dadurch Masse, nachgewiesen wurde das Feld über das Higgs-Boson erst 2012."
   },
   {
     "year": 1967,
@@ -309,7 +347,8 @@
     "people": "Weinberg, Salam, Glashow",
     "topic": "teilchen",
     "chapter": "kraefte",
-    "section": "vereinheitlichung"
+    "section": "vereinheitlichung",
+    "text": "Weinberg, Salam und Glashow beschrieben 1967 die schwache und die elektromagnetische Kraft als eine einzige, die elektroschwache Kraft. Der Nachweis von W und Z im Jahr 1983 bestätigte die Theorie."
   },
   {
     "year": 1968,
@@ -317,7 +356,8 @@
     "people": "SLAC",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "quarks"
+    "section": "quarks",
+    "text": "Am SLAC prallten 1968 Elektronen, die auf Protonen geschossen wurden, manchmal so stark ab, als träfen sie im Inneren auf harte, punktförmige Teile. Damit waren die Quarks nachgewiesen, die zuvor nur ein Vorschlag waren."
   },
   {
     "year": 1973,
@@ -325,7 +365,8 @@
     "people": "Gross, Wilczek, Politzer",
     "topic": "teilchen",
     "chapter": "kraefte",
-    "section": "starke-kraft"
+    "section": "starke-kraft",
+    "text": "Gross, Wilczek und Politzer fanden 1973 die asymptotische Freiheit: Auf sehr kurzen Abständen wird die starke Kraft schwach, die Quarks sind dort fast frei. Auf grösseren Abständen wird sie dagegen nicht schwächer, darum bekommt man nie ein einzelnes Quark."
   },
   {
     "year": 1974,
@@ -333,7 +374,8 @@
     "people": "Richter, Ting",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "generationen"
+    "section": "generationen",
+    "text": "Richter und Ting fanden 1974 das J/ψ, ein Teilchen aus einem Charm-Quark und seinem Antiquark. Damit war das Charm-Quark gefunden, das schwerere Gegenstück zum Up-Quark in der zweiten Generation."
   },
   {
     "year": 1975,
@@ -341,7 +383,8 @@
     "people": "Martin Perl",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "leptonen"
+    "section": "leptonen",
+    "text": "Martin Perl entdeckte 1975 das Tauon, das schwerste der geladenen Leptonen. Das Elektron hatte damit zwei schwere Verwandte, denn das Tauon ist rund 3500-mal so schwer wie das Elektron."
   },
   {
     "year": 1977,
@@ -349,7 +392,8 @@
     "people": "Leon Lederman",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "generationen"
+    "section": "generationen",
+    "text": "Leon Lederman fand 1977 das Bottom-Quark, den Partner des Down-Quarks in der dritten Generation. Es fehlte nur noch das Top-Quark, das 1995 am Fermilab gefunden wurde."
   },
   {
     "year": 1979,
@@ -357,7 +401,8 @@
     "people": "DESY",
     "topic": "teilchen",
     "chapter": "kraefte",
-    "section": "starke-kraft"
+    "section": "starke-kraft",
+    "text": "Gluonen, die Kraftteilchen der starken Kraft, wurden 1979 am DESY nachgewiesen. Sie binden die Quarks so stark, dass diese nie freikommen."
   },
   {
     "year": 1981,
@@ -365,7 +410,8 @@
     "people": "Binnig, Rohrer",
     "topic": "messen",
     "chapter": "messen",
-    "section": "rastertunnel"
+    "section": "rastertunnel",
+    "text": "Binnig und Rohrer bauten 1981 das erste Rastertunnelmikroskop, das mit einer feinen Nadelspitze einzelne Atome auf einer Oberfläche abtastet. Damit zeichnet sich jedes Atom als kleiner Hügel im Tunnelstrom ab."
   },
   {
     "year": 1983,
@@ -373,7 +419,8 @@
     "people": "CERN (Rubbia, van der Meer)",
     "topic": "teilchen",
     "chapter": "kraefte",
-    "section": "schwache-kraft"
+    "section": "schwache-kraft",
+    "text": "Am CERN wurden 1983 das W- und das Z-Boson nachgewiesen, die Überträger der schwachen Kraft. Damit bestätigte sich die elektroschwache Theorie von 1967."
   },
   {
     "year": 1995,
@@ -381,7 +428,8 @@
     "people": "Fermilab",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "generationen"
+    "section": "generationen",
+    "text": "Am Fermilab wurde 1995 das Top-Quark gefunden, das schwerste bekannte Elementarteilchen. Es wiegt so viel wie rund 184 Protonen und vervollständigte die dritte Generation der Quarks."
   },
   {
     "year": 1998,
@@ -389,7 +437,8 @@
     "people": "Super-Kamiokande",
     "topic": "teilchen",
     "chapter": "offene-fragen",
-    "section": "neutrinomassen"
+    "section": "neutrinomassen",
+    "text": "Super-Kamiokande zeigte 1998, dass sich Neutrinos im Flug ineinander umwandeln, von einer der drei Sorten in eine andere. Das geht nur mit Masse, obwohl das Standardmodell masselose Neutrinos vorhersagte."
   },
   {
     "year": 2000,
@@ -397,7 +446,8 @@
     "people": "Fermilab (DONUT)",
     "topic": "teilchen",
     "chapter": "standardmodell",
-    "section": "leptonen"
+    "section": "leptonen",
+    "text": "Im Experiment DONUT am Fermilab wurde 2000 das Tau-Neutrino nachgewiesen. Damit war auch das letzte der drei Neutrinos gefunden."
   },
   {
     "year": 2012,
@@ -405,6 +455,7 @@
     "people": "CERN (ATLAS, CMS)",
     "topic": "teilchen",
     "chapter": "quantenfelder",
-    "section": "entdeckung"
+    "section": "entdeckung",
+    "text": "Die Experimente ATLAS und CMS am CERN entdeckten 2012 das Higgs-Boson: Bei 125 GeV fanden sie mehr Photonenpaare, als ohne Higgs-Boson zu erwarten waren. Damit war das Higgs-Feld nachgewiesen, 48 Jahre nach dem Vorschlag von 1964."
   }
 ]

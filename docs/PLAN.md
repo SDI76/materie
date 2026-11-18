@@ -96,7 +96,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 12 | [Kapitel 9: Quantenfelder und Higgs](pakete/12-kapitel-quantenfelder.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 13 | [Kapitel 10: Messen und Entdecken](pakete/13-kapitel-messen.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 14 | [Kapitel 11: Offene Fragen](pakete/14-kapitel-offene-fragen.md) | 04 abgenommen, 18 | Sonnet | abgenommen |
-| 15 | [Zeitstrahl](pakete/15-zeitstrahl.md) | 03 | Sonnet | offen |
+| 15 | [Zeitstrahl](pakete/15-zeitstrahl.md) | 03 | Sonnet | abgenommen |
 | 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | offen |
 | 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | offen |
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
@@ -279,3 +279,9 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   `accent`, `neutral`, `boson`. Das widerspricht der Regel «eine Farbe bedeutet überall
   dasselbe»; DESIGN.md braucht dafür Schlüssel (Paket 17). Ungeprüft: Planck-Länge als
   $\sqrt{\hbar G/c^3}$, LHC-Auflösung rund 10⁻¹⁹ m.
+- Paket 15: Die Hauptsitzung hat die Bahnenfarben geändert. Das Paket verlangte `pos`, `neg`,
+  `boson`, `quark`, `lepton`; davon sind `pos` = `quark` und `neg` = `lepton` in allen Looks
+  gleich. Jetzt: Atom `neg`, Quanten `boson`, Kern `nucleus`, Teilchen `quark`, Messen
+  `neutral`. Drei Texte im Zeitstrahl hat sie geschärft (1898, 1913, 1974). Bei 800 × 600
+  scrollt der Zeitstrahl auch senkrecht; die Vorgeschichte (Demokrit) liegt links vor 1800 in
+  der Scrollfläche, nicht fest im Fenster.

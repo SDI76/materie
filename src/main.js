@@ -68,7 +68,7 @@ function route() {
   } else if (chapter) {
     leave = chapterView(root, stage, chapter, b);
   } else if (name === 'zeitstrahl') {
-    timeline(root);
+    leave = timeline(root);
     nav = 'zeitstrahl';
   } else if (name === 'glossar' || name === 'teilchen') {
     glossary(root);
