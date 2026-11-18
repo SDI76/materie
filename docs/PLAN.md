@@ -89,7 +89,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 05 | [Skalenkarte und Kapitel 1](pakete/05-skalenkarte.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 06 | [Kapitel 2: Stoffe und Moleküle](pakete/06-kapitel-stoffe.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | offen |
+| 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | offen |
 | 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | offen |
 | 11 | [Kapitel 8: Die vier Kräfte](pakete/11-kapitel-kraefte.md) | 04 abgenommen, 18 | Opus | offen |
@@ -239,3 +239,11 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
 - Paket 07: `.scene-ui button` hat keinen Stil für `disabled`; Szenen blenden Knöpfe darum aus.
   Kandidat für Paket 17. Kandidat für den Baukasten: Ziehen in der Ebene (`onDrag`, in
   `03-bindung/scenes/energie.js`).
+- Paket 08 (Sichtprüfung): Doppelspalt in Nebula: Die Streifen auf dem Schirm sind bei vielen
+  Treffern eher schwach. Spin: Die zwei Flecken sind klein, das Ergebnis fällt im Standbild wenig
+  auf. Bei der Detektor-Einstellung zeigt der Doppelspalt eine breite Verteilung statt «zwei
+  breiter Streifen» (physikalisch richtig für diese Geometrie, Text sagt das).
+- Paket 08: Ungeprüft gegen `FAKTEN.md`: Fussball 0,43 kg, Austrittsarbeit Zink 4,3 eV (aus dem
+  Paket), Spaltbreite 0,4 µm (Modellannahme). Paket 17 prüft sie.
+  Kandidaten für den Baukasten: `hits.js` (Treffer auf einem Schirm), `plot.js` (flache
+  Diagramme pro Look).

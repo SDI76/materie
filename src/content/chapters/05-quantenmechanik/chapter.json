@@ -4,5 +4,13 @@
   "title": "Quanten&shy;mechanik",
   "teaser": "Wellen, die Teilchen sind, und Zufall als Naturgesetz.",
   "scale": 1e-10,
-  "sections": []
+  "sections": [
+    "quanten",
+    "materiewellen",
+    "doppelspalt",
+    "wellenfunktion",
+    "unschaerfe",
+    "tunneleffekt",
+    "spin"
+  ]
 }
