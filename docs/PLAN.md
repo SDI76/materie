@@ -88,7 +88,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 04 | [Kapitel 4: Atommodelle](pakete/04-kapitel-atommodelle.md) (Probekapitel) | 02, 03 | Opus | abgenommen |
 | 05 | [Skalenkarte und Kapitel 1](pakete/05-skalenkarte.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 06 | [Kapitel 2: Stoffe und Moleküle](pakete/06-kapitel-stoffe.md) | 04 abgenommen, 18 | Opus | abgenommen |
-| 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | offen |
+| 07 | [Kapitel 3: Chemische Bindung](pakete/07-kapitel-bindung.md) | 04 abgenommen, 18 | Opus | abgenommen |
 | 08 | [Kapitel 5: Quantenmechanik](pakete/08-kapitel-quantenmechanik.md) | 04 abgenommen, 18 | Opus | offen |
 | 09 | [Kapitel 6: Atomkern](pakete/09-kapitel-atomkern.md) | 04 abgenommen, 18 | Opus | offen |
 | 10 | [Kapitel 7: Standardmodell](pakete/10-kapitel-standardmodell.md) | 04 abgenommen, 18 | Opus | offen |
@@ -231,3 +231,11 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   Messwerte unter 900 px sichtbar bleiben. Kandidat für eine allgemeine Klasse (Paket 17).
   Kandidaten für den Baukasten: `fit.js` (Objekt im freien Bereich halten), `withBloom` (Bloom pro
   Look für eine Szene), `boxEdges`.
+- Paket 07 (Sichtprüfung): In `schwache-bindungen` lenkt eine Hilfskraft die 30 Wassermoleküle
+  beim Abkühlen auf die Plätze des Eisgitters; ohne sie entsteht in so kleiner Probe kein
+  Sechseckmuster. Der Modell-Hinweis sagt das. Stefan entscheidet, ob das so bleibt.
+- Paket 07: Der Text sagt «zehn- bis zweitausendmal schwächer» statt «zwanzig- bis tausendmal»
+  aus dem Paket, damit es mit den Bereichen in `FAKTEN.md` stimmt.
+- Paket 07: `.scene-ui button` hat keinen Stil für `disabled`; Szenen blenden Knöpfe darum aus.
+  Kandidat für Paket 17. Kandidat für den Baukasten: Ziehen in der Ebene (`onDrag`, in
+  `03-bindung/scenes/energie.js`).

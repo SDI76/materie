@@ -4,5 +4,12 @@
   "title": "Chemische Bindung",
   "teaser": "Was Atome zusammenhält.",
   "scale": 1e-10,
-  "sections": []
+  "sections": [
+    "energie",
+    "kovalent",
+    "ionisch",
+    "metallisch",
+    "schwache-bindungen",
+    "elektromagnetisch"
+  ]
 }
