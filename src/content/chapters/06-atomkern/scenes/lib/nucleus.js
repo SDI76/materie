@@ -112,7 +112,10 @@ export function nucleus({ look, colors, Z, N, scale, key, gain }) {
     return { object, proton, home: object.position.clone(), gain: proton ? base : base * NEUTRON[look.id] };
   });
   group.radius = radiusOf(A) * scale;
-  group.depth = DEPTH[look.id];
+  // In kleinen Kernen liegen kaum Nukleonen hintereinander. Nebula dunkelt die hinteren sonst so
+  // stark ab, dass von Helium-4 oder Kohlenstoff-12 nur zwei, drei Flecken bleiben.
+  const depth = DEPTH[look.id];
+  group.depth = look.id === 'nebula' ? { ...depth, floor: Math.max(depth.floor, Math.min(0.5, 3 / A)) } : depth;
   group.shade = (camera, factor = 1) => shade(group, camera, factor);
   return group;
 }

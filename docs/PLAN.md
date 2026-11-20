@@ -51,8 +51,9 @@ Bindungspotential (Kapitel 3), Doppelspalt (Kapitel 5), Nebelkammer und Kollisio
 
 ## Stand des Codes
 
-Die Pakete 01 bis 18 sind gebaut und abgenommen. Die Pakete 19 und 20 bessern nach, was die
-abschliessende Sichtprüfung gefunden hat. Die Verträge stehen in `ARCHITEKTUR.md`.
+Die Pakete 01 bis 20 sind gebaut und abgenommen. Die Pakete 19 und 20 haben nachgebessert, was
+die abschliessende Sichtprüfung gefunden hat; die Sichtprüfung danach steht unter «Offene Punkte».
+Die Verträge stehen in `ARCHITEKTUR.md`.
 
 - `index.html`, `src/style.css`: Kopfzeile mit Schriftzug, Navigation (Karte, Pfad, Zeitstrahl,
   Glossar) und den Umschaltern für Look und Niveau. Tokens pro Look inklusive Farbschlüssel.
@@ -412,3 +413,38 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
     dort zu sehen und brennt nicht aus; mit dem Stand vorher verglichen ist er nicht.
   - `streuen`, Atom: Die Wolke ist rund mit dichter Mitte, in der oberen Hälfte bleiben drei
     Schichten als Punktreihen sichtbar (die Wolke ist in der Tiefe auf 0,3 gestaucht).
+- Sichtprüfung nach Paket 20 (20. November 2026). Geprüft im Browser: alle zwölf Aufgaben von
+  Paket 19 im betroffenen Look bei 1440 × 900, die Aufgaben 9 und 11 bei 800 × 900, `bohr` und
+  `dalton` bei 390 × 844; jede Stelle der Wolke im Hologramm (Karte mit den vier Stationen und dem
+  bildfüllenden Atom, `streuen` in allen drei Stufen, `kovalent` bindend und lockernd, `metallisch`,
+  `rutherford`, `thomson`, `quarks`, `masse`, `nebelkammer`, `dunkle-materie`, `neutrinomassen`,
+  Steckbrief Proton, Labor), dazu die Flussröhren in `hadronen`, `starke-kraft` und
+  `schwache-kraft`. Check und Build fehlerfrei, reinweisse Pixel bei 1440 × 900 überall unter
+  0,01 %, Konsole ohne neue Fehler, `renderer.info.memory` stabil. Urteil: Beide Pakete halten.
+  `entdeckung` ist vom schwächsten Bild des Kapitels zu einem der starken geworden; die Wolke im
+  Hologramm liest sich auf der Karte, in `thomson`, `quarks`, `dunkle-materie` und im Labor als
+  Volumen. Bildfüllendes Atom: Die hellste Bildzeile liegt beim 1,3-Fachen ihrer Umgebung.
+  - Sichtprüfung, in der Sichtprüfung behoben:
+    - Kleine Kerne in Nebula (`nucleus.js`): Seit Paket 19 waren von Helium-4 und Kohlenstoff-12
+      nur noch zwei bis vier Flecken zu sehen, weil die hintere Hälfte auf 1,5 % abgedunkelt war.
+      Die Untergrenze richtet sich in Nebula jetzt nach der Zahl der Nukleonen (3/A, höchstens
+      0,5); ab rund 200 Nukleonen gilt der Wert von Paket 19.
+    - `streuen`, Atom im Hologramm: `gain` von 1,1 auf 2,4. Die Wolke war kaum zu sehen, jetzt ist
+      sie rund mit heller Mitte.
+    - `rutherford`, Thomson-Modell im Hologramm: `gain` von 1 auf 2. Zu sehen waren nur
+      Punktreihen, jetzt liegt dazwischen das Volumen.
+  - Sichtprüfung, offen (keiner der Punkte hindert eine Veröffentlichung):
+    - `rutherford`, Thomson-Modell im Hologramm: Die Scheibe füllt das Bild, die neun Schichten
+      bleiben als Punktreihen das Auffälligste. Mit `gain` allein nicht zu lösen (das Verhältnis
+      5 zu 1 steht im Baustein).
+    - `kovalent`, bindend im Hologramm: Die mittlere Schicht läuft als helles Band durch die ganze
+      Wolke. Die Verdichtung zwischen den Kernen ist zu sehen, das Band ist aber stärker.
+    - Kerne in Nebula: Die Nukleonen sind kleine, weiche Punkte mit Lücken; der Kern wirkt
+      lockerer gepackt als in Sternenstaub und Hologramm.
+    - 390 px Breite: In `bohr` überlappen die Marken n = 2 bis n = 6. In `dalton` liegt der Anteil
+      reinweisser Pixel in Sternenstaub bei 0,23 %.
+    - Erledigt aus Paket 20: Die Flussröhren in `hadronen`, `starke-kraft` und `schwache-kraft`
+      sind im Hologramm angeschaut, der Schleier ist sichtbar und brennt nicht aus.
+    - Nicht geprüft: die Rechenzeit von Paket 20 gegen den Stand vorher, 800 × 600, der Vergleich
+      der nicht genannten Looks mit dem Stand vorher (nur Stichproben in `streuen` und Kapitel 6).
+      Unverändert Stefans Sache: Safari, Firefox, Handy und Tablet, Ziehen und Mausrad.

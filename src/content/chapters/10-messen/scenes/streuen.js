@@ -84,7 +84,7 @@ export default defineScene({
         const d = new THREE.Vector3().randomDirection().multiplyScalar(Math.min(r, R * 1.6));
         pos.set([d.x, d.y, d.z * 0.3], i * 3);
       }
-      const c = atom.keep(cloud({ look, color: colors.neg, positions: pos, reveal: false }), g({ nebula: 0.3, stardust: 0.75, hologram: 1.1 }));
+      const c = atom.keep(cloud({ look, color: colors.neg, positions: pos, reveal: false }), g({ nebula: 0.3, stardust: 0.75, hologram: 2.4 }));
       onFrame((t, dt) => c.update(t, dt));
       atom.keep(point({ look, color: colors.nucleus, size: g({ nebula: 0.03, stardust: 0.03, hologram: 0.025 }) }), 0.9);
     }
