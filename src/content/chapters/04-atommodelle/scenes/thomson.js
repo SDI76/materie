@@ -3,6 +3,7 @@ import { h } from '../../../../ui.js';
 import * as THREE from 'three';
 import { at, v3 } from '../../../../kit/parts.js';
 import { signed } from './lib/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Zwei Zustände: Thomsons Kathodenstrahlröhre und sein Atommodell («Rosinenkuchen»).
 //
@@ -125,13 +126,26 @@ function buildAtom({ look, colors, group, onFrame }) {
   group.add(at(label({ look, text: 'Elektron' }), 0.3, 0.17, 0.1));
 }
 
+const CAMERA = [0.15, 0.6, 3.1];
+
 export default defineScene({
-  camera: { position: [0.15, 0.6, 3.1], autoRotate: true },
+  camera: { position: CAMERA, autoRotate: true },
   state: { mode: 'tube', voltage: 150 },
 
   build(args) {
-    if (args.state.mode === 'tube') buildTube(args);
-    else buildAtom(args);
+    // Unter 900 px in den Streifen zwischen Kopfzeile, Textpanel und Messwert-Anzeige (wie rutherford).
+    const holder = new THREE.Group();
+    args.group.add(holder);
+    const tube = args.state.mode === 'tube';
+    const distance = Math.hypot(...CAMERA);
+    args.onFrame(() => {
+      if (window.innerWidth > 900) {
+        holder.scale.setScalar(1);
+        holder.position.set(0, 0, 0);
+      } else place(holder, args.stage, tube ? [0.85, 0.4] : [0.7, 0.7], distance);
+    });
+    if (tube) buildTube({ ...args, group: holder });
+    else buildAtom({ ...args, group: holder });
   },
 
   ui({ state, rebuild }) {

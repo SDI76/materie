@@ -72,8 +72,11 @@ export default withBloom(defineScene({
       wiggle.push(v3(x, 0.03 * Math.cos(Math.PI * u) ** 2 * Math.sin((2 * Math.PI * x) / lw), 0));
     }
     const pool = [];
+    const eGain = g({ nebula: 1, stardust: 1.4, hologram: 1 }); // Elektronen in Sternenstaub heller
     for (let i = 0; i < 40; i++) {
-      const w = line({ look, color: light, points: wiggle, width: 0.6, gain: g({ nebula: 0.55, stardust: 0.9, hologram: 1 }) });
+      // Sternenstaub: Die Perlenkette ist sonst zu fein, um Farbe und Form zu erkennen.
+      const w = line({ look, color: light, points: wiggle, width: g({ nebula: 0.6, stardust: 1.2, hologram: 0.6 }), gain: g({ nebula: 0.55, stardust: 1.3, hologram: 1 }) });
+      w.scale.setScalar(g({ nebula: 1, stardust: 1.6, hologram: 1 }));
       w.visible = false;
       view.add(w);
       pool.push(w);
@@ -95,7 +98,7 @@ export default withBloom(defineScene({
 
     function arrive(at0) {
       if (free) {
-        const e = point({ look, color: colors.neg, size: g({ nebula: 0.075, stardust: 0.06, hologram: 0.036 }) });
+        const e = point({ look, color: colors.neg, size: g({ nebula: 0.075, stardust: 0.1, hologram: 0.036 }), gain: eGain });
         e.position.copy(at0);
         view.add(e);
         // Richtung: nach oben, zufällig gestreut. Tempo wächst mit der Wurzel der Bewegungsenergie.
@@ -135,7 +138,7 @@ export default withBloom(defineScene({
         const el = electrons[i];
         el.age += dt;
         el.e.position.addScaledVector(el.v, dt);
-        el.e.setGain(Math.max(0, 1 - Math.max(0, el.age - LIFE * 0.6) / (LIFE * 0.4)));
+        el.e.setGain(eGain * Math.max(0, 1 - Math.max(0, el.age - LIFE * 0.6) / (LIFE * 0.4)));
         if (el.age > LIFE) {
           dispose(el.e);
           electrons.splice(i, 1);

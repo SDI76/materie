@@ -42,7 +42,8 @@ function buildFission({ look, colors, view, state, onFrame, report, stage }) {
   view.add(core);
   const R = core.radius;
   const g = { nebula: 0.9, stardust: 1, hologram: 1 }[look.id];
-  const incoming = body({ look, color: colors.neutral, radius: NUCLEON_RADIUS * S, gain: g });
+  // In Nebula sind die Nukleonen des Kerns kleiner gezeichnet (nucleus.js); das Neutron passt sich an.
+  const incoming = body({ look, color: colors.neutral, radius: NUCLEON_RADIUS * S * (look.id === 'nebula' ? 0.6 : 1), gain: g });
   view.add(incoming);
   const tagU = at(label({ text: 'Uran-235' }), 0, R + 0.06, 0);
   const tagN = label({ text: 'Neutron' });

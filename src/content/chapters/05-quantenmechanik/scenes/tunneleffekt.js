@@ -100,9 +100,13 @@ export default function createScene() {
     const eMax = Math.max(state.V, state.E) * 1.55;
     const X = (x) => x0 + ((x - XVIEW[0]) / (XVIEW[1] - XVIEW[0])) * (x1 - x0);
     const Y = (e) => yBot - (e / eMax) * (yBot - yTop);
-    // |ψ|² hat höchstens 1/(σ√(2π)) ≈ 0,33 pro nm; diese Höhe entspricht 0,4 · eMax.
+    // |ψ|² hat am Anfang höchstens 1/(σ√(2π)) ≈ 0,33 pro nm. Bei der Reflexion überlagern sich
+    // ein- und rücklaufende Welle und werden bis fast viermal so hoch (gerechnet: höchstens 3,9).
+    // Der Massstab lässt darum über der Energielinie Platz für das Vierfache und bleibt während
+    // eines Durchlaufs gleich; die Kurve bleibt so im Rahmen.
     const peak = 1 / (SIGMA * Math.sqrt(2 * Math.PI));
-    const A = (q) => (q / peak) * 0.4 * (yBot - yTop);
+    const room = Math.max(0, Y(state.E) - yTop - 4);
+    const A = (q) => (q / (4 * peak)) * room;
     geo = { X, Y, A, x0, x1, yTop, yBot };
     const bx0 = X(0);
     const bx1 = Math.max(X(state.d), bx0 + 2);

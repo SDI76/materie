@@ -19,6 +19,7 @@ const CYCLE = 5.2; // Sekunden pro Durchgang
 const MEET = 2.0; // Zeitpunkt der Zerstrahlung oder Paarbildung
 const FLY = 1.9; // Flugzeit danach
 const START = 1.15; // Startabstand von der Mitte
+const K = 1.5; // Teilchen und Lichtpakete so viel grösser als bis Paket 18, damit sie die Bühne füllen
 
 const ease = (u) => u * u * (3 - 2 * u);
 
@@ -31,7 +32,7 @@ export default defineScene({
     group.add(view);
     const distance = Math.hypot(...CAMERA);
     const g = (v) => v[look.id];
-    const size = g({ nebula: 0.17, stardust: 0.2, hologram: 0.11 });
+    const size = K * g({ nebula: 0.17, stardust: 0.2, hologram: 0.11 });
     const gain = g({ nebula: 1.1, stardust: 1.3, hologram: 1 });
 
     const electron = point({ look, color: colors.neg, size, gain });
@@ -46,14 +47,14 @@ export default defineScene({
       const p = new THREE.Group();
       const pts = [];
       for (let i = 0; i <= 160; i++) {
-        const x = (i / 160 - 0.5) * 0.7;
-        pts.push(v3(x, Math.exp(-((x / 0.16) ** 2)) * 0.07 * Math.sin(x * 70), 0));
+        const x = (i / 160 - 0.5) * 0.7 * K;
+        pts.push(v3(x, Math.exp(-((x / (0.16 * K)) ** 2)) * 0.07 * K * Math.sin((x * 70) / K), 0));
       }
       const wave = line({ look, color: colors.boson, points: pts, gain: g({ nebula: 0.9, stardust: 1, hologram: 1 }) });
       const core = point({ look, color: colors.boson, size: size * 0.7, gain: 0.8 });
       wave.userData.g = g({ nebula: 0.9, stardust: 1, hologram: 1 });
       core.userData.g = 0.8;
-      const tag = at(label({ text, kind: 'value' }), 0, 0.12, 0);
+      const tag = at(label({ text, kind: 'value' }), 0, 0.12 * K, 0);
       p.add(wave, core);
       p.tag = tag;
       p.visible = false;
@@ -65,8 +66,8 @@ export default defineScene({
     const incoming = packet(`γ ${de(GAMMA_IN, 0)} keV`);
 
     // Atomkern, nur beim Umkehren
-    const nucleus = at(body({ look, color: colors.nucleus, radius: 0.06, gain: g({ nebula: 0.7, stardust: 0.55, hologram: 0.9 }) }), 0.05, -0.2, 0);
-    const nTag = at(label({ text: 'Atomkern' }), -0.03, -0.2, 0);
+    const nucleus = at(body({ look, color: colors.nucleus, radius: 0.06 * K, gain: g({ nebula: 0.7, stardust: 0.55, hologram: 0.9 }) }), 0.05, -0.2, 0);
+    const nTag = at(label({ text: 'Atomkern' }), 0.05 - 0.08 * K, -0.2, 0);
     nTag.center.set(1, 0.5); // links neben dem Kern, frei von den Etiketten des Paars
     view.add(nucleus, nTag);
 
@@ -85,7 +86,7 @@ export default defineScene({
     function placePacket(p, pos, angle, fade) {
       p.position.copy(pos);
       p.rotation.z = angle;
-      p.tag.position.copy(pos).add(v3(0, 0.13, 0));
+      p.tag.position.copy(pos).add(v3(0, 0.13 * K, 0));
       for (const c of p.children) c.setGain(c.userData.g * fade);
       p.tag.setGain(fade);
     }
@@ -123,8 +124,8 @@ export default defineScene({
         positron.visible = on;
         eTag.visible = on;
         pTag.visible = on;
-        eTag.position.set(-x, 0.12, 0);
-        pTag.position.set(x, -0.12, 0);
+        eTag.position.set(-x, 0.12 * K, 0);
+        pTag.position.set(x, -0.12 * K, 0);
         show(incoming, false);
         const v = Math.min(1, fl / FLY);
         const fade = fl < 0 ? 0 : Math.min(1, fl / 0.15) * (1 - Math.max(0, (v - 0.75) / 0.25));
@@ -132,7 +133,7 @@ export default defineScene({
           show(p, after && v < 1);
           if (!after) return;
           const dir = k === 0 ? 1 : -1;
-          const r = 0.12 + v * 1.25;
+          const r = 0.12 + v * 1.05;
           placePacket(p, v3(Math.cos(axis) * r * dir, Math.sin(axis) * r * dir, 0), axis, fade);
           // Etiketten erst, wenn die Pakete auseinander sind; sonst decken sie sich.
           p.tag.visible = v > 0.2;
@@ -142,7 +143,7 @@ export default defineScene({
         out.forEach((p) => show(p, false));
         const u = Math.min(1, clock / MEET);
         show(incoming, !after);
-        if (!after) placePacket(incoming, v3(-START * 1.15 * (1 - u) + 0.05 * u, -0.08, 0), 0, Math.min(1, clock / 0.3));
+        if (!after) placePacket(incoming, v3(-START * 0.95 * (1 - u) + 0.05 * u, -0.08, 0), 0, Math.min(1, clock / 0.3));
         const v = Math.min(1, fl / FLY);
         const on = after && v < 1;
         electron.visible = on;
@@ -156,8 +157,8 @@ export default defineScene({
           positron.position.set(0.05 + r * 0.95, -0.08 - r * 0.42, 0);
           electron.setGain(gain * fade);
           positron.setGain(gain * fade);
-          eTag.position.copy(electron.position).add(v3(0, 0.12, 0));
-          pTag.position.copy(positron.position).add(v3(0, -0.12, 0));
+          eTag.position.copy(electron.position).add(v3(0, 0.12 * K, 0));
+          pTag.position.copy(positron.position).add(v3(0, -0.12 * K, 0));
         }
       }
       if (!reverse || !after) {

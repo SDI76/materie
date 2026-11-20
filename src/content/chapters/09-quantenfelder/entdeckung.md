@@ -9,7 +9,7 @@ Die Lebensdauer beträgt rund $1{,}6 \cdot 10^{-22}\,\mathrm{s}$. Selbst mit Lic
 :::
 
 ::: modell
-Das Higgs-Boson ruht im Bild, und die Zerfallsprodukte fliegen in einer Ebene; der Zerfall dauert im Bild rund eine Sekunde statt $1{,}6 \cdot 10^{-22}\,\mathrm{s}$. Bottom-Quarks und Gluonen zeigen sich im Detektor als Bündel vieler Teilchen. W, Z und Tauonen zerfallen ihrerseits, bevor sie den Detektor erreichen.
+Das Higgs-Boson ruht im Bild, und die Zerfallsprodukte fliegen in einer Ebene; der Zerfall dauert im Bild rund eine Sekunde statt $1{,}6 \cdot 10^{-22}\,\mathrm{s}$. Bottom-Quarks und Gluonen zeigen sich im Detektor als Bündel vieler Teilchen. W, Z und Tauonen zerfallen ihrerseits, bevor sie den Detektor erreichen. Blitz und Ringwelle markieren nur den Zusammenstoss; im Feld selbst sieht man so etwas nicht.
 :::
 
 ::: experiment

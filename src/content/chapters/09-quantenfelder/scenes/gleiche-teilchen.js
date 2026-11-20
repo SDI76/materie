@@ -45,9 +45,11 @@ export default defineScene({
     const off = g({ nebula: 0.32, stardust: 0.4, hologram: 0.3 });
     // Weiss (Higgs) leuchtet in Nebula und Hologramm stärker als die Farben.
     const white = g({ nebula: 0.6, stardust: 0.85, hologram: 0.7 });
+    // Nebula: Dunkles Gold (boson) wirkt braun; heller liest sich das Photon-Feld als goldenes Leuchten.
+    const gold = g({ nebula: 1.8, stardust: 1, hologram: 1 });
     const layers = FIELDS.map((f, i) => {
       const active = f.id === state.selected;
-      const k = f.color === 'higgs' ? white : 1;
+      const k = f.color === 'higgs' ? white : f.color === 'boson' ? gold : 1;
       const surf = field({
         look, color: colors[f.color], size: SIZE, resolution: RES, range: WAVE.amp * 1.15,
         height: active ? height : flat, gain: (active ? on : off) * k,

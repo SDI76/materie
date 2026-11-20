@@ -80,15 +80,15 @@ export function tint(object, value) {
 // Grundhelligkeit eines Nukleons nach Look und Grösse des Kerns. Alle Bausteine leuchten additiv;
 // in grossen Kernen liegen viele hintereinander und würden sonst zu einem hellen Fleck.
 export function nucleonGain(look, A) {
-  const k = { nebula: 1.4, stardust: 1, hologram: 1 }[look.id];
+  const k = { nebula: 1.7, stardust: 1, hologram: 1 }[look.id];
   return k * THREE.MathUtils.clamp(1.25 - 0.17 * Math.log10(A) * 2, 0.55, 1);
 }
 
 // Gezeichneter Radius eines Nukleons relativ zu 0,84 fm. Nebula zeichnet um jede Kugel einen Hof bis
 // zum dreifachen Radius; kleiner gezeichnet bleiben die Nukleonen dort einzeln erkennbar.
-const SIZE = { nebula: 0.7, stardust: 0.95, hologram: 0.85 };
+const SIZE = { nebula: 0.52, stardust: 0.95, hologram: 0.85 };
 // Helligkeit der hintersten Nukleonen und wie schnell sie nach hinten abfällt.
-const DEPTH = { nebula: { floor: 0.03, steep: 1.5 }, stardust: { floor: 0.1, steep: 1.2 }, hologram: { floor: 0.12, steep: 1 } };
+const DEPTH = { nebula: { floor: 0.015, steep: 2.0 }, stardust: { floor: 0.1, steep: 1.2 }, hologram: { floor: 0.12, steep: 1 } };
 
 // Helligkeit der Neutronen relativ zu den Protonen. In Sternenstaub ist die Farbe neutral ein
 // helles Graublau; gleich hell wie die Protonen wirkt sie fast weiss, und die Neutronen gehen
@@ -119,7 +119,7 @@ export function nucleus({ look, colors, Z, N, scale, key, gain }) {
 
 const world = new THREE.Vector3();
 const center = new THREE.Vector3();
-// Helligkeit nach der Tiefe: vorderste Nukleonen voll, hinterste je nach Look auf 3 bis 12 Prozent.
+// Helligkeit nach der Tiefe: vorderste Nukleonen voll, hinterste je nach Look auf 1,5 bis 12 Prozent.
 // Gemessen wird die Tiefe längs der Blickrichtung, damit Nukleonen, die seitlich wegfliegen, nicht
 // dunkler werden.
 export function shade(group, camera, factor = 1) {

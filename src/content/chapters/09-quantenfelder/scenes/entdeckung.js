@@ -7,10 +7,12 @@ import { place } from '../../../../kit/fit.js';
 import { field } from './lib/field.js';
 import { pickDecay } from './lib/physics.js';
 
-// Ein Higgs-Boson als Anregung des Higgs-Felds. Zwei Protonen laufen auf der Strahlachse
-// aufeinander zu und stossen in der Mitte zusammen. Dort schwingt das Feld kurz auf, ein Lichtpunkt
-// in der Farbe des Higgs-Bosons erscheint und zerfällt nach rund einer Sekunde (Zeitlupe) in zwei
-// Teilchen, die in entgegengesetzte Richtungen davonfliegen. Die Zerfallsart wird nach den Anteilen
+// Ein Higgs-Boson als Anregung des Higgs-Felds. Zwei Protonen laufen mit kurzer Spur auf der
+// Strahlachse aufeinander zu und stossen in der Mitte zusammen: ein kurzer Lichtblitz, und eine
+// Ringwelle läuft durchs Feld bis zum Rand. In der Mitte hebt sich das Feld zu einem Buckel, ein
+// Lichtpunkt in der Farbe des Higgs-Bosons erscheint und zerfällt nach rund einer Sekunde (Zeitlupe)
+// in zwei Teilchen, die in entgegengesetzte Richtungen davonfliegen und je eine Spur hinter sich
+// herziehen. Nach einer kurzen Pause folgt das nächste Ereignis von selbst. Die Zerfallsart wird nach den Anteilen
 // aus FAKTEN.md gewürfelt (pickDecay); das Bild passt dazu: zwei Lichtpakete nur bei zwei Photonen,
 // Bündel (Jets) bei Bottom-Quarks und Gluonen, sonst Punkte mit Symbol in der Farbe der Klasse.
 // «übrige Zerfälle» (rund 4 %, in FAKTEN.md nicht einzeln aufgeführt) zeigen nur einen
@@ -23,6 +25,9 @@ const T_IN = 0.9; // Sekunden, bis die Protonen sich treffen
 const T_LIFE = 1.0; // Sekunden bis zum Zerfall (Zeitlupe)
 const T_OUT = 2.0; // Sekunden, die die Zerfallsprodukte fliegen
 const REACH = 1.15; // so weit fliegen sie
+const T_PAUSE = 1.2; // Sekunden Pause bis zum nächsten Ereignis
+const TRAIL = 0.4; // Länge der Spur hinter einem Proton
+const RING_SPEED = 1.0; // Szeneneinheiten pro Sekunde; die Ringwelle erreicht den Rand nach 1,5 s
 const byId = Object.fromEntries(particles.map((p) => [p.id, p]));
 
 export default defineScene({
@@ -35,19 +40,28 @@ export default defineScene({
     const distance = Math.hypot(...CAMERA);
     const g = (v) => v[look.id];
 
-    // Higgs-Feld mit kurzer Schwingung in der Mitte, solange das Teilchen lebt
+    // Higgs-Feld: Buckel in der Mitte, solange das Teilchen lebt, und die Ringwelle des Stosses
     let bump = 0;
     let time = 0;
+    let ring = -1; // Radius der Ringwelle, -1: keine
+    const HALF = SIZE / 2;
     const surf = field({
-      look, color: colors.higgs, size: SIZE, resolution: 96, range: 0.11,
+      look, color: colors.higgs, size: SIZE, resolution: 96, range: 0.16,
       height: (x, z) => {
-        if (bump < 0.01) return 0;
         const r2 = x * x + z * z;
-        if (r2 > 0.5) return 0;
-        return bump * 0.1 * Math.exp(-r2 / (2 * 0.12 * 0.12)) * Math.cos(Math.sqrt(r2) * 26 - time * 9);
+        let y = 0;
+        if (bump > 0.01 && r2 < 0.9) {
+          y += bump * 0.2 * Math.exp(-r2 / (2 * 0.24 * 0.24)) * Math.cos(Math.sqrt(r2) * 13 - time * 9);
+        }
+        if (ring >= 0) {
+          const d = Math.sqrt(r2) - ring;
+          if (Math.abs(d) < 0.3) y += 0.07 * (1 - ring / HALF) * Math.exp(-(d * d) / (2 * 0.07 * 0.07));
+        }
+        return y;
       },
-      gain: g({ nebula: 0.45, stardust: 0.85, hologram: 0.45 }),
+      gain: g({ nebula: 0.22, stardust: 0.85, hologram: 0.45 }),
     });
+    let flat = true; // Fläche ist ruhig und braucht kein update
     surf.position.y = -0.06;
     view.add(surf);
     const fieldTag = label({ text: 'Higgs-Feld', kind: 'name', gain: 0.75 });
@@ -62,6 +76,25 @@ export default defineScene({
       view.add(p);
       return p;
     });
+    // Spur hinter jedem Proton: vier Stücke, die nach hinten schwächer werden. Die linke Spur zeigt
+    // nach -x, die rechte ist gespiegelt.
+    const trailGain = [1, 0.55, 0.28, 0.1].map((k) => k * g({ nebula: 0.8, stardust: 1, hologram: 0.9 }));
+    const trails = [1, -1].map((s) => {
+      const t = new THREE.Group();
+      trailGain.forEach((k, i) => {
+        const piece = line({ look, color: colors.nucleus, points: [v3(-i * TRAIL / 4, 0, 0), v3(-(i + 1) * TRAIL / 4, 0, 0)], smooth: false, gain: 0 });
+        piece.userData.base = k;
+        t.add(piece);
+      });
+      t.scale.x = s;
+      view.add(t);
+      return t;
+    });
+    const setTrail = (t, fade) => { for (const piece of t.children) piece.setGain(piece.userData.base * fade); };
+    // Lichtblitz beim Zusammenstoss
+    const flash = point({ look, color: colors.nucleus, size: g({ nebula: 0.5, stardust: 0.45, hologram: 0.35 }), gain: 0 });
+    view.add(flash);
+    let flashClock = -1;
     const higgs = point({ look, color: colors.higgs, size: g({ nebula: 0.2, stardust: 0.17, hologram: 0.12 }), gain: 0 });
     view.add(higgs);
     const higgsTag = label({ text: 'H', kind: 'name', gain: 0 });
@@ -106,9 +139,16 @@ export default defineScene({
         const name = decay.tags[i] ? label({ text: decay.tags[i], kind: 'name' }) : null;
         if (name) holder.add(name);
         holder.add(item);
+        // Spur von der Mitte bis zum Teilchen; setProgress zeichnet nur das Stück bis zu ihm
+        let track = null;
+        if (decay.id !== 'other') {
+          track = line({ look, color, points: [v3(0, 0, 0), d.clone().multiplyScalar(REACH)], smooth: false, gain: g({ nebula: 0.55, stardust: 0.8, hologram: 0.7 }) });
+          track.setProgress(0);
+          holder.add(track);
+        }
         // Helligkeit am Anfang merken, zum Ausblenden am Ende des Flugs
-        const glows = [...item.children, ...spray].map((o) => ({ o, base: gainOf(o) }));
-        return { d, item, spray, label: name, glows };
+        const glows = [...item.children, ...spray, ...(track ? [track] : [])].map((o) => ({ o, base: gainOf(o) }));
+        return { d, item, spray, label: name, glows, track };
       });
       // übrige Zerfälle: schwacher Blitz, keine bestimmten Teilchen
       let flash = null;
@@ -127,6 +167,8 @@ export default defineScene({
     state.start = () => {
       if (products) dispose(products.holder);
       products = null;
+      higgs.setGain(0);
+      higgsTag.setGain(0);
       decay = pickDecay();
       phase = 'in';
       clock = 0;
@@ -141,18 +183,49 @@ export default defineScene({
       time = t;
       place(view, s, [1.45, 0.9], distance, 0.1);
       clock += dt;
+
+      // Blitz und Ringwelle laufen unabhängig vom Ablauf aus
+      if (flashClock >= 0) {
+        flashClock += dt;
+        flash.setGain(g({ nebula: 0.9, stardust: 1.3, hologram: 1.1 }) * Math.exp(-flashClock / 0.12));
+        if (flashClock > 0.8) {
+          flash.setGain(0);
+          flashClock = -1;
+        }
+      }
+      if (ring >= 0) {
+        ring += RING_SPEED * dt;
+        if (ring > HALF) ring = -1;
+      }
+      if (bump > 0.01 || ring >= 0) {
+        surf.update(t);
+        flat = false;
+      } else if (!flat) {
+        surf.update(t);
+        flat = true;
+      }
+
       if (phase === 'in') {
         const u = Math.min(1, clock / T_IN);
         protons[0].position.set(-BEAM * (1 - u), 0, 0);
         protons[1].position.set(BEAM * (1 - u), 0, 0);
         const fade = Math.min(1, clock / 0.2);
         for (const p of protons) p.setGain(g({ nebula: 0.9, stardust: 1.2, hologram: 1 }) * fade);
+        trails.forEach((tr, i) => {
+          tr.position.copy(protons[i].position);
+          tr.scale.x = (i ? -1 : 1) * Math.max(0.01, Math.min(1, (u * BEAM) / TRAIL));
+          setTrail(tr, fade);
+        });
         if (u >= 1) {
           phase = 'life';
           clock = 0;
           for (const p of protons) p.setGain(0);
+          flashClock = 0;
+          ring = 0;
         }
       } else if (phase === 'life') {
+        // Die Spuren der Protonen verblassen
+        for (const tr of trails) setTrail(tr, Math.max(0, 1 - clock / 0.35));
         const u = Math.min(1, clock / T_LIFE);
         const on = Math.min(1, clock / 0.15);
         higgs.setGain(g({ nebula: 1.1, stardust: 1.5, hologram: 1.2 }) * on * (1 + 0.15 * Math.sin(t * 9)));
@@ -179,13 +252,17 @@ export default defineScene({
             p.label.setGain(fade);
           }
           for (const q of p.spray) q.position.copy(q.userData.dir).multiplyScalar(r * q.userData.speed);
+          p.track?.setProgress(r / REACH);
         }
         if (products.flash) products.flash.setGain(g({ nebula: 0.5, stardust: 0.8, hologram: 0.7 }) * Math.max(0, 1 - u * 2.5));
         if (u >= 1) {
           phase = 'idle';
+          clock = 0;
           dispose(products.holder);
           products = null;
         }
+      } else if (phase === 'idle' && clock >= T_PAUSE) {
+        state.start();
       }
     });
   },

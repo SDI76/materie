@@ -63,8 +63,8 @@ export default withBloom(defineScene({
     // Zwei Hälften: Die obere gleitet. Jede Hälfte hat ihre Ionen und ihren Schleier.
     const halves = [new THREE.Group(), new THREE.Group()];
     content.add(...halves);
-    const ionGain = g({ nebula: 0.7, stardust: 0.7, hologram: 0.9 });
-    const ionRadius = g({ nebula: 0.07, stardust: 0.06, hologram: 0.055 });
+    const ionGain = g({ nebula: 1, stardust: 0.7, hologram: 0.9 });
+    const ionRadius = g({ nebula: 0.055, stardust: 0.06, hologram: 0.055 });
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       halves[top(r) ? 1 : 0].add(at(body({ look, color: colors.pos, radius: ionRadius, gain: ionGain }), X0 + c * A, Y0 + r * A, 0));
     }
@@ -78,7 +78,7 @@ export default withBloom(defineScene({
           (Math.random() * 2 - 1) * 0.05,
         ], i * 3);
       }
-      return cloud({ look, color: colors.neg, positions, reveal: false, gain: g({ nebula: 0.15, stardust: 0.35, hologram: 0.5 }) });
+      return cloud({ look, color: colors.neg, positions, reveal: false, gain: g({ nebula: 0.07, stardust: 0.35, hologram: 0.5 }) });
     };
     const mid = Y0 + (ROWS / 2 - 0.5) * A;
     const seas = [sea(Y0 - EDGE, mid), sea(mid, Y0 + (ROWS - 1) * A + EDGE)];

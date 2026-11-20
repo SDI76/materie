@@ -1028,7 +1028,8 @@ a.term-particle { text-decoration-style: solid; color: var(--accent); }
   .map-intro .lead { font-size: 13px; }
   .zoom-rail { top: 124px; bottom: 20px; right: 4px; width: 168px; }
   .zoom-overlay[data-mode='chapter'] .zoom-rail { bottom: calc(46vh + 28px); }
-  .zoom-mark { font-size: 9.5px; max-width: 100px; }
+  .zoom-mark { font-size: 9.5px; max-width: 100px; white-space: normal; line-height: 1.15; }
+  [data-look='hologram'] .zoom-mark { font-size: 9.5px; letter-spacing: 0.04em; }
   .zoom-readout { right: auto; left: 16px; bottom: 16px; min-width: 0; text-align: left; padding: 8px 12px !important; }
   .zoom-overlay[data-mode='chapter'] .zoom-readout { top: 124px; bottom: auto; }
   .zoom-readout .zoom-width, .zoom-readout .zoom-bar, .zoom-readout .zoom-links { justify-content: flex-start; align-items: flex-start; }

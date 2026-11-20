@@ -3,6 +3,7 @@ import { defineScene, body, point, line, circle, label, dispose, buttons, button
 import { h, de } from '../../../../ui.js';
 import { wavelengthToColor, VISIBLE_MIN, VISIBLE_MAX } from '../../../../physics/wavelength.js';
 import { at, v3 } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Bohr-Modell des Wasserstoffatoms mit Spektrum. Bahnradien r_n = n² a0 massstäblich
 // (alle Bahnen im selben Massstab), der Kern nicht.
@@ -19,7 +20,7 @@ const radius = (n) => (OUTER * n * n) / (LEVELS * LEVELS);
 const energy = (n) => -RYDBERG / (n * n);
 const OMEGA_1 = 4; // Winkelgeschwindigkeit auf Bahn 1 im Bild; im Bohr-Modell fällt sie mit 1/n³
 const LIFT = 0.22; // Bahnebene liegt so weit über der Bildmitte (breite Fenster)
-const lift = () => (window.innerWidth > 900 ? LIFT : 0);
+const CAMERA = [0, 1.25, 2.55];
 const FLIGHT = 1.4; // Sekunden für ein Lichtpaket
 const REACH = 1.7; // so weit fliegt es (Szeneneinheiten)
 
@@ -95,15 +96,22 @@ function createSpectrum() {
 }
 
 export default defineScene({
-  camera: { position: [0, 1.25, 2.55], autoRotate: true },
+  camera: { position: CAMERA, autoRotate: true },
   state: { n: 2, seen: [], last: null },
 
-  build({ look, colors, group: scene, state, onFrame, onPointer }) {
+  build({ look, colors, group: scene, state, stage, onFrame, onPointer }) {
     // Etwas nach oben, damit die Messwert-Anzeige mit dem Spektrum die Bahnen nicht verdeckt.
     const group = new THREE.Group();
     scene.add(group);
-    // Unter 900 px rückt das Textpanel nach unten, die Bühne verschiebt das Bild schon nach oben.
-    onFrame(() => { group.position.y = lift(); });
+    // Unter 900 px in den Streifen zwischen Kopfzeile, Textpanel und Messwert-Anzeige (wie rutherford).
+    const distance = Math.hypot(...CAMERA);
+    onFrame(() => {
+      if (window.innerWidth > 900) {
+        group.scale.setScalar(1);
+        group.position.set(0, LIFT, 0);
+      }
+      else place(group, stage, [0.9, 0.5], distance);
+    });
     group.add(body({ look, color: colors.nucleus, radius: 0.012 }));
     for (let n = 1; n <= LEVELS; n++) {
       // Bahnen als zurückhaltende Hilfslinien; das Elektron und das Licht sind die Sache.
@@ -165,7 +173,8 @@ export default defineScene({
     // Klick: Schnittpunkt mit der Bahnebene, dann die nächste Bahn (Toleranz wächst mit dem Radius).
     onPointer((raycaster) => {
       const hit = new THREE.Vector3();
-      if (!raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -lift()), hit)) return;
+      if (!raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -group.position.y), hit)) return;
+      group.worldToLocal(hit);
       const r = Math.hypot(hit.x, hit.z);
       let best = null;
       let bestDist = Infinity;

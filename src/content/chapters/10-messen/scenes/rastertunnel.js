@@ -89,7 +89,7 @@ export default defineScene({
     view.add(sample);
     const rAtom = A * g({ nebula: 0.33, stardust: 0.42, hologram: 0.42 }) * S;
     for (const [x, z] of field.sites) {
-      const b = body({ look, color: colors.elements.other, radius: rAtom, gain: g({ nebula: 0.45, stardust: 0.7, hologram: 0.6 }) });
+      const b = body({ look, color: colors.elements.other, radius: rAtom, gain: g({ nebula: 0.8, stardust: 0.7, hologram: 0.6 }) });
       b.position.set(x * S, -rAtom, z * S);
       sample.add(b);
     }

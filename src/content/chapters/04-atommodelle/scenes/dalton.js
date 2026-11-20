@@ -1,6 +1,8 @@
 import { defineScene, body, label, button, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
+import * as THREE from 'three';
 import { at, v3 } from '../../../../kit/parts.js';
+import { place as placeInStage } from '../../../../kit/fit.js';
 
 // Daltons Atome als Kugeln: zwei H₂ und ein O₂ werden zu zwei H₂O. Ein drittes H₂ bleibt übrig.
 // Die Grössen sind frei gewählt; der Winkel im Wassermolekül (104,5°) stammt aus FAKTEN.md.
@@ -44,12 +46,23 @@ const LABELS = {
 };
 
 const ease = (u) => u * u * (3 - 2 * u);
+const CAMERA = [0, 0.3, 2.5];
 
 export default defineScene({
-  camera: { position: [0, 0.3, 2.5], autoRotate: true },
+  camera: { position: CAMERA, autoRotate: true },
   state: { reacted: false, extra: false, progress: 0 },
 
-  build({ look, colors, group, state, onFrame }) {
+  build({ look, colors, group: scene, state, stage, onFrame }) {
+    // Unter 900 px in den Streifen zwischen Kopfzeile, Textpanel und Messwert-Anzeige (wie rutherford).
+    const group = new THREE.Group();
+    scene.add(group);
+    const distance = Math.hypot(...CAMERA);
+    onFrame(() => {
+      if (window.innerWidth > 900) {
+        group.scale.setScalar(1);
+        group.position.set(0, 0, 0);
+      } else placeInStage(group, stage, [0.75, 0.75], distance);
+    });
     // Farben der Atomsorten aus der Look-Tabelle.
     const hAtoms = BEFORE.H.map(() => body({ look, color: colors.elements.H, radius: R_H }));
     const oAtoms = BEFORE.O.map(() => body({ look, color: colors.elements.O, radius: R_O }));

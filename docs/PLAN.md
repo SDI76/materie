@@ -98,7 +98,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | abgenommen |
 | 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | abgenommen |
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
-| 19 | [Nachbesserung der Szenen](pakete/19-nachbesserung-szenen.md) | 17 | Opus | offen |
+| 19 | [Nachbesserung der Szenen](pakete/19-nachbesserung-szenen.md) | 17 | Opus | abgenommen |
 | 20 | [Die Wolke im Hologramm](pakete/20-wolke-hologramm.md) | 19 abgenommen | Opus | offen |
 
 Status-Werte: `offen`, `in Arbeit`, `gebaut` (Abnahmepunkte vom Umsetzer geprüft), `abgenommen`
@@ -388,3 +388,15 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
     für Bildschirmleser, Start von `file://`, die Symbole in `staerken` und `ausblick` in
     Sternenstaub, der leere Schirm zu Beginn des Doppelspalts, die gleichmässige Atomwolke der
     Karte in Nebula.
+- Paket 19 (abgenommen, 20. November 2026). Behoben aus der Sichtprüfung:
+  `entdeckung` (läuft von selbst, Spuren, Blitz, Ringwelle, grösserer Buckel, dunkleres Feld in
+  Nebula), Nebula in `nukleonen`, `spaltung-fusion`, `metallisch`, `rastertunnel`, `molekuele`,
+  bräunliche Felder in `vakuum` und `gleiche-teilchen` (`masse` war schon golden, unverändert),
+  `quanten` in Sternenstaub, die Kurve im Tunneleffekt, «Rotes Blutkörperchen» und die Masse des
+  W-Bosons bei 800 px, das Haar der Karte in Nebula und Hologramm, Kapitel 4 (`dalton`,
+  `thomson`, `bohr`, `schalen`) unter 900 px, die kleinen Objekte in `schwache-kraft` und
+  `antimaterie`. Der Modell-Hinweis von `entdeckung` nennt jetzt Blitz und Ringwelle als blosse Markierung.
+  Offen daraus:
+  - `nucleus.js` gilt für alle Szenen des Kapitels 6: Auch die Nahansicht in `radioaktivitaet`
+    zeichnet in Nebula jetzt kleinere, hellere Nukleonen.
+  - Skalenkarte bei 800 × 600: «Rotes Blutkörperchen» umbricht und steht knapp über «Bakterium».

@@ -140,7 +140,8 @@ export default defineScene({
     const surf = field({
       look, color: colors.boson, size: SIZE, resolution: RES, range: RANGE,
       height: (x, z) => onGrid(x, z) * scale,
-      gain: g({ nebula: 0.7, stardust: 1.2, hologram: 0.95 }),
+      // Nebula: Dunkles Gold wirkt braun; heller liest sich das Feld als goldenes Leuchten.
+      gain: g({ nebula: 1.4, stardust: 1.2, hologram: 0.95 }),
     });
     view.add(surf);
 

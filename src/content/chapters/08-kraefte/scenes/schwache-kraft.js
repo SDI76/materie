@@ -12,10 +12,13 @@ import { fluxTube } from '../../../../kit/flux.js';
 
 const CAMERA = [0, 0, 2.8];
 const HX = -0.55; // Mitte des Nukleons
-const R = 0.22; // Abstand der Quarks von der Mitte
-const W_POS = v3(0.2, -0.08, 0);
-const E_POS = [v3(0.75, 0.3, 0), v3(1.0, 0.45, 0)]; // Elektron nach Schritt 3 und 4
-const NU_POS = [v3(0.75, -0.42, 0), v3(1.0, -0.6, 0)];
+const R = 0.25; // Abstand der Quarks von der Mitte
+const W_POS = v3(0.15, -0.08, 0);
+const E_POS = [v3(0.68, 0.28, 0), v3(0.86, 0.4, 0)]; // Elektron nach Schritt 3 und 4
+const NU_POS = [v3(0.68, -0.36, 0), v3(0.86, -0.5, 0)];
+// Mitte des ganzen Ablaufs (Nukleon bis Elektron): Ab Schritt 2 steht sie in der Bildmitte, im
+// ersten Schritt das Nukleon allein.
+const MID = (HX - R - 0.12 + 0.98) / 2;
 const MOVE = 0.9; // Sekunden für einen Übergang
 const COLORS = ['red', 'green', 'blue'];
 
@@ -39,9 +42,11 @@ export default defineScene({
   build({ look, colors, group, state, stage, onFrame }) {
     const view = new THREE.Group();
     group.add(view);
+    const content = new THREE.Group(); // wird zwischen den Schritten waagrecht verschoben
+    view.add(content);
     const distance = Math.hypot(...CAMERA);
     const g = (v) => v[look.id];
-    const size = g({ nebula: 0.2, stardust: 0.2, hologram: 0.12 });
+    const size = 1.15 * g({ nebula: 0.2, stardust: 0.2, hologram: 0.12 });
     const gain = g({ nebula: 1.15, stardust: 1.4, hologram: 1.1 });
 
     // Drei Quarks im Dreieck mit Flussröhren zur Mitte
@@ -51,7 +56,7 @@ export default defineScene({
       const base = v3(HX + Math.cos(a) * R, Math.sin(a) * R, 0);
       const p = point({ look, color: colors[COLORS[i]], size, gain });
       const t = label({ text: i === 0 ? 'u' : 'd' });
-      view.add(p, t);
+      content.add(p, t);
       return { p, t, base, phase: Math.random() * 6 };
     });
     const tubes = quarks.map(() => {
@@ -59,12 +64,12 @@ export default defineScene({
         look, color: colors.boson, width: g({ nebula: 1.4, stardust: 1.2, hologram: 1 }), gain: g({ nebula: 0.25, stardust: 0.45, hologram: 0.65 }),
         field: g({ nebula: 250, stardust: 300, hologram: 350 }), fieldGain: g({ nebula: 0.8, stardust: 0.6, hologram: 0.8 }),
       });
-      view.add(tube);
+      content.add(tube);
       return tube;
     });
     const nucleon = label({ text: 'Neutron' });
     nucleon.position.set(HX, -R - 0.2, 0);
-    view.add(nucleon);
+    content.add(nucleon);
 
     // W-Boson mit Wellenlinie vom Quark, danach Elektron und Antineutrino
     const w = point({ look, color: colors.boson, size: size * 1.1, gain });
@@ -81,7 +86,7 @@ export default defineScene({
     const nu = point({ look, color: colors.lepton, size: size * 0.9, gain: gain * 0.7 });
     const nuRing = line({ look, color: colors.lepton, points: circle(0.07, 'xy', 64), closed: true, gain: g({ nebula: 0.5, stardust: 0.7, hologram: 0.7 }) });
     const nuTag = label({ text: 'ν̄ₑ' });
-    view.add(w, wTag, wave, e, eTag, nu, nuRing, nuTag);
+    content.add(w, wTag, wave, e, eTag, nu, nuRing, nuTag);
 
     const X = new THREE.Vector3(1, 0, 0);
     const dir = new THREE.Vector3();
@@ -92,10 +97,12 @@ export default defineScene({
     };
 
     onFrame((t, dt, s) => {
-      place(view, s, [1.25, 0.7], distance, 0.15);
+      place(view, s, [0.95, 0.62], distance, 0.15);
       state.since += dt;
       const k = ease(state.since / MOVE);
       const step = state.step;
+      // Schritt 1: das Nukleon in der Mitte; danach rückt es nach links und macht Platz.
+      content.position.x = step === 0 ? -HX : -MID + (step === 1 ? (MID - HX) * (1 - k) : 0);
       // Quarks mit leichter Unruhe
       quarks.forEach((q, i) => {
         q.p.position.copy(q.base).add(v3(Math.sin(t * 1.3 + q.phase) * 0.015, Math.cos(t * 1.1 + q.phase) * 0.015, 0));

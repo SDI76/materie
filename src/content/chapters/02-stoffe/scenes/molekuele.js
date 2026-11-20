@@ -16,6 +16,10 @@ const CAMERA = [0, 0.3, 2.8];
 
 const radiusOf = (style, el) => (style === 'stab' ? COVALENT[el] * STICK : VDW[el]) * SCALE;
 
+// Nebula: Rot, Grau und Blau leuchten bei gleicher Helligkeit schwächer als das fast weisse H.
+// Damit Sauerstoff, Kohlenstoff und Stickstoff neben Wasserstoff nicht matt wirken, heller.
+const NEBULA_BOOST = { O: 1.7, N: 1.3, C: 1.25 };
+
 // Stäbe einer Bindung: einer, zwei oder drei, parallel in der Ebene senkrecht zur Blickrichtung
 // der Ausgangsansicht (für gestreckte Moleküle) oder zur Molekülebene.
 function sticks(a, b, order) {
@@ -60,9 +64,10 @@ export default withBloom(defineScene({
     const rings = [];
     for (const a of atoms) {
       const r = radiusOf(state.style, a.el);
-      view.add(at(body({ look, color: colors.elements[a.el], radius: r, gain }), a.p.x, a.p.y, a.p.z));
+      const boost = look.id === 'nebula' ? NEBULA_BOOST[a.el] ?? 1 : 1;
+      view.add(at(body({ look, color: colors.elements[a.el], radius: r, gain: gain * boost }), a.p.x, a.p.y, a.p.z));
       if (outline) {
-        const ring = at(line({ look, color: colors.elements[a.el], points: circle(r * 0.97, 'xy', 96), closed: true, width: 0.5, gain: 0.35 }), a.p.x, a.p.y, a.p.z);
+        const ring = at(line({ look, color: colors.elements[a.el], points: circle(r * 0.97, 'xy', 96), closed: true, width: 0.5, gain: 0.35 * boost }), a.p.x, a.p.y, a.p.z);
         rings.push(ring);
         view.add(ring);
       }

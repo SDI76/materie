@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { defineScene, body, point, line, circle, label, slider, hud } from '../../../../kit/index.js';
 import { h, de } from '../../../../ui.js';
 import { at } from '../../../../kit/parts.js';
+import { place } from '../../../../kit/fit.js';
 
 // Schalenmodell für die Elemente 1 bis 18: drei Ringe mit 2, 8 und 8 Plätzen.
 // Die Ringe sind Energiestufen, keine Bahnen; die Elektronen stehen darum still.
@@ -45,17 +46,26 @@ export function orbitalNotation(z) {
 }
 
 const isNobleGas = (z) => z === 2 || z === 10 || z === 18;
+const CAMERA = [0, 0, 3.1];
 
 export default defineScene({
-  camera: { position: [0, 0, 3.1], autoRotate: false },
+  camera: { position: CAMERA, autoRotate: false },
   state: { z: 11 },
 
-  build({ look, colors, group: scene, state, onFrame }) {
+  build({ look, colors, group: scene, state, stage, onFrame }) {
     // Etwas nach oben, damit die Messwert-Anzeige die Ringe nicht verdeckt (nur auf breiten
     // Fenstern; unter 900 px verschiebt die Bühne das Bild schon selbst).
     const group = new THREE.Group();
     scene.add(group);
-    onFrame(() => { group.position.y = window.innerWidth > 900 ? 0.15 : 0; });
+    // Unter 900 px in den Streifen zwischen Kopfzeile, Textpanel und Messwert-Anzeige (wie rutherford).
+    const distance = Math.hypot(...CAMERA);
+    onFrame(() => {
+      if (window.innerWidth > 900) {
+        group.scale.setScalar(1);
+        group.position.set(0, 0.15, 0);
+      }
+      else place(group, stage, [0.72, 0.72], distance);
+    });
     const filled = shells(state.z);
     const full = isNobleGas(state.z);
     group.add(body({ look, color: colors.nucleus, radius: 0.06 }));

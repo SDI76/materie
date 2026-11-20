@@ -272,6 +272,9 @@ export function createTable({ ariaLabel, highlight = () => true, axis = false })
         const top = Math.max(1, (t.h - name.offsetHeight - 14) / 2);
         name.style.top = `${top}px`;
         Object.assign(mass.style, { left: `${symW}px`, top: `${top + name.offsetHeight}px`, bottom: 'auto' });
+        // Lange Massen (W±, Tauon) passen neben breiten Symbolen nicht ganz: Schrift verkleinern.
+        const room = t.w - symW - 4;
+        if (mass.offsetWidth > room) mass.style.fontSize = `${Math.max(9, (12 * room) / mass.offsetWidth)}px`;
       } else {
         // eng: oben der Name, unten Symbol und Masse
         const top = Math.max(1, (t.h - 29) / 2);

@@ -144,12 +144,17 @@ const BUILD = {
   },
 
   // Haar: Zylinder aus Linienbündeln entlang der Achse, dazu die Ränder der Schuppenschicht.
+  // In Nebula und Hologramm verschwimmen viele Längslinien zu einem Bündel: dort wenige Längslinien
+  // und dichtere, hellere Schuppenränder quer zur Achse, damit es sich als Strang liest.
   haar({ look, colors }) {
     const g = new THREE.Group();
     const L = 7;
-    const n = 26;
-    const gain = { nebula: 0.35, stardust: 0.8, hologram: 0.75 }[look.id];
+    const dust = look.id === 'stardust';
+    const n = dust ? 26 : 10;
+    const gain = { nebula: 0.5, stardust: 0.8, hologram: 0.75 }[look.id];
     const width = look.id === 'nebula' ? 0.6 : 1;
+    const scaleStep = dust ? 1.1 : 0.55;
+    const scaleGain = dust ? gain * 0.7 : gain * 1.1;
     for (let i = 0; i < n; i++) {
       const a0 = (i / n) * Math.PI * 2;
       const pts = [];
@@ -160,13 +165,13 @@ const BUILD = {
       }
       g.add(line({ look, color: colors.neutral, points: pts, gain, width }));
     }
-    for (let x = -L + 0.6; x < L; x += 1.1) {
+    for (let x = -L + 0.6; x < L; x += scaleStep) {
       const pts = [];
       for (let k = 0; k < 48; k++) {
         const a = (k / 48) * Math.PI * 2;
         pts.push(v3(x + 0.28 * Math.cos(a), Math.cos(a) * 1.02, Math.sin(a) * 1.02));
       }
-      g.add(line({ look, color: colors.neutral, points: pts, closed: true, gain: gain * 0.7, width }));
+      g.add(line({ look, color: colors.neutral, points: pts, closed: true, gain: scaleGain, width }));
     }
     g.rotation.set(0.35, 0.45, 0.62);
     return g;
