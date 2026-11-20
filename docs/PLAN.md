@@ -51,7 +51,8 @@ Bindungspotential (Kapitel 3), Doppelspalt (Kapitel 5), Nebelkammer und Kollisio
 
 ## Stand des Codes
 
-Alle 18 Pakete sind gebaut und abgenommen. Die Verträge stehen in `ARCHITEKTUR.md`.
+Die Pakete 01 bis 18 sind gebaut und abgenommen. Die Pakete 19 und 20 bessern nach, was die
+abschliessende Sichtprüfung gefunden hat. Die Verträge stehen in `ARCHITEKTUR.md`.
 
 - `index.html`, `src/style.css`: Kopfzeile mit Schriftzug, Navigation (Karte, Pfad, Zeitstrahl,
   Glossar) und den Umschaltern für Look und Niveau. Tokens pro Look inklusive Farbschlüssel.
@@ -97,6 +98,8 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 16 | [Glossar und Steckbriefe](pakete/16-glossar-steckbriefe.md) | 03 | Sonnet | abgenommen |
 | 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | abgenommen |
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
+| 19 | [Nachbesserung der Szenen](pakete/19-nachbesserung-szenen.md) | 17 | Opus | offen |
+| 20 | [Die Wolke im Hologramm](pakete/20-wolke-hologramm.md) | 19 abgenommen | Opus | offen |
 
 Status-Werte: `offen`, `in Arbeit`, `gebaut` (Abnahmepunkte vom Umsetzer geprüft), `abgenommen`
 (von Stefan oder von der Hauptsitzung gesichtet, siehe unten).
@@ -117,6 +120,9 @@ oder Stefan, weil Bildqualität sich nicht aus dem Code ablesen lässt.
    Vom Code her könnten sie parallel laufen, beim Prüfen im Browser stören sie sich aber (siehe
    «Offene Punkte»). Danach 15 und 16.
 5. **Abschluss:** 17.
+6. **Nachbesserung nach der Sichtprüfung:** 19, danach 20. Paket 20 greift in den Baukasten ein
+   und wirkt auf dreizehn Stellen; es läuft darum allein und zuletzt. Danach folgt wieder eine
+   Sichtprüfung von aussen.
 
 ## Die Hauptsitzung: übergeben und abnehmen
 
@@ -154,7 +160,8 @@ widerspricht, wenn eine Szene auch nach zwei Runden nicht genügt, oder wenn ein
 **Zwei feste Haltepunkte für eine Sichtprüfung von aussen:** nach der Abnahme von Paket 05 und
 vor dem Start von Paket 17. Die Hauptsitzung committet, meldet «Bereit für die Sichtprüfung» mit
 einer Liste der Abschnitte und wartet, bis Stefan sie weiterschickt. Was die Sichtprüfung
-bemängelt, steht danach unter «Offene Punkte» mit dem Vermerk «Sichtprüfung».
+bemängelt, steht danach unter «Offene Punkte» mit dem Vermerk «Sichtprüfung». Ein dritter
+Haltepunkt gilt nach der Abnahme von Paket 20.
 
 ## Ein Paket übergeben
 
@@ -366,3 +373,18 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   - Nicht gesichtet: die Physik-Blöcke am Bildschirm (nur Stichproben im Quelltext), Bedienung
     mit Maus (Ziehen, Mausrad) und Berührung, die Kapitel 1 und 4 erneut Abschnitt für Abschnitt,
     die Texte erneut gegen `FAKTEN.md`.
+- Was mit den offenen Punkten geschieht (Stand 20. November 2026):
+  - **Paket 19** übernimmt: `entdeckung`, die Nebula-Schwächen (`nukleonen`, `spaltung-fusion`,
+    `metallisch`, `rastertunnel`, `molekuele`, bräunliche Felder), `quanten` in Sternenstaub, die
+    Kurve im Tunneleffekt, die zwei Beschriftungsfehler bei 800 px, das Haar auf der Karte,
+    Kapitel 4 in schmalen Fenstern und die kleinen Objekte in `schwache-kraft` und `antimaterie`.
+  - **Paket 20** übernimmt die Wolke im Hologramm (`streuen`, `kovalent`, Atomwolke der Karte).
+  - **Stefan prüft von Hand,** weil es dafür echte Geräte braucht: Safari und Firefox, ein
+    Telefon und ein Tablet mit Berührung, Ziehen und Mausrad in den 3D-Szenen, die Physik-Blöcke
+    am Bildschirm. Stefan entscheidet ausserdem über die Hilfskraft im Eisgitter (Paket 07).
+  - **Bewusst nicht geplant,** weil der Aufwand oder das Risiko den Nutzen übersteigt:
+    Punktgrösse beim Verkleinern einer Szene (`POINT_SIZE`), Ruckler beim Lookwechsel in
+    `detektoren` und `zustaende`, Nachladen des Chunks `content`, Beschriftung der Zeichenfläche
+    für Bildschirmleser, Start von `file://`, die Symbole in `staerken` und `ausblick` in
+    Sternenstaub, der leere Schirm zu Beginn des Doppelspalts, die gleichmässige Atomwolke der
+    Karte in Nebula.
