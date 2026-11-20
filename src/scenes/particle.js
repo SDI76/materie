@@ -131,7 +131,7 @@ export function particleScene(p) {
         for (let i = 0; i < n; i++) {
           const tube = fluxTube({
             look, color: colors.boson, width: g({ nebula: 1.6, stardust: 1.4, hologram: 1 }), gain: g({ nebula: 0.25, stardust: 0.45, hologram: 0.7 }),
-            field: g({ nebula: 400, stardust: 500, hologram: 600 }), fieldGain: g({ nebula: 0.9, stardust: 0.7, hologram: 0.9 }),
+            field: g({ nebula: 400, stardust: 500, hologram: 600 }), fieldGain: g({ nebula: 0.9, stardust: 0.7, hologram: 1.6 }),
           });
           view.add(tube);
           tubes.push(tube);

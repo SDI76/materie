@@ -99,7 +99,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 17 | [Feinschliff und Faktencheck](pakete/17-feinschliff.md) | alle | Opus | abgenommen |
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
 | 19 | [Nachbesserung der Szenen](pakete/19-nachbesserung-szenen.md) | 17 | Opus | abgenommen |
-| 20 | [Die Wolke im Hologramm](pakete/20-wolke-hologramm.md) | 19 abgenommen | Opus | offen |
+| 20 | [Die Wolke im Hologramm](pakete/20-wolke-hologramm.md) | 19 abgenommen | Opus | abgenommen |
 
 Status-Werte: `offen`, `in Arbeit`, `gebaut` (Abnahmepunkte vom Umsetzer geprüft), `abgenommen`
 (von Stefan oder von der Hauptsitzung gesichtet, siehe unten).
@@ -359,7 +359,8 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
     bräunliche Ton von Flächen in der Farbe `boson` (`vakuum`, Photon-Feld in `gleiche-teilchen`).
   - Hologramm: In `streuen` ist das Atom ein Bündel waagrechter Striche und nicht als Atom zu
     erkennen; in `kovalent` zerfällt die Elektronenwolke in waagrechte Schichten. Gleiche Ursache
-    wie bei der Atomwolke der Skalenkarte (Bauart der Wolke im Hologramm).
+    wie bei der Atomwolke der Skalenkarte (Bauart der Wolke im Hologramm). **Behoben in Paket 20**
+    (alle drei: `streuen`, `kovalent`, Atomwolke der Karte).
   - Sternenstaub: In `quanten` sind Lichtpakete und Elektronen sehr klein und blass. In
     `staerken` und `ausblick` sind die Symbole an den 17 Punkten kaum lesbar.
   - Tunneleffekt: Während der Reflexion ragt die Welle oben über das Diagramm hinaus bis hinter
@@ -400,3 +401,14 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   - `nucleus.js` gilt für alle Szenen des Kapitels 6: Auch die Nahansicht in `radioaktivitaet`
     zeichnet in Nebula jetzt kleinere, hellere Nukleonen.
   - Skalenkarte bei 800 × 600: «Rotes Blutkörperchen» umbricht und steht knapp über «Bakterium».
+- Paket 20 (abgenommen, 20. November 2026). Die Wolke im Hologramm zeigt ihr Volumen: Alle Punkte
+  leuchten, die an einer Schichtebene fünfmal so hell; von der Kante gesehen tritt eine Schicht
+  zurück. Die Helligkeit pro Punkt folgt der dichtesten Stelle und der Grösse im Bild (wie
+  `peakColumn` in Nebula). `gain` für das Hologramm nachgestellt in `zoom.js` (Blutkörperchen,
+  Atom), `streuen`, `rutherford`, `neutrinomassen` und beim Gluonfeld (`fieldGain`) in `streuen`,
+  `quarks`, `masse` und den Steckbriefen. Offen daraus:
+  - Die Flussröhren in `hadronen`, `starke-kraft` und `schwache-kraft` nutzen denselben Schleier
+    (`fluxTube`), ihr `fieldGain` ist nicht nachgestellt (Szenen nicht im Paket). Der Schleier ist
+    dort zu sehen und brennt nicht aus; mit dem Stand vorher verglichen ist er nicht.
+  - `streuen`, Atom: Die Wolke ist rund mit dichter Mitte, in der oberen Hälfte bleiben drei
+    Schichten als Punktreihen sichtbar (die Wolke ist in der Tiefe auf 0,3 gestaucht).

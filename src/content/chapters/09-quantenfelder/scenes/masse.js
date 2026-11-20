@@ -79,7 +79,7 @@ const create = defineScene({
     const tubes = quarks.map(() => {
       const t = fluxTube({
         look, color: colors.boson, width: g({ nebula: 1.5, stardust: 1.3, hologram: 1 }), gain: g({ nebula: 0.2, stardust: 0.45, hologram: 0.7 }),
-        field: g({ nebula: 400, stardust: 600, hologram: 700 }), fieldGain: g({ nebula: 0.9, stardust: 0.7, hologram: 0.9 }),
+        field: g({ nebula: 400, stardust: 600, hologram: 700 }), fieldGain: g({ nebula: 0.9, stardust: 0.7, hologram: 1.6 }),
       });
       proton.add(t);
       return t;

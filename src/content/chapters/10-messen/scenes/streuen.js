@@ -84,7 +84,7 @@ export default defineScene({
         const d = new THREE.Vector3().randomDirection().multiplyScalar(Math.min(r, R * 1.6));
         pos.set([d.x, d.y, d.z * 0.3], i * 3);
       }
-      const c = atom.keep(cloud({ look, color: colors.neg, positions: pos, reveal: false }), g({ nebula: 0.3, stardust: 0.75, hologram: 0.7 }));
+      const c = atom.keep(cloud({ look, color: colors.neg, positions: pos, reveal: false }), g({ nebula: 0.3, stardust: 0.75, hologram: 1.1 }));
       onFrame((t, dt) => c.update(t, dt));
       atom.keep(point({ look, color: colors.nucleus, size: g({ nebula: 0.03, stardust: 0.03, hologram: 0.025 }) }), 0.9);
     }
@@ -111,7 +111,7 @@ export default defineScene({
     });
     const tubes = quarks.map(() => proton.keep(fluxTube({
       look, color: colors.boson, width: g({ nebula: 1.4, stardust: 1.2, hologram: 1 }), gain: 1,
-      field: g({ nebula: 250, stardust: 350, hologram: 400 }), fieldGain: g({ nebula: 0.8, stardust: 0.6, hologram: 0.8 }),
+      field: g({ nebula: 250, stardust: 350, hologram: 400 }), fieldGain: g({ nebula: 0.8, stardust: 0.6, hologram: 1.6 }),
     }), g({ nebula: 0.22, stardust: 0.4, hologram: 0.6 })));
     const rim = proton.keep(line({ look, color: colors.neutral, points: circle(R, 'xy'), closed: true }), g({ nebula: 0.2, stardust: 0.35, hologram: 0.35 }));
     rim.renderOrder = -1;

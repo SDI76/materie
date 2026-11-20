@@ -181,7 +181,7 @@ Objekt `setGain(wert)`.
 |---|---|---|
 | `body` | `body({ look, color, radius, gain? })` | |
 | `point` | `point({ look, color, size, gain? })` | immer zur Kamera gerichtet |
-| `cloud` | `cloud({ look, color, positions, colors?, reveal?, gain? })` | `update(t, dt)` in jedem Bild über `onFrame` aufrufen. `reveal` ist `true` (6 s) oder eine Zahl in Sekunden und ohne Angabe nur in Sternenstaub an. |
+| `cloud` | `cloud({ look, color, positions, colors?, reveal?, gain? })` | `update(t, dt)` in jedem Bild über `onFrame` aufrufen. `reveal` ist `true` (6 s) oder eine Zahl in Sekunden und ohne Angabe nur in Sternenstaub an. In Nebula und Hologramm richtet sich die Helligkeit pro Punkt nach der dichtesten Stelle der Wolke (im Hologramm auch nach ihrer Grösse im Bild); `gain` stimmt danach nur noch fein ab. |
 | `sampleDensity` | `sampleDensity({ density, extent, count, maxDensity })` | gibt das Array für `cloud` zurück und füllt es über mehrere Bilder. `filled` nennt die Zahl der fertigen Punkte. |
 | `line` | `line({ look, color, points, closed?, smooth?, width?, gain? })` | `smooth: true` (Standard) legt eine weiche Kurve durch alle Punkte, `false` verbindet sie gerade mit scharfen Ecken. `width` ist ein Faktor auf die Breite (Standard 1); nur Nebula und Sternenstaub haben eine Breite, die Hologramm-Linie bleibt ein Pixel. `setProgress(0…1)` zeichnet nur den Anfang. |
 | `circle` | `circle(radius, plane?, segments?)` | Punkte für einen Kreis um den Ursprung, für `line({ closed: true })`. `plane` ist `'xz'` (waagrecht, Standard) oder `'xy'` (zur Kamera), `segments` Standard 96. |

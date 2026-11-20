@@ -79,7 +79,7 @@ export default defineScene({
       const c = mix(probabilities(u));
       col.set([c.r, c.g, c.b], i * 3);
     }
-    const trail = cloud({ look, color: '#ffffff', positions: pos, colors: col, reveal: false, gain: g({ nebula: 0.7, stardust: 1.2, hologram: 1.8 }) });
+    const trail = cloud({ look, color: '#ffffff', positions: pos, colors: col, reveal: false, gain: g({ nebula: 0.7, stardust: 1.2, hologram: 4 }) });
     view.add(trail);
 
     // Das Neutrino

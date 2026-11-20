@@ -149,36 +149,48 @@ void main() {
 }`,
   },
 
-  // Hologramm: Punkte in waagrechten Schichten. Die Punkte bleiben, wo sie sind; nur die nahe an
-  // einer Schichtebene leuchten hell, die übrigen bleiben schwach sichtbar. Eine Abtastebene
-  // läuft langsam von unten nach oben.
+  // Hologramm: Punkte in waagrechten Schichten. Die Punkte bleiben, wo sie sind. Alle leuchten so
+  // hell, dass die Form der Verteilung als Volumen zu sehen ist; die nahe an einer Schichtebene
+  // leuchten fünfmal so hell und zeichnen die Schichten darauf. Schaut die Kamera fast genau von
+  // der Seite auf eine Schicht, fiele diese im Bild auf eine Linie zusammen und leuchtete als
+  // Strich: Dort tritt sie zurück. Eine Abtastebene läuft langsam von unten nach oben.
+  // uAlpha ist hier die grösste Punktdichte der Wolke (Punkte pro Fläche, siehe peakDensity).
+  // Daraus rechnet der Shader für die aktuelle Grösse im Bild, wie viele Punkte an der dichtesten
+  // Stelle auf einem Pixel liegen, und hält dort die Helligkeit fest (0,35): Dichte Wolken brennen
+  // nicht aus. Ein einzelner Punkt leuchtet höchstens mit 0,2: Dünne Wolken verschwinden nicht.
   hologram: {
     size: 0.006,
-    alpha: () => 1,
+    alpha: (positions, n) => peakDensity(positions, n),
     vert: /* glsl */ `
 uniform float uTime;
 uniform float uYMin;
 uniform float uYMax;
+uniform float uAlpha;
 void main() {
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mv;
   float span = max(uYMax - uYMin, 1e-3);
   float h = (position.y - uYMin) / span;          // 0 bis 1
   float d = abs(fract(h * 9.0) - 0.5) / 9.0;      // Abstand zur nächsten Schichtebene
-  float layer = smoothstep(0.009, 0.004, d);
+  // face: wie steil der Blick auf die Schichtebenen fällt, 0 = genau von der Kante
+  float face = abs(dot(normalize(normalMatrix * vec3(0.0, 1.0, 0.0)), normalize(mv.xyz)));
+  float layer = smoothstep(0.009, 0.004, d) * smoothstep(0.015, 0.06, face);
   float sweep = exp(-abs(h - fract(uTime * 0.1) * 1.3 + 0.15) * 30.0);
+  float size = pointSize(uSize * 0.7, mv);
+  float px = uScale * length(modelViewMatrix[0].xyz) / -mv.z;   // Pixel pro Einheit der Wolke
+  float crowd = uAlpha * size * size / (px * px);                // Punkte pro Pixel, dichteste Stelle
+  float exposure = min(0.2, 0.35 / crowd);
   gl_PointSize = pointSize(uSize * (0.7 + 0.5 * layer), mv);
   vColor = baseColor();
-  vA = (0.008 + 0.06 * sweep + layer * (0.6 + 0.6 * sweep)) * smoothstep(0.0, 0.5, age());
+  vA = exposure * (1.0 + sweep + layer * (4.0 + 4.0 * sweep)) * smoothstep(0.0, 0.5, age());
 }`,
     frag: /* glsl */ `
-uniform float uAlpha;
 varying vec3 vColor;
 varying float vA;
 void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
   float a = smoothstep(1.0, 0.6, r);
-  gl_FragColor = vec4(vColor * a * vA * uAlpha, 1.0);
+  gl_FragColor = vec4(vColor * a * vA, 1.0);
 }`,
   },
 };
@@ -186,19 +198,38 @@ void main() {
 // Grösste Zahl von Punkten in einer senkrechten Säule mit Querschnitt bin × bin (Blick von der
 // Seite, wie meist bei der drehenden Kamera). Ein Mass dafür, wie viele weiche Punkte sich an der
 // hellsten Stelle überlagern. Zählt in einer Streutabelle; seltene Kollisionen erhöhen den Wert
-// nur leicht.
+// nur leicht. a und b sind die Achsen quer zur Säule (0 = x, 1 = y, 2 = z).
 const columns = new Uint32Array(1 << 16);
-function peakColumn(positions, n, bin) {
+function peakColumn(positions, n, bin, a = 0, b = 1) {
   columns.fill(0);
   let peak = 1;
   for (let i = 0; i < n; i++) {
-    const ix = Math.floor(positions[i * 3] / bin);
-    const iy = Math.floor(positions[i * 3 + 1] / bin);
+    const ix = Math.floor(positions[i * 3 + a] / bin);
+    const iy = Math.floor(positions[i * 3 + b] / bin);
     const key = ((ix * 73856093) ^ (iy * 19349663)) & 0xffff;
     const count = ++columns[key];
     if (count > peak) peak = count;
   }
   return peak;
+}
+
+// Grösste Punktdichte in Punkten pro Fläche, gemessen in Säulen von einem Vierundzwanzigstel der
+// Ausdehnung. Die Säulen laufen entlang der schmalsten Ausdehnung: Eine flache Wolke (Scheibe,
+// Schicht) wird meist von vorn gezeigt, nicht von der Kante. Füllt sich die Wolke noch
+// (sampleDensity zieht zufällig), ist das Ergebnis auf die volle Zahl der Punkte hochgerechnet.
+function peakDensity(positions, n) {
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < n * 3; i++) {
+    const k = i % 3;
+    if (positions[i] < min[k]) min[k] = positions[i];
+    if (positions[i] > max[k]) max[k] = positions[i];
+  }
+  const size = max.map((v, k) => Math.max(v - min[k], 1e-6));
+  const thin = size.indexOf(Math.min(...size));
+  const [a, b] = [0, 1, 2].filter((k) => k !== thin);
+  const bin = Math.max(size[a], size[b]) / 24;
+  return (peakColumn(positions, n, bin, a, b) / (bin * bin)) * (positions.length / 3 / Math.max(n, 1));
 }
 
 // Zieht count Punkte nach der Dichte density(x, y, z) im Würfel von -extent bis extent

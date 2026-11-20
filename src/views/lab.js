@@ -38,7 +38,7 @@ const NOTES = {
   cloud: {
     nebula: 'Grosse, weiche, überlagerte Punkte.',
     stardust: 'Feine Punkte, bauen sich nach und nach auf.',
-    hologram: 'Punkte in waagrechten Schichten.',
+    hologram: 'Punkte in waagrechten Schichten auf einem schwach leuchtenden Volumen. Links gross, rechts klein: Beide müssen als Wolke lesbar sein.',
   },
   line: {
     nebula: 'Weicher Leuchtschlauch.',
@@ -109,6 +109,23 @@ const BUILD = {
     const c = cloud({ look, color: colors.neg, positions, reveal: true });
     group.add(c);
     onFrame((t, dt) => c.update(t, dt));
+    // Hologramm: Daneben dieselbe Verteilung klein, mit einem Viertel der Punkte. Klein im Bild
+    // zerfiel die Wolke früher in waagrechte Striche; so fällt es auf, wenn das wiederkommt.
+    if (look.id !== 'hologram') return;
+    c.position.x = -0.3;
+    const small = cloud({
+      look,
+      color: colors.neg,
+      positions: sampleDensity({
+        density: (x, y, z) => Math.exp(-(x * x + y * y + z * z) / (2 * 0.08 * 0.08)),
+        extent: 0.28,
+        count: 7500,
+        maxDensity: 1,
+      }),
+      reveal: true,
+    });
+    group.add(at(small, 0.95, 0, 0));
+    onFrame((t, dt) => small.update(t, dt));
   },
 
   line({ look, colors, group, onFrame }) {

@@ -190,7 +190,7 @@ const BUILD = {
       pos.set([Math.cos(a) * rho, side * thickness(rho), Math.sin(a) * rho], i * 3);
     }
     const g = new THREE.Group();
-    g.add(cloud({ look, color: colors.neutral, positions: pos, reveal: false, gain: { nebula: 2.2, stardust: 2.2, hologram: 1 }[look.id] }));
+    g.add(cloud({ look, color: colors.neutral, positions: pos, reveal: false, gain: { nebula: 2.2, stardust: 2.2, hologram: 0.6 }[look.id] }));
     g.rotation.set(0.95, 0.2, 0.25);
     return g;
   },
@@ -312,7 +312,7 @@ const BUILD = {
       pos.set([d.x, d.y, d.z], i * 3);
     }
     const g = new THREE.Group();
-    const gain = { nebula: 0.55, stardust: 1.6, hologram: 1 }[look.id];
+    const gain = { nebula: 0.55, stardust: 1.6, hologram: 0.6 }[look.id];
     if (look.id !== 'hologram') {
       g.add(cloud({ look, color: colors.neg, positions: pos, reveal: false, gain }));
       return g;
