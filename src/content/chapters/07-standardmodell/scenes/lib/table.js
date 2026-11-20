@@ -225,7 +225,8 @@ export function createTable({ ariaLabel, highlight = () => true, axis = false })
       th = Math.min(tw, (H - axisH - axisGap - 3 * vgap) / 4);
     }
     th = Math.max(28, th);
-    if (th >= 72) tw = Math.min(tw, th * 1.12);
+    // Erst ab 88 px Höhe hat ein zweizeiliger Name unter dem Symbol Platz.
+    if (th >= 88) tw = Math.min(tw, th * 1.12);
     const tableW = side + 5 * tw + 3 * gap + higgsGap;
     const tableH = headH + 4 * th + 3 * vgap;
     const totalH = tableH + axisGap + axisH;
@@ -242,7 +243,7 @@ export function createTable({ ariaLabel, highlight = () => true, axis = false })
 
   function draw() {
     const g = geo;
-    const big = g.th >= 72;
+    const big = g.th >= 88;
     const tight = g.th < 48;
     const symSize = tight ? 14 : Math.round(Math.max(15, Math.min(34, g.th * 0.34)));
     const nameSize = tight ? 12 : Math.max(12, Math.min(14, g.tw / 9));
@@ -263,11 +264,14 @@ export function createTable({ ariaLabel, highlight = () => true, axis = false })
         Object.assign(name.style, { left: '10px', right: '6px', top: 'auto', bottom: '24px' });
         Object.assign(mass.style, { left: '10px', top: 'auto', bottom: '8px' });
       } else if (!tight) {
-        // mittel: Symbol links, Name und Masse rechts daneben übereinander
-        const symW = symSize * 1.25 + 8;
+        // mittel: Symbol links, Name und Masse rechts daneben übereinander, als Block gemittet.
+        // Breite Symbole (W±) und zweizeilige Namen werden gemessen, sonst überlappen sie.
+        const symW = Math.max(symSize * 1.25 + 8, sym.offsetWidth + 13);
         Object.assign(sym.style, { left: '7px', top: `${(t.h - symSize) / 2}px` });
-        Object.assign(name.style, { left: `${symW}px`, right: '4px', top: 'auto', bottom: `${t.h / 2 + 1}px` });
-        Object.assign(mass.style, { left: `${symW}px`, top: `${t.h / 2 + 1}px`, bottom: 'auto' });
+        Object.assign(name.style, { left: `${symW}px`, right: '4px', top: '0', bottom: 'auto' });
+        const top = Math.max(1, (t.h - name.offsetHeight - 14) / 2);
+        name.style.top = `${top}px`;
+        Object.assign(mass.style, { left: `${symW}px`, top: `${top + name.offsetHeight}px`, bottom: 'auto' });
       } else {
         // eng: oben der Name, unten Symbol und Masse
         const top = Math.max(1, (t.h - 29) / 2);

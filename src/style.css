@@ -513,6 +513,8 @@ a.term {
 a.term:hover { color: var(--accent); text-decoration-style: solid; }
 a.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a.term-particle { text-decoration-style: solid; color: var(--accent); }
+/* Gewöhnliche Links im Text (Verweise auf andere Kapitel). Ohne Regel zeigt der Browser sein Dunkelblau. */
+.text :where(a:not([class])) { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 .term-card {
   position: fixed;

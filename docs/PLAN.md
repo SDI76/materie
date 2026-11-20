@@ -1,6 +1,6 @@
 # Gesamtplan
 
-Stand: 18. November 2026
+Stand: 20. November 2026
 
 ## Ziel
 
@@ -51,8 +51,7 @@ Bindungspotential (Kapitel 3), Doppelspalt (Kapitel 5), Nebelkammer und Kollisio
 
 ## Stand des Codes
 
-Fundament, Probekapitel und Baukasten-Ergänzung sind gebaut und abgenommen (Pakete 01 bis 04
-und 18). Die Verträge stehen in `ARCHITEKTUR.md`.
+Alle 18 Pakete sind gebaut und abgenommen. Die Verträge stehen in `ARCHITEKTUR.md`.
 
 - `index.html`, `src/style.css`: Kopfzeile mit Schriftzug, Navigation (Karte, Pfad, Zeitstrahl,
   Glossar) und den Umschaltern für Look und Niveau. Tokens pro Look inklusive Farbschlüssel.
@@ -63,18 +62,16 @@ und 18). Die Verträge stehen in `ARCHITEKTUR.md`.
 - `src/ui.js`: DOM-Helfer `h`, `choice`, `de`.
 - `src/kit/`: Look-Baukasten mit Bausteinen (`body`, `point`, `cloud`, `line`, `surface`,
   `label`), Szenen-Helfer `defineScene` und Bedienelementen (`controls.js`).
-- `src/views/`: Pfad, Kapitelseite und Labor (`#/labor`, zeigt jeden Baustein in jedem Look) sind
-  fertig. Karte, Zeitstrahl und Glossar sind Platzhalter bis zu den Paketen 05, 15 und 16.
+- `src/views/`: Karte (Startseite), Pfad, Kapitelseite, Zeitstrahl, Glossar mit Steckbriefen und
+  Labor (`#/labor`, zeigt jeden Baustein in jedem Look).
 - `src/content/`: `index.js` sammelt Kapitel, Abschnitte, Szenen und Glossare per
   `import.meta.glob`, `render.js` setzt Markdown mit Formeln, Blöcken und Glossar-Verweisen um.
-  `particles.json` und `timeline.json` sind gefüllt. Elf Kapitel unter `chapters/`; nur
-  `04-atommodelle` ist fertig (sechs Abschnitte) und dient als Muster. Die übrigen haben eine
-  `chapter.json` ohne Abschnitte.
+  `particles.json` und `timeline.json` sind gefüllt. Elf Kapitel unter `chapters/` mit zusammen
+  72 Abschnitten, jeder mit Text und Szene.
 - `src/scenes/orbital/`: die Orbital-Szene mit eigenen Shadern pro Look. Sie ist abgestimmt und
   wird nicht mehr verändert.
 - `src/physics/`: Konstanten, Wellenfunktionen (JavaScript und GLSL), Wellenlänge zu Farbe.
-- `scripts/check-content.js`: Inhaltsprüfung (`npm run check`). Stand: 0 Fehler, 43 Warnungen für
-  die noch fehlenden Abschnitte der anderen Kapitel.
+- `scripts/check-content.js`: Inhaltsprüfung (`npm run check`). Stand: 0 Fehler, 0 Warnungen.
 
 Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abgenommen.
 
@@ -326,3 +323,46 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   - Ungeprüft: «mehr als zehn Stellen» beim magnetischen Moment des Elektrons (Kapitel 11).
     Uneinheitlich, aber kein Widerspruch: Punktteilchen «unter 10⁻¹⁸ m» (Kapitel 1),
     Auflösung der Beschleuniger «rund 10⁻¹⁹ m» (Kapitel 11).
+- Abschliessende Sichtprüfung (20. November 2026). Sie fand nach Paket 17 statt, nicht wie
+  vorgesehen davor. Gesichtet: alle 61 Abschnitte der Kapitel 2, 3 und 5 bis 11 in allen drei
+  Looks bei 1440 × 900, dazu Karte, Pfad, Zeitstrahl, Glossar und ein Steckbrief; Stichproben bei
+  800 × 900, 800 × 600 und 1280 × 720; Doppelspalt und Higgs-Nachweis bedient. Ausgebrannte
+  Flächen: keine (höchstens 0,04 % reinweisse Pixel). `renderer.info.memory` bleibt nach vielen
+  Wechseln von Abschnitt und Look gleich. Urteil: Die Kapitel halten das Niveau von Kapitel 04,
+  am stärksten sind Kapitel 7 und 9. Kein Befund steht einer Veröffentlichung im Weg.
+- Sichtprüfung, in der Sichtprüfung behoben:
+  - Gewöhnliche Links im Text (18 Verweise auf andere Kapitel in 13 Abschnitten) hatten keine
+    Farbe und standen im Dunkelblau des Browsers auf dunklem Grund, also unlesbar. Sie haben
+    jetzt die Akzentfarbe (`src/style.css`).
+  - Teilchentabelle in Kapitel 7 (`07/scenes/lib/table.js`): Bei Kachelhöhen zwischen 72 und
+    88 px (etwa 800 × 900) lag der zweizeilige Name auf dem Symbol. Das mittlere Layout gilt
+    jetzt bis 88 px, mittet Name und Masse als Block und misst die Breite des Symbols (W±).
+  - Tunneleffekt: Die Anzeige stellte «Simulation 15 %» neben «Formel 4,6 %», ohne den
+    Unterschied zu erklären. Text und Anzeige sagen jetzt, dass $e^{-2\kappa d}$ nur die
+    Grössenordnung trifft (Vorfaktor $16E(V-E)/V^2$, höchstens 4). Nachgerechnet: Die genaue
+    Durchlässigkeit der Rechteckbarriere bei den Startwerten ist 15,3 %, die Simulation zeigt
+    14,9 %.
+- Sichtprüfung, offen (nach Gewicht geordnet):
+  - `entdeckung` (Kapitel 9) ist das schwächste Bild des Kapitels: ein flaches Feld, ein kleiner
+    Punkt, zwei Pünktchen fliegen auseinander. Der Text spricht von heftigen Stössen, das Bild
+    zeigt keinen. In Nebula ist das Feld ein grauer Schleier.
+  - Nebula ist in mehreren Szenen der weichste Look: `nukleonen` (Protonen und Neutronen kaum zu
+    unterscheiden), `metallisch` (verschwommene Flecken), `rastertunnel` (matte Atome),
+    `molekuele` (Sauerstoff ein matter Schleier neben hellen Wasserstoffatomen), dazu der
+    bräunliche Ton von Flächen in der Farbe `boson` (`vakuum`, Photon-Feld in `gleiche-teilchen`).
+  - Hologramm: In `streuen` ist das Atom ein Bündel waagrechter Striche und nicht als Atom zu
+    erkennen; in `kovalent` zerfällt die Elektronenwolke in waagrechte Schichten. Gleiche Ursache
+    wie bei der Atomwolke der Skalenkarte (Bauart der Wolke im Hologramm).
+  - Sternenstaub: In `quanten` sind Lichtpakete und Elektronen sehr klein und blass. In
+    `staerken` und `ausblick` sind die Symbole an den 17 Punkten kaum lesbar.
+  - Tunneleffekt: Während der Reflexion ragt die Welle oben über das Diagramm hinaus bis hinter
+    dessen Überschrift.
+  - Kleine Objekte auf grosser Bühne in der Ausgangsansicht: `starke-kraft`, `schwache-kraft`,
+    `antimaterie` (Kapitel 7).
+  - Der Doppelspalt beginnt mit leerem Schirm. Das ist gewollt (das Muster soll aus einzelnen
+    Treffern entstehen), wirkt auf den ersten Blick aber leer.
+  - Bei 800 px Breite: Auf der Karte läuft die Marke «Rotes Blutkörperchen» in die Zahlen der
+    Skala. In der Teilchentabelle ist die Masse des W-Bosons rechts um ein Zeichen abgeschnitten.
+  - Nicht gesichtet: die Physik-Blöcke am Bildschirm (nur Stichproben im Quelltext), Bedienung
+    mit Maus (Ziehen, Mausrad) und Berührung, die Kapitel 1 und 4 erneut Abschnitt für Abschnitt,
+    die Texte erneut gegen `FAKTEN.md`.

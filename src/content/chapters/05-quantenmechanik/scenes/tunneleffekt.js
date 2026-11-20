@@ -199,7 +199,7 @@ export default function createScene() {
     ['zurückgeworfen', ''],
     ['Abklingkonstante', '', 'physik'],
     ['Norm', '', 'physik'],
-  ], 'Elektron. Gezählt ist die Wahrscheinlichkeit hinter der Barriere.');
+  ], 'Elektron. Gezählt ist die Wahrscheinlichkeit hinter der Barriere. Die Formel trifft nur die Grössenordnung.');
   display.classList.add('k4-hud');
   const pct = (x) => (x >= 0.1 ? `${de(100 * x, 1)} %` : x >= 0.001 ? `${de(100 * x, 2)} %` : `${de(100 * x, 4)} %`);
   function refresh() {

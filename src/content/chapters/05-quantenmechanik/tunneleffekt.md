@@ -9,7 +9,7 @@ In der Barriere der Höhe $V$ klingt die Welle eines Teilchens mit der Energie $
 
 $$\kappa = \frac{\sqrt{2m(V - E)}}{\hbar}.$$
 
-Die Durchlasswahrscheinlichkeit durch eine Barriere der Dicke $d$ ist rund $e^{-2\kappa d}$. Für ein Elektron mit 1 eV unter der Barrierenhöhe ist $\kappa = 5{,}1\,\mathrm{nm^{-1}}$. Eine Barriere von 0,5 nm lässt dann rund 0,6 Prozent durch, eine von 1 nm nur noch rund 0,004 Prozent. Die Simulation löst die zeitabhängige Schrödinger-Gleichung für ein Wellenpaket und zählt den Anteil hinter der Barriere.
+Die Durchlasswahrscheinlichkeit durch eine Barriere der Dicke $d$ ist rund $e^{-2\kappa d}$. Für ein Elektron mit 1 eV unter der Barrierenhöhe ist $\kappa = 5{,}1\,\mathrm{nm^{-1}}$. Eine Barriere von 0,5 nm lässt dann rund 0,6 Prozent durch, eine von 1 nm nur noch rund 0,004 Prozent. Die Formel trifft nur die Grössenordnung: Für dicke Barrieren kommt ein Vorfaktor $16\,E\,(V - E)/V^2$ dazu, der höchstens 4 beträgt. Darum zeigt die Simulation meist einen grösseren Anteil als die Formel. Sie löst die zeitabhängige Schrödinger-Gleichung für ein Wellenpaket und zählt den Anteil hinter der Barriere.
 :::
 
 ::: modell
