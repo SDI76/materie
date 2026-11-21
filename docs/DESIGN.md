@@ -118,7 +118,7 @@ beherrscht alle drei Looks. Paket 02 baut sie, die Kapitel-Pakete setzen Szenen 
 |---|---|---|---|---|
 | `body` | ausgedehnte Dinge: Atom, Kern, Nukleon, Molekülbaustein | weiche Leuchtkugel mit Hof | Kugel aus Punkten mit hellem Kern | Glasschale mit Randleuchten und Scanlinien |
 | `point` | Elementarteilchen ohne Ausdehnung: Elektron, Quark, Photon | Lichtpunkt mit weitem, weichem Hof | scharfer Funke mit kleinem Hof | Lichtpunkt mit Fadenkreuz-Ring |
-| `cloud` | beliebige Dichteverteilung | grosse, weiche, überlagerte Punkte | feine Punkte, bauen sich nach und nach auf | Punkte als schwach leuchtendes Volumen, darauf hellere waagrechte Schichten (5 zu 1); von der Kante gesehen tritt eine Schicht zurück |
+| `cloud` | beliebige Dichteverteilung | grosse, weiche, überlagerte Punkte | feine Punkte, bauen sich nach und nach auf | Punkte als schwach leuchtendes Volumen, darauf hellere waagrechte Schichten (5 zu 1; wo die Wolke dicht im Bild steht, weniger, damit die Schicht nicht sättigt: an der dichtesten Stelle höchstens 0,7, gain eingerechnet); von der Kante gesehen tritt eine Schicht zurück; mit `layers: false` nur Volumen |
 | `line` | Bahn, Spur, Bindung, Feldlinie | weicher Leuchtschlauch | Perlenkette aus Punkten | dünne scharfe Linie mit laufendem Strich |
 | `surface` | Feld, Potential, Membran | glatte leuchtende Fläche | Punktraster | Drahtgitter |
 | `label` | Beschriftung im Raum | HTML-Etikett in der Schrift des Looks | | |

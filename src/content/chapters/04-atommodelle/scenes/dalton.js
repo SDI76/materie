@@ -57,19 +57,31 @@ export default defineScene({
     const group = new THREE.Group();
     scene.add(group);
     const distance = Math.hypot(...CAMERA);
+    // Sternenstaub: Die Punkte einer Kugel behalten ihre Pixelgrösse, wenn die Szene kleiner wird,
+    // und liegen dichter. Damit das nicht ausbrennt, wird es mit dem Massstab dunkler.
+    const spheres = [];
+    let dim = 1;
     onFrame(() => {
       if (window.innerWidth > 900) {
         group.scale.setScalar(1);
         group.position.set(0, 0, 0);
       } else placeInStage(group, stage, [0.75, 0.75], distance);
+      const next = look.id === 'stardust' ? Math.sqrt(group.scale.x) : 1;
+      if (next !== dim) for (const a of spheres) a.setGain(next);
+      dim = next;
     });
     // Farben der Atomsorten aus der Look-Tabelle.
     const hAtoms = BEFORE.H.map(() => body({ look, color: colors.elements.H, radius: R_H }));
     const oAtoms = BEFORE.O.map(() => body({ look, color: colors.elements.O, radius: R_O }));
     group.add(...hAtoms, ...oAtoms);
+    spheres.push(...hAtoms, ...oAtoms);
     let extraTag = null;
     if (state.extra) {
-      for (const p of EXTRA) group.add(at(body({ look, color: colors.elements.H, radius: R_H }), p.x, p.y, p.z));
+      for (const p of EXTRA) {
+        const atom = body({ look, color: colors.elements.H, radius: R_H });
+        group.add(at(atom, p.x, p.y, p.z));
+        spheres.push(atom);
+      }
       const top = EXTRA[1];
       extraTag = at(label({ look, text: 'H₂' }), top.x, top.y + R_H + 0.04, top.z);
       group.add(extraTag);

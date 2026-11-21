@@ -141,7 +141,7 @@ export default defineScene({
       }
       // Nebula 0,33: Bis Paket 18 dämpfte die Notlösung den violetten Schimmer der Nebula-Wolke
       // nicht mit; gain dämpft jetzt alles, der etwas höhere Wert hält die Helligkeit wie vorher.
-      const c = cloud({ look, color: colors.pos, positions, reveal: false, gain: { nebula: 0.33, stardust: 0.6, hologram: 2 }[look.id] });
+      const c = cloud({ look, color: colors.pos, positions, reveal: false, layers: false, gain: { nebula: 0.33, stardust: 0.6, hologram: 7 }[look.id] });
       group.add(c);
       onFrame((t, dt) => c.update(t, dt));
       group.add(at(label({ look, text: 'positive Ladung, über das ganze Atom verteilt' }), 0, 0.02, 0));

@@ -7,8 +7,11 @@ import { glow, color, withGain, POINT_SIZE } from './common.js';
 // reveal: Punkte erscheinen nach und nach; true = über 6 s, eine Zahl = über so viele Sekunden.
 //   Ohne Angabe nur in Sternenstaub, weil sich die Wolke dort aus Einzelpunkten aufbaut.
 // gain: Helligkeit von 0 bis 1 (Standard 1).
+// layers: false zeichnet im Hologramm keine helleren Schichten, nur das Volumen und die
+//   Abtastebene. Für Wolken, die in Blickrichtung dünn sind: Dort fiele jede Schicht im Bild zu
+//   einer Punktreihe zusammen. Nebula und Sternenstaub beachten die Angabe nicht.
 // Am Objekt: update(t, dt), in jedem Bild aufrufen; setGain(wert).
-export function cloud({ look, color: c, positions, colors, reveal = look.id === 'stardust', gain = 1 }) {
+export function cloud({ look, color: c, positions, colors, reveal = look.id === 'stardust', gain = 1, layers = true }) {
   const total = positions.length / 3;
   const duration = reveal === true ? 6 : reveal || 0;
   const seeds = new Float32Array(total);
@@ -35,6 +38,7 @@ export function cloud({ look, color: c, positions, colors, reveal = look.id === 
     uRate: { value: duration ? total / duration : 1 },
     uYMin: { value: 0 },
     uYMax: { value: 0 },
+    uLayers: { value: layers ? 1 : 0 },
   });
   if (colors) material.defines.USE_COLORS = '';
 
@@ -151,13 +155,19 @@ void main() {
 
   // Hologramm: Punkte in waagrechten Schichten. Die Punkte bleiben, wo sie sind. Alle leuchten so
   // hell, dass die Form der Verteilung als Volumen zu sehen ist; die nahe an einer Schichtebene
-  // leuchten fünfmal so hell und zeichnen die Schichten darauf. Schaut die Kamera fast genau von
+  // leuchten heller und zeichnen die Schichten darauf. Schaut die Kamera fast genau von
   // der Seite auf eine Schicht, fiele diese im Bild auf eine Linie zusammen und leuchtete als
   // Strich: Dort tritt sie zurück. Eine Abtastebene läuft langsam von unten nach oben.
   // uAlpha ist hier die grösste Punktdichte der Wolke (Punkte pro Fläche, siehe peakDensity).
   // Daraus rechnet der Shader für die aktuelle Grösse im Bild, wie viele Punkte an der dichtesten
   // Stelle auf einem Pixel liegen, und hält dort die Helligkeit fest (0,35): Dichte Wolken brennen
   // nicht aus. Ein einzelner Punkt leuchtet höchstens mit 0,2: Dünne Wolken verschwinden nicht.
+  // Die Schicht leuchtet in dünnen Wolken fünfmal so hell wie das Volumen. Steht die Wolke dicht
+  // im Bild, ist der Zuschlag so begrenzt, dass die Schicht an der dichtesten Stelle höchstens 0,7
+  // erreicht, gain eingerechnet (dichteste Wolken bei gain 1: 2 zu 1). Mit Bloom und Tonwertkurve
+  // der Bühne liegt das knapp unter der Sättigung: Auch die Schicht zeigt noch die Dichte und keine
+  // gleichmässig helle Fläche.
+  // uLayers = 0 (Angabe layers: false) lässt die Schichten weg.
   hologram: {
     size: 0.006,
     alpha: (positions, n) => peakDensity(positions, n),
@@ -166,6 +176,8 @@ uniform float uTime;
 uniform float uYMin;
 uniform float uYMax;
 uniform float uAlpha;
+uniform float uLayers;
+uniform float uGain;
 void main() {
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mv;
@@ -174,15 +186,20 @@ void main() {
   float d = abs(fract(h * 9.0) - 0.5) / 9.0;      // Abstand zur nächsten Schichtebene
   // face: wie steil der Blick auf die Schichtebenen fällt, 0 = genau von der Kante
   float face = abs(dot(normalize(normalMatrix * vec3(0.0, 1.0, 0.0)), normalize(mv.xyz)));
-  float layer = smoothstep(0.009, 0.004, d) * smoothstep(0.015, 0.06, face);
+  float layer = uLayers * smoothstep(0.009, 0.004, d) * smoothstep(0.015, 0.06, face);
   float sweep = exp(-abs(h - fract(uTime * 0.1) * 1.3 + 0.15) * 30.0);
   float size = pointSize(uSize * 0.7, mv);
   float px = uScale * length(modelViewMatrix[0].xyz) / -mv.z;   // Pixel pro Einheit der Wolke
   float crowd = uAlpha * size * size / (px * px);                // Punkte pro Pixel, dichteste Stelle
   float exposure = min(0.2, 0.35 / crowd);
+  // Helligkeit an der dichtesten Stelle mit gain (exposure · crowd · uGain, so gerechnet, dass bei
+  // sehr grossem oder sehr kleinem crowd kein NaN entsteht; ein NaN färbt über den Bloom das ganze
+  // Bild schwarz). Schwach gestellte Wolken behalten so ihre vollen Schichten.
+  float peak = max(min(0.2 * crowd, 0.35) * uGain, 1e-3);
+  float boost = clamp((0.7 / peak - 1.0) / 4.0, 0.0, 1.0);       // Schicht dort höchstens 0,7
   gl_PointSize = pointSize(uSize * (0.7 + 0.5 * layer), mv);
   vColor = baseColor();
-  vA = exposure * (1.0 + sweep + layer * (4.0 + 4.0 * sweep)) * smoothstep(0.0, 0.5, age());
+  vA = exposure * (1.0 + sweep + layer * boost * (4.0 + 4.0 * sweep)) * smoothstep(0.0, 0.5, age());
 }`,
     frag: /* glsl */ `
 varying vec3 vColor;

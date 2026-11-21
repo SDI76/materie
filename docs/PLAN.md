@@ -101,7 +101,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
 | 19 | [Nachbesserung der Szenen](pakete/19-nachbesserung-szenen.md) | 17 | Opus | abgenommen |
 | 20 | [Die Wolke im Hologramm](pakete/20-wolke-hologramm.md) | 19 abgenommen | Opus | abgenommen |
-| 21 | [Schichten der Wolke, Kerne in Nebula, schmale Fenster](pakete/21-schichten-kerne-schmal.md) | 20 abgenommen | Opus | offen |
+| 21 | [Schichten der Wolke, Kerne in Nebula, schmale Fenster](pakete/21-schichten-kerne-schmal.md) | 20 abgenommen | Opus | abgenommen |
 
 Status-Werte: `offen`, `in Arbeit`, `gebaut` (Abnahmepunkte vom Umsetzer geprüft), `abgenommen`
 (von Stefan oder von der Hauptsitzung gesichtet, siehe unten).
@@ -439,16 +439,18 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
   - Sichtprüfung, offen (keiner der Punkte hindert eine Veröffentlichung):
     - `rutherford`, Thomson-Modell im Hologramm: Die Scheibe füllt das Bild, die neun Schichten
       bleiben als Punktreihen das Auffälligste. Mit `gain` allein nicht zu lösen (das Verhältnis
-      5 zu 1 steht im Baustein).
+      5 zu 1 steht im Baustein). **Behoben in Paket 21** (`layers: false`, `gain` 7).
     - `kovalent`, bindend im Hologramm: Die mittlere Schicht läuft als helles Band durch die ganze
       Wolke. Die Verdichtung zwischen den Kernen ist zu sehen, das Band ist aber stärker.
+      **Behoben in Paket 21** (Zuschlag der Schicht begrenzt).
     - Kerne in Nebula: Die Nukleonen sind kleine, weiche Punkte mit Lücken; der Kern wirkt
-      lockerer gepackt als in Sternenstaub und Hologramm.
+      lockerer gepackt als in Sternenstaub und Hologramm. **Behoben in Paket 21**.
     - 390 px Breite: In `bohr` überlappen die Marken n = 2 bis n = 6. In `dalton` liegt der Anteil
-      reinweisser Pixel in Sternenstaub bei 0,23 %.
+      reinweisser Pixel in Sternenstaub bei 0,23 %. **Behoben in Paket 21**.
     - Erledigt aus Paket 20: Die Flussröhren in `hadronen`, `starke-kraft` und `schwache-kraft`
       sind im Hologramm angeschaut, der Schleier ist sichtbar und brennt nicht aus.
-    - Nicht geprüft: die Rechenzeit von Paket 20 gegen den Stand vorher, 800 × 600, der Vergleich
+    - Nicht geprüft: die Rechenzeit von Paket 20 gegen den Stand vorher, 800 × 600 (beides
+      **nachgeholt in Paket 21**), der Vergleich
       der nicht genannten Looks mit dem Stand vorher (nur Stichproben in `streuen` und Kapitel 6).
       Unverändert Stefans Sache: Safari, Firefox, Handy und Tablet, Ziehen und Mausrad.
 - Was mit den offenen Punkten aus der Sichtprüfung nach Paket 20 geschieht:
@@ -462,3 +464,15 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
     Paketen 19 und 20: Dafür bräuchte es den alten Stand neben dem neuen im Browser. Die
     Sichtprüfung hat Stichproben gemacht und nichts gefunden.
   - Die Liste «Bewusst nicht geplant» und Stefans Prüfungen von Hand gelten unverändert.
+- Paket 21 (abgenommen, 21. November 2026). Neu gefunden, nicht in Dateien des Pakets behoben:
+  - 800 × 600: In `rutherford` und `bohr` reicht die Messwert-Anzeige (`k4-hud`, mit Diagramm bzw.
+    Spektrum) bis 337 bzw. 331 px und liegt rund 25 px über dem oberen Rand des Textpanels (308 px).
+    Die Lage steht in `style.css`.
+  - 800 × 600, Karte: Die Marken «Rotes Blutkörperchen» (zweizeilig, unten bei 220,5 px) und
+    «Bakterium» (oben bei 219,2 px) berühren sich, rund 1 px Überlappung (`lib/zoom.js`).
+  - Unter 900 px liegen die Bedienelemente aller Szenen im scrollenden Textpanel unter dem Text,
+    bei 800 × 600 also erst nach Scrollen im Panel zu sehen (unverändert, gilt für alle Szenen).
+  - Hologramm: Der Schleier der Flussröhren (`flux.js`, über `cloud`) ist mit der begrenzten
+    Schicht etwas schwächer (Beitrag zum Bild rund 40 % kleiner, Röhren klar zu sehen).
+  - `bohr` über 900 px: Die Marken n = 2 bis n = 5 überlappen sich dort leicht (wie vorher, laut
+    Paket unverändert gelassen).

@@ -80,13 +80,16 @@ export function tint(object, value) {
 // Grundhelligkeit eines Nukleons nach Look und Grösse des Kerns. Alle Bausteine leuchten additiv;
 // in grossen Kernen liegen viele hintereinander und würden sonst zu einem hellen Fleck.
 export function nucleonGain(look, A) {
-  const k = { nebula: 1.7, stardust: 1, hologram: 1 }[look.id];
+  const k = { nebula: 1.45, stardust: 1, hologram: 1 }[look.id];
   return k * THREE.MathUtils.clamp(1.25 - 0.17 * Math.log10(A) * 2, 0.55, 1);
 }
 
 // Gezeichneter Radius eines Nukleons relativ zu 0,84 fm. Nebula zeichnet um jede Kugel einen Hof bis
-// zum dreifachen Radius; kleiner gezeichnet bleiben die Nukleonen dort einzeln erkennbar.
-const SIZE = { nebula: 0.52, stardust: 0.95, hologram: 0.85 };
+// zum dreifachen Radius. Mit 0,52 (Paket 19) wirkte der Kern dort wie ein lockerer Haufen kleiner
+// Punkte; mit 0,92 ist er so dicht gefüllt wie in den anderen Looks. Einzeln erkennbar bleiben die
+// Nukleonen, weil die hintere Hälfte stark abgedunkelt ist (DEPTH) und nucleonGain in Nebula
+// niedriger liegt als vorher (1,45 statt 1,7).
+const SIZE = { nebula: 0.92, stardust: 0.95, hologram: 0.85 };
 // Helligkeit der hintersten Nukleonen und wie schnell sie nach hinten abfällt.
 const DEPTH = { nebula: { floor: 0.015, steep: 2.0 }, stardust: { floor: 0.1, steep: 1.2 }, hologram: { floor: 0.12, steep: 1 } };
 

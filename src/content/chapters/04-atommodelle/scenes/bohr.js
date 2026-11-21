@@ -113,14 +113,42 @@ export default defineScene({
       else place(group, stage, [0.9, 0.5], distance);
     });
     group.add(body({ look, color: colors.nucleus, radius: 0.012 }));
+    const marks = [];
     for (let n = 1; n <= LEVELS; n++) {
       // Bahnen als zurückhaltende Hilfslinien; das Elektron und das Licht sind die Sache.
       group.add(line({ look, color: colors.neutral, points: circle(radius(n), 'xz', 48 + n * 16), closed: true, gain: look.id === 'nebula' ? 0.35 : 0.6 }));
       if (n >= 2) {
         const a = -Math.PI * 0.25;
-        group.add(at(label({ look, text: `n = ${n}`, kind: 'value' }), Math.cos(a) * radius(n), 0.01, Math.sin(a) * radius(n)));
+        const mark = at(label({ look, text: `n = ${n}`, kind: 'value' }), Math.cos(a) * radius(n), 0.01, Math.sin(a) * radius(n));
+        group.add(mark);
+        marks.push(mark);
       }
     }
+
+    // Unter 900 px liegen die Marken der inneren Bahnen übereinander. Von aussen nach innen bleibt
+    // jede Marke stehen, die keine schon stehende überdeckt; die übrigen sind ausgeblendet.
+    const size = { w: 0, h: 0 };
+    const anchor = new THREE.Vector3();
+    onFrame(() => {
+      const narrow = window.innerWidth <= 900;
+      const shown = [];
+      for (const mark of [...marks].reverse()) {
+        if (!narrow) {
+          mark.visible = true;
+          continue;
+        }
+        if (mark.visible && mark.element.offsetWidth) {
+          size.w = Math.max(size.w, mark.element.offsetWidth);
+          size.h = Math.max(size.h, mark.element.offsetHeight);
+        }
+        mark.getWorldPosition(anchor).project(stage.camera);
+        const x = ((anchor.x + 1) / 2) * window.innerWidth;
+        const y = ((1 - anchor.y) / 2) * window.innerHeight;
+        const box = [x - size.w / 2 - 2, y - size.h - 2, x + size.w / 2 + 2, y + 2];
+        mark.visible = !shown.some((b) => box[0] < b[2] && b[0] < box[2] && box[1] < b[3] && b[1] < box[3]);
+        if (mark.visible) shown.push(box);
+      }
+    });
 
     const electron = point({ look, color: colors.neg, size: look.id === 'nebula' ? 0.1 : 0.075 });
     group.add(electron);
