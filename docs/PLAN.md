@@ -53,7 +53,7 @@ Bindungspotential (Kapitel 3), Doppelspalt (Kapitel 5), Nebelkammer und Kollisio
 
 Die Pakete 01 bis 20 sind gebaut und abgenommen. Die Pakete 19 und 20 haben nachgebessert, was
 die abschliessende Sichtprüfung gefunden hat; die Sichtprüfung danach steht unter «Offene Punkte».
-Die Verträge stehen in `ARCHITEKTUR.md`.
+Paket 21 übernimmt, was sie offen gelassen hat. Die Verträge stehen in `ARCHITEKTUR.md`.
 
 - `index.html`, `src/style.css`: Kopfzeile mit Schriftzug, Navigation (Karte, Pfad, Zeitstrahl,
   Glossar) und den Umschaltern für Look und Niveau. Tokens pro Look inklusive Farbschlüssel.
@@ -101,6 +101,7 @@ Das Kapitel 04 ist der Massstab für Ton, Tiefe und Optik: Stefan hat es so abge
 | 18 | [Baukasten-Ergänzung](pakete/18-baukasten-ergaenzung.md) | 04 abgenommen | Opus | abgenommen |
 | 19 | [Nachbesserung der Szenen](pakete/19-nachbesserung-szenen.md) | 17 | Opus | abgenommen |
 | 20 | [Die Wolke im Hologramm](pakete/20-wolke-hologramm.md) | 19 abgenommen | Opus | abgenommen |
+| 21 | [Schichten der Wolke, Kerne in Nebula, schmale Fenster](pakete/21-schichten-kerne-schmal.md) | 20 abgenommen | Opus | offen |
 
 Status-Werte: `offen`, `in Arbeit`, `gebaut` (Abnahmepunkte vom Umsetzer geprüft), `abgenommen`
 (von Stefan oder von der Hauptsitzung gesichtet, siehe unten).
@@ -124,6 +125,8 @@ oder Stefan, weil Bildqualität sich nicht aus dem Code ablesen lässt.
 6. **Nachbesserung nach der Sichtprüfung:** 19, danach 20. Paket 20 greift in den Baukasten ein
    und wirkt auf dreizehn Stellen; es läuft darum allein und zuletzt. Danach folgt wieder eine
    Sichtprüfung von aussen.
+7. **Rest aus der Sichtprüfung nach Paket 20:** 21. Es greift wieder in die Wolke des Baukastens
+   ein und läuft darum allein. Danach folgt eine Sichtprüfung von aussen.
 
 ## Die Hauptsitzung: übergeben und abnehmen
 
@@ -162,7 +165,7 @@ widerspricht, wenn eine Szene auch nach zwei Runden nicht genügt, oder wenn ein
 vor dem Start von Paket 17. Die Hauptsitzung committet, meldet «Bereit für die Sichtprüfung» mit
 einer Liste der Abschnitte und wartet, bis Stefan sie weiterschickt. Was die Sichtprüfung
 bemängelt, steht danach unter «Offene Punkte» mit dem Vermerk «Sichtprüfung». Ein dritter
-Haltepunkt gilt nach der Abnahme von Paket 20.
+Haltepunkt gilt nach der Abnahme von Paket 20, ein vierter nach der Abnahme von Paket 21.
 
 ## Ein Paket übergeben
 
@@ -448,3 +451,14 @@ nur seine Dateien anzufassen, und höchstens einer prüft im Browser.
     - Nicht geprüft: die Rechenzeit von Paket 20 gegen den Stand vorher, 800 × 600, der Vergleich
       der nicht genannten Looks mit dem Stand vorher (nur Stichproben in `streuen` und Kapitel 6).
       Unverändert Stefans Sache: Safari, Firefox, Handy und Tablet, Ziehen und Mausrad.
+- Was mit den offenen Punkten aus der Sichtprüfung nach Paket 20 geschieht:
+  - **Paket 21** übernimmt: die gesättigte Schicht der Wolke im Hologramm (`kovalent`), die
+    Punktreihen in `rutherford` (Thomson-Modell) und `streuen` (Atom), die locker wirkenden Kerne
+    in Nebula, die Marken in `bohr` und den Ausbrand in `dalton` bei 390 px. Es holt ausserdem
+    die Rechenzeit von Paket 20 und einen Durchgang bei 800 × 600 nach. Gemessen am 20. November
+    2026 als Ausgangswerte: Zeilentest im Thomson-Modell 1,68 (gute Stellen 1,09 bis 1,17); in
+    `kovalent` sättigt die mittlere Schicht über elf Abschnitte in Folge.
+  - **Nicht nachgeholt** wird der Vergleich der nicht genannten Looks mit dem Stand vor den
+    Paketen 19 und 20: Dafür bräuchte es den alten Stand neben dem neuen im Browser. Die
+    Sichtprüfung hat Stichproben gemacht und nichts gefunden.
+  - Die Liste «Bewusst nicht geplant» und Stefans Prüfungen von Hand gelten unverändert.
